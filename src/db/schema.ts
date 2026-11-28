@@ -1,0 +1,233 @@
+import {
+  bigint,
+  boolean,
+  doublePrecision,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
+
+const createdAt = timestamp("created_at", { withTimezone: true, mode: "string" }).notNull();
+const occurredAt = timestamp("occurred_at", { withTimezone: true, mode: "string" }).notNull();
+
+export const associations = pgTable("associations", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  jurisdiction: text("jurisdiction").notNull().default("FL"),
+  parcelCount: integer("parcel_count").notNull(),
+  annualBudgetCents: bigint("annual_budget_cents", { mode: "number" }).notNull(),
+  status: text("status").notNull().default("active"),
+  createdAt,
+});
+
+export const memberships = pgTable("memberships", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  userId: text("user_id").notNull(),
+  role: text("role").notNull(),
+  createdAt,
+}, (table) => [uniqueIndex("memberships_association_user_unique").on(table.associationId, table.userId)]);
+
+export const documents = pgTable("documents", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  fileName: text("file_name").notNull(),
+  mimeType: text("mime_type").notNull(),
+  sha256: text("sha256").notNull(),
+  storageKey: text("storage_key").notNull(),
+  receivedAt: occurredAt,
+  sourceUrl: text("source_url"),
+  text: text("text"),
+  createdAt,
+}, (table) => [index("documents_association_kind_idx").on(table.associationId, table.kind)]);
+
+export const facts = pgTable("facts", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  documentId: text("document_id").notNull().references(() => documents.id, { onDelete: "cascade" }),
+  type: text("type").notNull(),
+  payload: jsonb("payload").notNull(),
+  anchors: jsonb("anchors").notNull(),
+  confidence: doublePrecision("confidence").notNull(),
+  extractorVersion: text("extractor_version").notNull(),
+  createdAt,
+}, (table) => [index("facts_document_idx").on(table.documentId)]);
+
+export const vendors = pgTable("vendors", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  legalName: text("legal_name").notNull(),
+  domain: text("domain"),
+  licenseStatus: text("license_status").notNull().default("unknown"),
+  sourceEvidenceIds: jsonb("source_evidence_ids").notNull().default([]),
+  createdAt,
+}, (table) => [index("vendors_association_idx").on(table.associationId)]);
+
+export const invoices = pgTable("invoices", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  vendorId: text("vendor_id").notNull().references(() => vendors.id),
+  invoiceNumber: text("invoice_number").notNull(),
+  issuedAt: timestamp("issued_at", { withTimezone: true, mode: "string" }).notNull(),
+  dueAt: timestamp("due_at", { withTimezone: true, mode: "string" }).notNull(),
+  totalCents: bigint("total_cents", { mode: "number" }).notNull(),
+  sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
+  duplicateKey: text("duplicate_key").notNull(),
+  createdAt,
+}, (table) => [
+  uniqueIndex("invoices_duplicate_key_unique").on(table.duplicateKey),
+  index("invoices_association_vendor_idx").on(table.associationId, table.vendorId),
+]);
+
+export const invoiceLines = pgTable("invoice_lines", {
+  id: text("id").primaryKey(),
+  invoiceId: text("invoice_id").notNull().references(() => invoices.id, { onDelete: "cascade" }),
+  description: text("description").notNull(),
+  amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
+  sourceAnchor: jsonb("source_anchor").notNull(),
+}, (table) => [index("invoice_lines_invoice_idx").on(table.invoiceId)]);
+
+export const contracts = pgTable("contracts", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  vendorId: text("vendor_id").notNull().references(() => vendors.id),
+  title: text("title").notNull(),
+  effectiveAt: timestamp("effective_at", { withTimezone: true, mode: "string" }).notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }),
+  annualValueCents: bigint("annual_value_cents", { mode: "number" }),
+  sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
+  createdAt,
+}, (table) => [index("contracts_association_vendor_idx").on(table.associationId, table.vendorId)]);
+
+export const contractClauses = pgTable("contract_clauses", {
+  id: text("id").primaryKey(),
+  contractId: text("contract_id").notNull().references(() => contracts.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  text: text("text").notNull(),
+  sourceAnchor: jsonb("source_anchor").notNull(),
+}, (table) => [index("contract_clauses_contract_idx").on(table.contractId)]);
+
+export const bids = pgTable("bids", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  vendorId: text("vendor_id").notNull().references(() => vendors.id),
+  project: text("project").notNull(),
+  amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
+  receivedAt: occurredAt,
+  status: text("status").notNull().default("submitted"),
+  sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
+  createdAt,
+}, (table) => [index("bids_association_project_idx").on(table.associationId, table.project)]);
+
+export const approvals = pgTable("approvals", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  meetingAt: occurredAt,
+  motion: text("motion").notNull(),
+  outcome: text("outcome").notNull(),
+  sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
+  sourceAnchor: jsonb("source_anchor").notNull(),
+  createdAt,
+}, (table) => [index("approvals_association_idx").on(table.associationId)]);
+
+export const rules = pgTable("rules", {
+  id: text("id").primaryKey(),
+  jurisdiction: text("jurisdiction").notNull().default("FL"),
+  sourceUrl: text("source_url").notNull(),
+  sourceSnapshotHash: text("source_snapshot_hash").notNull(),
+  version: text("version").notNull(),
+  description: text("description").notNull(),
+  parameters: jsonb("parameters").notNull().default({}),
+  active: boolean("active").notNull().default(true),
+  createdAt,
+}, (table) => [uniqueIndex("rules_id_version_unique").on(table.id, table.version)]);
+
+export const evidenceLinks = pgTable("evidence_links", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  decisionId: text("decision_id"),
+  sourceAnchor: jsonb("source_anchor").notNull(),
+  relation: text("relation").notNull(),
+  ruleId: text("rule_id"),
+  ruleVersion: text("rule_version"),
+  note: text("note"),
+  createdAt,
+}, (table) => [index("evidence_links_association_decision_idx").on(table.associationId, table.decisionId)]);
+
+export const runs = pgTable("runs", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  trigger: text("trigger").notNull(),
+  state: text("state").notNull().default("observe"),
+  costMicro: bigint("cost_micro", { mode: "number" }).notNull().default(0),
+  steps: integer("steps").notNull().default(0),
+  maxSteps: integer("max_steps").notNull().default(50),
+  timeoutMs: integer("timeout_ms").notNull().default(90_000),
+  cancellationRequested: boolean("cancellation_requested").notNull().default(false),
+  createdAt,
+  updatedAt: occurredAt,
+}, (table) => [index("runs_association_state_idx").on(table.associationId, table.state)]);
+
+export const decisions = pgTable("decisions", {
+  id: text("id").primaryKey(),
+  runId: text("run_id").notNull().references(() => runs.id, { onDelete: "cascade" }),
+  invoiceId: text("invoice_id").notNull().references(() => invoices.id),
+  outcome: text("outcome").notNull(),
+  reason: text("reason").notNull(),
+  evidenceLinks: jsonb("evidence_links").notNull(),
+  ruleVersions: jsonb("rule_versions").notNull(),
+  missingArtifacts: jsonb("missing_artifacts").notNull().default([]),
+  permittedNextAction: text("permitted_next_action").notNull(),
+  createdAt,
+}, (table) => [index("decisions_run_idx").on(table.runId)]);
+
+export const actions = pgTable("actions", {
+  id: text("id").primaryKey(),
+  runId: text("run_id").notNull().references(() => runs.id, { onDelete: "cascade" }),
+  decisionId: text("decision_id").notNull().references(() => decisions.id),
+  type: text("type").notNull(),
+  idempotencyKey: text("idempotency_key").notNull(),
+  status: text("status").notNull().default("pending"),
+  beforeState: jsonb("before_state"),
+  afterState: jsonb("after_state"),
+  createdAt,
+}, (table) => [uniqueIndex("actions_run_idempotency_unique").on(table.runId, table.idempotencyKey)]);
+
+export const auditEvents = pgTable("audit_events", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  runId: text("run_id"),
+  actorType: text("actor_type").notNull(),
+  actorId: text("actor_id").notNull(),
+  type: text("type").notNull(),
+  occurredAt: occurredAt,
+  inputRefs: jsonb("input_refs").notNull().default([]),
+  decisionId: text("decision_id"),
+  tool: text("tool"),
+  outputRef: text("output_ref"),
+  costMicro: bigint("cost_micro", { mode: "number" }).notNull().default(0),
+  previousHash: text("previous_hash"),
+  hash: text("hash").notNull(),
+  createdAt,
+}, (table) => [
+  uniqueIndex("audit_events_hash_unique").on(table.hash),
+  index("audit_events_association_time_idx").on(table.associationId, table.occurredAt),
+]);
+
+export const connectorReceipts = pgTable("connector_receipts", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  runId: text("run_id"),
+  provider: text("provider").notNull(),
+  callId: text("call_id"),
+  costMicro: bigint("cost_micro", { mode: "number" }),
+  status: text("status").notNull(),
+  occurredAt: occurredAt,
+  metadata: jsonb("metadata").notNull().default({}),
+  createdAt,
+}, (table) => [index("connector_receipts_run_idx").on(table.runId)]);

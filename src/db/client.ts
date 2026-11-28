@@ -1,5 +1,3 @@
-import "server-only";
-
 import { Pool } from "pg";
 
 const globalForDatabase = globalThis as unknown as {
@@ -9,7 +7,9 @@ const globalForDatabase = globalThis as unknown as {
 export const database =
   globalForDatabase.boardReceiptPool ??
   new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString:
+      process.env.DATABASE_URL ??
+      "postgresql://boardreceipt:local-development-only@localhost:5432/boardreceipt",
     max: 10,
   });
 
