@@ -29,6 +29,7 @@
     "keenable": "0.3.0",
     "mailparser": "3.14.5",
     "next": "16.4.6",
+    "openai": "7.65.0",
     "papaparse": "5.7.1",
     "pdfjs-dist": "6.5.438",
     "pg": "8.23.1",
