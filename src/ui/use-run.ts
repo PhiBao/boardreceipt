@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { RunSnapshot } from "@/core/runs/events";
-import { pollRun } from "@/core/runs/events";
+import { pollRun, type RunSnapshot } from "@/core/runs/monitor";
 
 export function useRun(runId: string, load: (runId: string) => Promise<RunSnapshot>) {
   const [snapshot, setSnapshot] = useState<RunSnapshot | null>(null);

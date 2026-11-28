@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RunSnapshot } from "@/core/runs/events";
-import { pollRun } from "@/core/runs/events";
+import type { RunSnapshot } from "@/core/runs/monitor";
+import { pollRun } from "@/core/runs/monitor";
 
 function snapshot(state: RunSnapshot["run"]["state"]): RunSnapshot {
   return {

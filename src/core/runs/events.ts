@@ -1,25 +1,6 @@
 import { EventEmitter } from "node:events";
 import { database } from "@/db/client";
-import type { RunContext } from "@/core/contracts";
-import { isTerminal } from "./machine";
-
-export interface RunSnapshot {
-  run: RunContext;
-  recentEvents: {
-    id: string;
-    type: string;
-    occurredAt: string;
-    actorType: string;
-    outputRef?: string;
-    costMicro: number;
-  }[];
-  decision?: {
-    id: string;
-    outcome: string;
-    reason: string;
-    permittedNextAction: string;
-  };
-}
+import type { RunSnapshot } from "./monitor";
 
 const emitter = new EventEmitter();
 
@@ -85,27 +66,4 @@ export async function getRunSnapshot(runId: string): Promise<RunSnapshot> {
       permittedNextAction: decisions.rows[0].permitted_next_action,
     } : undefined,
   };
-}
-
-export async function pollRun(input: {
-  runId: string;
-  load: (runId: string) => Promise<RunSnapshot>;
-  onUpdate: (snapshot: RunSnapshot) => void;
-  intervalMs?: number;
-  signal: AbortSignal;
-}): Promise<void> {
-  const interval = input.intervalMs ?? 1_000;
-  while (!input.signal.aborted) {
-    const snapshot = await input.load(input.runId);
-    input.onUpdate(snapshot);
-    publishRunEvent(input.runId, snapshot);
-    if (isTerminal(snapshot.run.state)) return;
-    await new Promise<void>((resolve) => {
-      const timer = setTimeout(resolve, interval);
-      input.signal.addEventListener("abort", () => {
-        clearTimeout(timer);
-        resolve();
-      }, { once: true });
-    });
-  }
 }

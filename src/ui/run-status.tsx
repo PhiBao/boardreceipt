@@ -1,4 +1,4 @@
-import type { RunSnapshot } from "@/core/runs/events";
+import type { RunSnapshot } from "@/core/runs/monitor";
 
 export function RunStatus({ snapshot }: { snapshot: RunSnapshot | null }) {
   if (!snapshot) {
