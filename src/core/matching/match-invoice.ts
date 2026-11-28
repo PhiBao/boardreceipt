@@ -1,5 +1,6 @@
 import type {
   ApprovalRecord,
+  AssociationProfile,
   BidRecord,
   ContractRecord,
   EvidenceLink,
@@ -10,6 +11,7 @@ import { findDuplicateInvoice } from "./duplicates";
 import { matchConfidence } from "./confidence";
 
 export interface InvoiceMatch {
+  association: AssociationProfile;
   invoice: InvoiceRecord;
   vendor?: VendorRecord;
   contract?: ContractRecord;
@@ -51,6 +53,7 @@ function link(
 }
 
 export function matchInvoice(input: {
+  association: AssociationProfile;
   invoice: InvoiceRecord;
   vendors: VendorRecord[];
   contracts: ContractRecord[];
@@ -119,6 +122,7 @@ export function matchInvoice(input: {
   }
 
   return {
+    association: input.association,
     invoice: input.invoice,
     vendor,
     contract,

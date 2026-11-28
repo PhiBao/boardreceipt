@@ -4,6 +4,16 @@ import { matchInvoice } from "@/core/matching/match-invoice";
 
 const anchor = { documentId: "doc", kind: "page" as const, locator: "page 1", quote: "Source text." };
 
+const association = {
+  id: "assoc",
+  name: "Test HOA",
+  jurisdiction: "FL" as const,
+  parcelCount: 100,
+  annualBudgetCents: 1_000_000,
+  governingDocumentIds: [],
+  status: "active" as const,
+};
+
 const vendor: VendorRecord = {
   id: "vendor",
   associationId: "assoc",
@@ -67,6 +77,7 @@ const approval: ApprovalRecord = {
 
 function run(overrides: Partial<Parameters<typeof matchInvoice>[0]> = {}) {
   return matchInvoice({
+    association,
     invoice,
     vendors: [vendor],
     contracts: [contract],
