@@ -1,0 +1,16 @@
+:root {
+  --paper: #f5f1e8;
+  --paper-raised: #fffcf5;
+  --ink: #17212b;
+  --ink-soft: #46525c;
+  --rule: #c9c2b6;
+  --rule-strong: #8c857a;
+  --hold: #a6323c;
+  --hold-bg: #f7e4e3;
+  --release: #2f6b4f;
+  --release-bg: #e3efe7;
+  --review: #9a6718;
+  --review-bg: #f6ecd8;
+  --evidence: #315c7d;
+  --evidence-bg: #e4edf4;
+}

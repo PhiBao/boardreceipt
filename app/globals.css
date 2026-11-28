@@ -1,15 +1,5 @@
 @import "tailwindcss";
-
-:root {
-  --paper: #f5f1e8;
-  --paper-raised: #fffcf5;
-  --ink: #17212b;
-  --ink-soft: #46525c;
-  --rule: #c9c2b6;
-  --hold: #a6323c;
-  --release: #2f6b4f;
-  --evidence: #315c7d;
-}
+@import "../src/design/tokens.css";
 
 body {
   margin: 0;

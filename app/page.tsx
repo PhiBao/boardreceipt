@@ -1,4 +1,10 @@
-export default function Home() {
+import { checkDatabase } from "@/db/client";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const databaseReady = await checkDatabase().catch(() => false);
+
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-8 py-16">
       <p className="text-xs tracking-[0.24em] text-[var(--ink-soft)]">HOA EVIDENCE AGENT</p>
@@ -12,6 +18,9 @@ export default function Home() {
           Every decision will show the invoice line, contract clause, approval record, and rule that justify it.
         </p>
       </div>
+      <p className="mt-8 font-mono text-xs text-[var(--ink-soft)]">
+        DATABASE: {databaseReady ? "READY" : "UNAVAILABLE"}
+      </p>
     </main>
   );
 }
