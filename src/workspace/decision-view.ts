@@ -7,6 +7,7 @@ import {
 } from "@/core/contracts";
 import { getRunSnapshot } from "@/core/runs/events";
 import type { RunSnapshot } from "@/core/runs/monitor";
+import { assertAssociationAccess } from "@/auth/permissions";
 import { workspaceContext } from "./context";
 
 export interface DecisionSource {
@@ -53,9 +54,8 @@ export async function getDecisionView(runId: string): Promise<DecisionView> {
   const row = result.rows[0];
   if (!row) {
     const run = await database.query("SELECT association_id FROM runs WHERE id=$1", [runId]);
-    if (!run.rows[0] || run.rows[0].association_id !== context.associationId) {
-      throw new Error("Run not found.");
-    }
+    if (!run.rows[0]) throw new Error("Run not found.");
+    assertAssociationAccess(String(run.rows[0].association_id), context.associationId);
     return { snapshot, sources: [] };
   }
 

@@ -21,6 +21,9 @@ export async function intakeDocument(input: {
 }): Promise<IntakeResult> {
   const validation = validateDocument(input.fileName, input.mimeType, input.bytes);
   if (!validation.ok) throw new Error(validation.error);
+  if (input.sourceUrl && !/^https?:\/\//i.test(input.sourceUrl)) {
+    throw new Error("Source URL must use HTTP or HTTPS.");
+  }
 
   const text = new TextDecoder().decode(input.bytes);
   let parsed: ParsedDocument;

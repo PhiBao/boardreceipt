@@ -17,3 +17,9 @@ export function assertRole(role: Role, required: Role): void {
     throw new Error(`Role ${role} cannot perform an action requiring ${required}`);
   }
 }
+
+export function assertAssociationAccess(resourceAssociationId: string, membershipAssociationId: string): void {
+  if (resourceAssociationId !== membershipAssociationId) {
+    throw new Error("Association access denied.");
+  }
+}

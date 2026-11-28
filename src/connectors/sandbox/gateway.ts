@@ -25,7 +25,9 @@ function mapAction(row: Record<string, unknown>): SandboxAction {
 
 function actionType(decision: DecisionReceipt): SandboxAction["type"] {
   switch (decision.permittedNextAction) {
-    case "approve_for_payment": return "approve_for_payment";
+    case "approve_for_payment":
+      if (decision.outcome !== "release") throw new Error("Only a release decision can approve payment.");
+      return "approve_for_payment";
     case "hold": return "hold";
     case "request_documents": return "draft_request";
     case "none": return "duplicate_block";
@@ -53,9 +55,20 @@ export async function executeSandboxAction(
   signal: AbortSignal,
   options: SandboxGatewayOptions = {},
 ): Promise<SandboxAction> {
-  const run = await database.query("SELECT association_id FROM runs WHERE id = $1", [runId]);
-  if (!run.rows[0]) throw new Error(`Run not found: ${runId}`);
-  const associationId = String(run.rows[0].association_id);
+  const ownership = await database.query(
+    `SELECT r.association_id, d.invoice_id, i.association_id AS invoice_association_id
+     FROM runs r
+     JOIN decisions d ON d.run_id=r.id
+     JOIN invoices i ON i.id=d.invoice_id
+     WHERE r.id=$1 AND d.id=$2`,
+    [runId, decision.id],
+  );
+  const owned = ownership.rows[0];
+  if (!owned) throw new Error("Run or decision not found.");
+  if (owned.invoice_id !== decision.invoiceId || owned.invoice_association_id !== owned.association_id) {
+    throw new Error("Decision does not belong to this run and association.");
+  }
+  const associationId = String(owned.association_id);
 
   const type = actionType(decision);
   const idempotencyKey = `${runId}:${decision.id}:${type}`;

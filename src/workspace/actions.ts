@@ -6,7 +6,7 @@ import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
 import { getRunSnapshot } from "@/core/runs/events";
 import type { RunSnapshot } from "@/core/runs/monitor";
-import { assertRole } from "@/auth/permissions";
+import { assertAssociationAccess, assertRole } from "@/auth/permissions";
 import { workspaceContext } from "./context";
 
 export async function listWorkspaceRuns() {
@@ -70,8 +70,7 @@ export async function stopRun(runId: string): Promise<void> {
 export async function getWorkspaceRun(runId: string): Promise<RunSnapshot> {
   const ctx = await workspaceContext();
   const result = await database.query("SELECT association_id FROM runs WHERE id=$1", [runId]);
-  if (!result.rows[0] || result.rows[0].association_id !== ctx.associationId) {
-    throw new Error("Run not found.");
-  }
+  if (!result.rows[0]) throw new Error("Run not found.");
+  assertAssociationAccess(String(result.rows[0].association_id), ctx.associationId);
   return getRunSnapshot(runId);
 }

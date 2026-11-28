@@ -40,7 +40,10 @@ export const evidenceDocumentSchema = z.object({
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
   storageKey: z.string().min(1),
   receivedAt: timestamp,
-  sourceUrl: z.string().url().optional(),
+  sourceUrl: z.string().url().refine((value) => {
+    const protocol = new URL(value).protocol;
+    return protocol === "https:" || protocol === "http:";
+  }, "Source URL must use HTTP or HTTPS.").optional(),
   text: z.string().optional(),
 }).strict();
 
