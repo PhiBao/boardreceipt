@@ -1,0 +1,203 @@
+{
+  "verifiedAt": "2026-11-28T16:56:31.909Z",
+  "provider": "tokenfactory",
+  "baseUrl": "https://api.tokenfactory.nebius.com/v1",
+  "configuredModel": "openai/gpt-oss-120b",
+  "results": [
+    {
+      "receipt": {
+        "provider": "tokenfactory",
+        "requestId": "chatcmpl-7c3e3cec-2d74-4446-a5c6-fc59b351a980",
+        "model": "openai/gpt-oss-120b",
+        "usage": {
+          "promptTokens": 205,
+          "completionTokens": 1092,
+          "totalTokens": 1297
+        }
+      },
+      "facts": [
+        {
+          "type": "vendor",
+          "payload": {
+            "vendorName": "Green Landscaping"
+          },
+          "anchors": [
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "2",
+              "quote": "Vendor: Green Landscaping"
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "invoice_header",
+          "payload": {
+            "invoiceNumber": "INV-1042",
+            "vendorName": "Green Landscaping",
+            "totalCents": 100000
+          },
+          "anchors": [
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "3",
+              "quote": "Invoice No: INV-1042"
+            },
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "2",
+              "quote": "Vendor: Green Landscaping"
+            },
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "7",
+              "quote": "Total: $1,000.00"
+            },
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "4",
+              "quote": "Issued: November 1, 2026"
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "invoice_line",
+          "payload": {
+            "description": "Monthly landscaping",
+            "amountCents": 20000
+          },
+          "anchors": [
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "5",
+              "quote": "Monthly landscaping $200.00"
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "invoice_line",
+          "payload": {
+            "description": "Emergency tree removal",
+            "amountCents": 80000
+          },
+          "anchors": [
+            {
+              "documentId": "doc-invoice-1042",
+              "kind": "line",
+              "locator": "6",
+              "quote": "Emergency tree removal $800.00"
+            }
+          ],
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "provider": "tokenfactory",
+        "requestId": "chatcmpl-cfb8af11-dcdf-4414-891f-e0fe02b7c396",
+        "model": "openai/gpt-oss-120b",
+        "usage": {
+          "promptTokens": 206,
+          "completionTokens": 847,
+          "totalTokens": 1053
+        }
+      },
+      "facts": [
+        {
+          "type": "contract_clause",
+          "payload": {
+            "clauseKind": "term",
+            "text": "Landscaping agreement effective January 1, 2026.",
+            "annualValueCents": null
+          },
+          "anchors": [
+            {
+              "documentId": "doc-contract-2026",
+              "kind": "line",
+              "locator": "1",
+              "quote": "Landscaping agreement effective January 1, 2026."
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "contract_clause",
+          "payload": {
+            "clauseKind": "scope",
+            "text": "Monthly landscaping is included in the scope.",
+            "annualValueCents": null
+          },
+          "anchors": [
+            {
+              "documentId": "doc-contract-2026",
+              "kind": "line",
+              "locator": "2",
+              "quote": "Monthly landscaping is included in the scope."
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "contract_clause",
+          "payload": {
+            "clauseKind": "approval",
+            "text": "Emergency tree removal requires prior board approval.",
+            "annualValueCents": null
+          },
+          "anchors": [
+            {
+              "documentId": "doc-contract-2026",
+              "kind": "line",
+              "locator": "3",
+              "quote": "Emergency tree removal requires prior board approval."
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "contract_clause",
+          "payload": {
+            "clauseKind": "bid_threshold",
+            "text": "Competitive bids are required above the statutory threshold.",
+            "annualValueCents": null
+          },
+          "anchors": [
+            {
+              "documentId": "doc-contract-2026",
+              "kind": "line",
+              "locator": "4",
+              "quote": "Competitive bids are required above the statutory threshold."
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "type": "contract_clause",
+          "payload": {
+            "clauseKind": "term",
+            "text": "Annual value: $2,400.00.",
+            "annualValueCents": 240000
+          },
+          "anchors": [
+            {
+              "documentId": "doc-contract-2026",
+              "kind": "line",
+              "locator": "5",
+              "quote": "Annual value: $2,400.00."
+            }
+          ],
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

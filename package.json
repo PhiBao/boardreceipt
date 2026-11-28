@@ -19,6 +19,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "spike:keenable": "node --experimental-strip-types scripts/spike-keenable.ts",
+    "spike:tokenfactory": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/spike-tokenfactory.ts",
     "statutes:refresh": "node --experimental-strip-types scripts/fetch-statutes.ts",
     "law:check": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/law-check.ts",
     "worker": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/run-worker.ts"

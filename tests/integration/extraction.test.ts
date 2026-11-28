@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { demoExtract } from "@/ai/demo-extractor";
-import { getOpenAIClient } from "@/ai/client";
+import { getModelClient } from "@/ai/client";
 
 describe("document extraction", () => {
   it("extracts deterministic invoice facts with source anchors", () => {
@@ -30,12 +30,12 @@ describe("document extraction", () => {
   });
 
   it("fails closed when the live model key is missing", () => {
-    const previous = process.env.OPENAI_API_KEY;
-    delete process.env.OPENAI_API_KEY;
+    const previous = process.env.TOKENFACTORY_API_KEY;
+    delete process.env.TOKENFACTORY_API_KEY;
     try {
-      expect(() => getOpenAIClient()).toThrow("OPENAI_API_KEY");
+      expect(() => getModelClient()).toThrow("TOKENFACTORY_API_KEY");
     } finally {
-      if (previous !== undefined) process.env.OPENAI_API_KEY = previous;
+      if (previous !== undefined) process.env.TOKENFACTORY_API_KEY = previous;
     }
   });
 });
