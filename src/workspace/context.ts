@@ -4,6 +4,8 @@ import { auth } from "@/auth/config";
 import { database } from "@/db/client";
 import type { Role } from "@/auth/permissions";
 
+export type WorkspaceContext = Awaited<ReturnType<typeof workspaceContext>>;
+
 export async function workspaceContext() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/sign-in");
