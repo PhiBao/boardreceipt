@@ -4,6 +4,8 @@ import { assertAllowlistedSolariUrl, createSolariClient } from "@/connectors/sol
 describe("Solari connector", () => {
   it("allows only the official Florida Senate HTTPS host", () => {
     expect(assertAllowlistedSolariUrl("https://flsenate.gov/Laws/Statutes/2026/0720.3055").hostname).toBe("flsenate.gov");
+    expect(assertAllowlistedSolariUrl("https://search.sunbiz.org/Inquiry/CorporationSearch").hostname).toBe("search.sunbiz.org");
+    expect(assertAllowlistedSolariUrl("https://www2.myfloridalicense.com/online-services/").hostname).toBe("www2.myfloridalicense.com");
     expect(() => assertAllowlistedSolariUrl("https://example.com")).toThrow("restricted");
     expect(() => assertAllowlistedSolariUrl("http://flsenate.gov/")).toThrow("restricted");
   });

@@ -2,12 +2,16 @@ import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import { Solari, SolariError, type BrowserSession } from "@solarisdk/browser";
 
-const allowedHosts = new Set(["flsenate.gov", "www.flsenate.gov"]);
+const allowedRootDomains = ["flsenate.gov", "sunbiz.org", "myfloridalicense.com"];
+
+function isAllowedHostname(hostname: string): boolean {
+  return allowedRootDomains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`));
+}
 
 export function assertAllowlistedSolariUrl(raw: string): URL {
   const url = new URL(raw);
-  if (url.protocol !== "https:" || !allowedHosts.has(url.hostname)) {
-    throw new Error("Solari navigation is restricted to the official Florida Senate website.");
+  if (url.protocol !== "https:" || !isAllowedHostname(url.hostname)) {
+    throw new Error("Solari navigation is restricted to allowlisted official Florida public-record websites.");
   }
   return url;
 }
@@ -82,7 +86,7 @@ export async function captureSolariPage(rawUrl: string): Promise<SolariCapture> 
     const page = await browser.newPage();
     await page.route("**/*", async (route) => {
       const hostname = new URL(route.request().url()).hostname;
-      if (allowedHosts.has(hostname)) await route.continue();
+      if (isAllowedHostname(hostname)) await route.continue();
       else await route.abort();
     });
     let title = "";

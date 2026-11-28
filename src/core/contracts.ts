@@ -216,6 +216,7 @@ export const auditEventSchema = z.object({
 
 export const connectorReceiptSchema = z.object({
   id: id,
+  associationId: id,
   provider: z.enum(["treg", "keenable", "solari", "sandbox"]),
   callId: z.string().optional(),
   costMicro: z.number().int().nonnegative().optional(),

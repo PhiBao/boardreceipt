@@ -17,12 +17,14 @@ export interface TregReceipt {
 export class TregError extends Error {
   readonly status: number;
   readonly code: string;
+  readonly receipt?: TregReceipt;
 
-  constructor(status: number, code: string) {
+  constructor(status: number, code: string, receipt?: TregReceipt) {
     super(`Treg request failed (${status} ${code}).`);
     this.name = "TregError";
     this.status = status;
     this.code = code;
+    this.receipt = receipt;
   }
 }
 
@@ -96,7 +98,16 @@ export async function callTreg(input: TregCallInput): Promise<TregReceipt> {
       const code = await errorCode(response);
       const retryable = response.status === 408 || response.status === 409 || response.status === 429 || response.status >= 500;
       if (retryable && attempt === 0) continue;
-      throw new TregError(response.status, code);
+      throw new TregError(response.status, code, {
+        endpoint: input.endpoint,
+        status: response.status,
+        callId: response.headers.get("X-Treg-Call-Id") ?? undefined,
+        costMicro: numberHeader(response.headers, "X-Treg-Cost-Micro"),
+        originalCostMicro: numberHeader(response.headers, "X-Treg-Original-Cost-Micro"),
+        replayed: response.headers.get("X-Treg-Idempotent-Replay")?.toLowerCase() === "true",
+        servedBy: response.headers.get("X-Treg-Served-By") ?? undefined,
+        body: { error: code },
+      });
     }
 
     const body = await response.json() as unknown;
