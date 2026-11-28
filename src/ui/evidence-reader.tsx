@@ -11,13 +11,15 @@ export function EvidenceReader({
   facts,
   links,
   missingEvidence,
+  initialDocumentId,
 }: {
   documents: readonly (typeof demoDocuments)[number][];
   facts: readonly (typeof demoFacts)[number][];
   links: readonly (typeof demoLinks)[number][];
   missingEvidence: readonly string[];
+  initialDocumentId?: string;
 }) {
-  const [selectedId, setSelectedId] = useState(documents[0]?.id);
+  const [selectedId, setSelectedId] = useState(initialDocumentId ?? documents[0]?.id);
   const selected = documents.find((document) => document.id === selectedId) ?? documents[0];
 
   return (
