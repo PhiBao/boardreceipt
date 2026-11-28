@@ -93,6 +93,7 @@ Current regression gate: 85 unit/integration tests and 7 E2E tests pass. Trap Pa
 - [Agent permissions](AGENT.md)
 - [Limitations](docs/LIMITATIONS.md)
 - [Core test report](docs/CORE_TEST_REPORT.md)
+- [Identity and diagrams](docs/IDENTITY.md) · [trust boundary](docs/diagrams/trust-boundary.svg) · [decision flow](docs/diagrams/decision-flow.svg) · [evidence graph](docs/diagrams/evidence-graph.svg) · [kill switch](docs/diagrams/kill-switch-sequence.svg)
 
 ## License and attribution
 

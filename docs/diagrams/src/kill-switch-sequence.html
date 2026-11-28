@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoardReceipt kill-switch sequence</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f5f1e8; --raised:#fffcf5; --ink:#17212b; --soft:#46525c; --rule:#c9c2b6; --hold:#a6323c; --release:#2f6b4f; --evidence:#315c7d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'IBM Plex Sans',Arial,sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px; }
+    .frame { width:100%; max-width:1200px; }
+    .eyebrow { font-family:'IBM Plex Mono','Geist Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin-bottom:8px; }
+    h1 { font-family:'Newsreader','Instrument Serif',Georgia,serif; font-size:32px; font-weight:600; margin-bottom:24px; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:960px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Kill switch · sequence</p>
+    <h1>Stop arrives before the pending sandbox action</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="kill-switch-sequence-title kill-switch-sequence-desc">
+        <title id="kill-switch-sequence-title">BoardReceipt kill-switch sequence</title>
+        <desc id="kill-switch-sequence-desc">The treasurer sends stop, the run controller aborts its signal and cancels the sandbox gateway, the gateway returns cancelled without a completed action, and the controller records the cancellation in the audit log.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#46525c"/></marker>
+          <marker id="arrow-hold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a6323c"/></marker>
+        </defs>
+        <rect width="960" height="600" fill="#f5f1e8"/>
+
+        <line x1="120" y1="104" x2="120" y2="480" stroke="#8c857a" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="360" y1="104" x2="360" y2="480" stroke="#8c857a" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="600" y1="104" x2="600" y2="480" stroke="#8c857a" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="840" y1="104" x2="840" y2="480" stroke="#8c857a" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <rect x="116" y="136" width="8" height="24" rx="2" fill="#46525c" fill-opacity=".08" stroke="#8c857a" stroke-width=".8"/>
+        <rect x="356" y="136" width="8" height="224" rx="2" fill="#315c7d" fill-opacity=".08" stroke="#315c7d" stroke-width=".8"/>
+        <rect x="596" y="240" width="8" height="72" rx="2" fill="#a6323c" fill-opacity=".08" stroke="#a6323c" stroke-width=".8"/>
+        <rect x="836" y="344" width="8" height="20" rx="2" fill="#46525c" fill-opacity=".08" stroke="#8c857a" stroke-width=".8"/>
+
+        <path d="M120 144 H360" fill="none" stroke="#a6323c" stroke-width="1.4" marker-end="url(#arrow-hold)"/>
+        <rect x="204" y="120" width="72" height="14" rx="2" fill="#f5f1e8"/><text x="240" y="131" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">STOP</text>
+        <path d="M360 184 H384 Q392 184 392 192 V204 Q392 212 384 212 H360" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="404" y="188" width="88" height="14" rx="2" fill="#f5f1e8"/><text x="448" y="199" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">ABORT SIGNAL</text>
+        <path d="M360 248 H600" fill="none" stroke="#a6323c" stroke-width="1.4" marker-end="url(#arrow-hold)"/>
+        <rect x="448" y="224" width="64" height="14" rx="2" fill="#f5f1e8"/><text x="480" y="235" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">CANCEL</text>
+        <path d="M600 300 H360" fill="none" stroke="#46525c" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="448" y="276" width="88" height="14" rx="2" fill="#f5f1e8"/><text x="492" y="287" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">CANCELLED</text>
+        <path d="M360 352 H840" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="688" y="328" width="112" height="14" rx="2" fill="#f5f1e8"/><text x="744" y="339" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">RUN.CANCELLED</text>
+        <path d="M360 408 H120" fill="none" stroke="#46525c" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="204" y="384" width="72" height="14" rx="2" fill="#f5f1e8"/><text x="240" y="395" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">STOPPED</text>
+
+        <g>
+          <rect x="40" y="48" width="160" height="56" rx="6" fill="#fffcf5" stroke="#17212b"/>
+          <text x="120" y="72" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">Treasurer</text>
+          <text x="120" y="92" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">human control</text>
+        </g>
+        <g>
+          <rect x="280" y="48" width="160" height="56" rx="6" fill="#e4edf4" stroke="#315c7d" stroke-width="2"/>
+          <text x="360" y="72" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">RunController</text>
+          <text x="360" y="92" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">caps · state · abort</text>
+        </g>
+        <g>
+          <rect x="520" y="48" width="160" height="56" rx="6" fill="#f7e4e3" stroke="#a6323c"/>
+          <text x="600" y="72" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">SandboxGateway</text>
+          <text x="600" y="92" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">pending action</text>
+        </g>
+        <g>
+          <rect x="760" y="48" width="160" height="56" rx="6" fill="#fffcf5" stroke="#17212b"/>
+          <text x="840" y="72" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">AuditLog</text>
+          <text x="840" y="92" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">append only</text>
+        </g>
+
+        <rect x="332" y="448" width="296" height="36" rx="4" fill="#f7e4e3" stroke="#a6323c"/>
+        <text x="480" y="470" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" font-weight="600" text-anchor="middle">COMPLETED ACTIONS: 0 · NO LATER STEP RAN</text>
+
+        <line x1="40" y1="516" x2="920" y2="516" stroke="#c9c2b6"/>
+        <text x="40" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">LEGEND</text>
+        <line x1="128" y1="540" x2="160" y2="540" stroke="#a6323c" stroke-width="1.4" marker-end="url(#arrow-hold)"/><text x="168" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">CONTROL</text>
+        <line x1="276" y1="540" x2="308" y2="540" stroke="#46525c" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="316" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">RETURN</text>
+        <rect x="420" y="532" width="20" height="16" rx="2" fill="#315c7d" fill-opacity=".08" stroke="#315c7d"/><text x="448" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">ACTIVE</text>
+        <text x="920" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="end">CANCELLATION IS AUDITED, NOT SILENT</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

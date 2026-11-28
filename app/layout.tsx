@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   title: "BoardReceipt",
   description: "The agent that stops a bad HOA invoice before the board pays it.",
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoardReceipt trust boundary</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f5f1e8; --raised:#fffcf5; --ink:#17212b; --soft:#46525c; --rule:#c9c2b6; --hold:#a6323c; --release:#2f6b4f; --evidence:#315c7d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'IBM Plex Sans','Geist',Arial,sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px; }
+    .frame { width:100%; max-width:1200px; }
+    .eyebrow { font-family:'IBM Plex Mono','Geist Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin-bottom:8px; }
+    h1 { font-family:'Newsreader','Instrument Serif',Georgia,serif; font-size:32px; font-weight:600; margin-bottom:24px; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:960px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · secure paved road</p>
+    <h1>Trust boundary: evidence in, sandbox action out</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="trust-boundary-title trust-boundary-desc">
+        <title id="trust-boundary-title">BoardReceipt trust boundary</title>
+        <desc id="trust-boundary-desc">A treasurer signs into the trusted server, extraction returns facts, PostgreSQL supplies evidence to the deterministic policy engine, and only the sandbox gateway can mutate the ledger while the worker refreshes official sources.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#46525c"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#315c7d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a6323c"/></marker>
+        </defs>
+        <rect width="960" height="600" fill="#f5f1e8"/>
+
+        <rect x="40" y="80" width="180" height="360" rx="8" fill="#46525c" fill-opacity=".03" stroke="#c9c2b6" stroke-width="1"/>
+        <rect x="52" y="84" width="92" height="16" rx="2" fill="#f5f1e8"/><text x="98" y="96" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" letter-spacing=".12em">BROWSER</text>
+        <rect x="260" y="80" width="440" height="360" rx="8" fill="#315c7d" fill-opacity=".035" stroke="#8c857a" stroke-width="1"/>
+        <rect x="272" y="84" width="116" height="16" rx="2" fill="#f5f1e8"/><text x="330" y="96" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" letter-spacing=".12em">TRUSTED SERVER</text>
+        <rect x="740" y="80" width="180" height="360" rx="8" fill="#46525c" fill-opacity=".03" stroke="#c9c2b6" stroke-width="1"/>
+        <rect x="752" y="84" width="124" height="16" rx="2" fill="#f5f1e8"/><text x="814" y="96" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" letter-spacing=".12em">SCHEDULED WORKER</text>
+
+        <path d="M196 216 H240 V152 H284" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="206" y="128" width="68" height="14" rx="2" fill="#f5f1e8"/><text x="240" y="139" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">SIGN IN</text>
+        <path d="M460 152 H484" fill="none" stroke="#a6323c" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M372 184 V240" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="382" y="204" width="76" height="14" rx="2" fill="#f5f1e8"/><text x="420" y="215" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">READ WRITE</text>
+        <path d="M460 272 H484" fill="none" stroke="#315c7d" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <path d="M580 304 V352" fill="none" stroke="#315c7d" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <rect x="590" y="320" width="52" height="14" rx="2" fill="#f5f1e8"/><text x="616" y="331" fill="#315c7d" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">DECIDE</text>
+        <path d="M484 384 H460" fill="none" stroke="#a6323c" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M830 304 V440 H272 V272 H284" fill="none" stroke="#46525c" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="556" y="416" width="88" height="14" rx="2" fill="#f5f1e8"/><text x="600" y="427" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">SNAPSHOT</text>
+
+        <g>
+          <rect x="64" y="180" width="132" height="72" rx="6" fill="#fffcf5" stroke="#46525c"/>
+          <rect x="72" y="186" width="52" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="98" y="196" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">ACTOR</text>
+          <text x="130" y="222" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Treasurer</text>
+          <text x="130" y="240" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">session + role</text>
+        </g>
+        <g>
+          <rect x="284" y="120" width="176" height="64" rx="6" fill="#fffcf5" stroke="#17212b"/>
+          <rect x="292" y="126" width="52" height="14" rx="2" fill="none" stroke="#17212b"/><text x="318" y="136" fill="#17212b" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">WEB</text>
+          <text x="372" y="158" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Next.js server</text>
+          <text x="372" y="176" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">actions · RBAC</text>
+        </g>
+        <g>
+          <rect x="484" y="120" width="192" height="64" rx="6" fill="#fffcf5" stroke="#a6323c"/>
+          <rect x="492" y="126" width="52" height="14" rx="2" fill="none" stroke="#a6323c"/><text x="518" y="136" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">MODEL</text>
+          <text x="580" y="158" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Structured extraction</text>
+          <text x="580" y="176" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">Token Factory · no tools</text>
+        </g>
+        <g>
+          <rect x="284" y="240" width="176" height="64" rx="6" fill="#e4edf4" stroke="#46525c"/>
+          <rect x="292" y="246" width="52" height="14" rx="2" fill="none" stroke="#46525c"/><text x="318" y="256" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">STORE</text>
+          <text x="372" y="278" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Evidence + records</text>
+          <text x="372" y="296" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">PostgreSQL · sources</text>
+        </g>
+        <g>
+          <rect x="484" y="240" width="192" height="64" rx="6" fill="#e4edf4" stroke="#315c7d" stroke-width="2"/>
+          <rect x="492" y="246" width="52" height="14" rx="2" fill="none" stroke="#315c7d"/><text x="518" y="256" fill="#315c7d" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">POLICY</text>
+          <text x="580" y="278" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Deterministic engine</text>
+          <text x="580" y="296" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">release · hold · review</text>
+        </g>
+        <g>
+          <rect x="484" y="352" width="192" height="64" rx="6" fill="#f7e4e3" stroke="#a6323c"/>
+          <rect x="492" y="358" width="60" height="14" rx="2" fill="none" stroke="#a6323c"/><text x="522" y="368" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">ACTION</text>
+          <text x="580" y="390" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sandbox gateway</text>
+          <text x="580" y="408" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">idempotent · ownership</text>
+        </g>
+        <g>
+          <rect x="284" y="352" width="176" height="64" rx="6" fill="#fffcf5" stroke="#17212b"/>
+          <rect x="292" y="358" width="52" height="14" rx="2" fill="none" stroke="#17212b"/><text x="318" y="368" fill="#17212b" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">AUDIT</text>
+          <text x="372" y="390" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Hash-chained log</text>
+          <text x="372" y="408" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">append only</text>
+        </g>
+        <g>
+          <rect x="764" y="240" width="132" height="64" rx="6" fill="#fffcf5" stroke="#46525c" stroke-dasharray="5,4"/>
+          <rect x="772" y="246" width="52" height="14" rx="2" fill="none" stroke="#46525c"/><text x="798" y="256" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle">CRON</text>
+          <text x="830" y="278" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" text-anchor="middle">Law monitor</text>
+          <text x="830" y="296" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" text-anchor="middle">hash · review</text>
+        </g>
+
+        <line x1="40" y1="516" x2="920" y2="516" stroke="#c9c2b6" stroke-width="1"/>
+        <text x="40" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">LEGEND</text>
+        <rect x="128" y="532" width="20" height="16" rx="3" fill="#fffcf5" stroke="#46525c"/><text x="156" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">INPUT</text>
+        <rect x="248" y="532" width="20" height="16" rx="3" fill="#e4edf4" stroke="#315c7d"/><text x="276" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">DECISION</text>
+        <rect x="388" y="532" width="20" height="16" rx="3" fill="#f7e4e3" stroke="#a6323c"/><text x="416" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">SANDBOX ONLY</text>
+        <line x1="556" y1="540" x2="588" y2="540" stroke="#46525c" stroke-dasharray="5,4"/><text x="596" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">SCHEDULED</text>
+        <text x="920" y="544" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="end">NO PRODUCTION PAYMENT · EMAIL · FILING · DELETE</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="decision-flow-title decision-flow-desc" id="decision-flow-root">
+        <title id="decision-flow-title">BoardReceipt decision flow</title>
+        <desc id="decision-flow-desc">Two invoices run through the same four policy checks: the valid invoice passes every rule and releases, while the unsupported invoice first fails contract scope and does not reach later checks, so it holds.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #decision-flow-root { --paper:#f5f1e8; --raised:#fffcf5; --ink:#17212b; --soft:#46525c; --rule:#c9c2b6; --hold:#a6323c; --release:#2f6b4f; --review:#9a6718; --evidence:#315c7d; }
+      #decision-flow-root { font-family: 'IBM Plex Sans',Arial,sans-serif; color: var(--ink); }
+      #decision-flow-root .diagram-container { width:100%; overflow-x:auto; }
+      #decision-flow-root .diagram-container { overflow-x:visible; }</style>
+          <marker id="decision-flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#46525c"/></marker>
+          <marker id="decision-flow-arrow-release" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2f6b4f"/></marker>
+          <marker id="decision-flow-arrow-hold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a6323c"/></marker>
+        </defs>
+        <rect width="960" height="600" fill="#f5f1e8"/>
+
+        <rect x="220" y="56" width="220" height="48" rx="6" fill="#e3efe7" stroke="#2f6b4f"/>
+        <text x="330" y="78" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" letter-spacing=".12em">TRACE A</text>
+        <text x="330" y="96" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Valid invoice</text>
+        <rect x="580" y="56" width="220" height="48" rx="6" fill="#f7e4e3" stroke="#a6323c"/>
+        <text x="690" y="78" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" letter-spacing=".12em">TRACE B</text>
+        <text x="690" y="96" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Unsupported add-on</text>
+
+        <path d="M330 104 V136 M330 192 V216 M330 272 V296 M330 352 V376 M330 432 V472" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#decision-flow-arrow)"/>
+        <path d="M690 104 V136 M690 192 V216" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#decision-flow-arrow)"/>
+        <path d="M800 244 H848 V496 H800" fill="none" stroke="#a6323c" stroke-width="1.2" marker-end="url(#decision-flow-arrow-hold)"/>
+
+        <g font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600" fill="#17212b">
+          <text x="48" y="168">1 · Written contract</text>
+          <text x="48" y="248">2 · Contract scope</text>
+          <text x="48" y="328">3 · Bid threshold</text>
+          <text x="48" y="408">4 · Board approval</text>
+        </g>
+        <g font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9" fill="#46525c">
+          <text x="48" y="184">source + version</text>
+          <text x="48" y="264">line-by-line match</text>
+          <text x="48" y="344">10% budget rule</text>
+          <text x="48" y="424">recorded vote</text>
+        </g>
+
+        <g>
+          <rect x="220" y="136" width="220" height="56" rx="6" fill="#fffcf5" stroke="#2f6b4f"/>
+          <circle cx="246" cy="164" r="12" fill="#e3efe7" stroke="#2f6b4f"/><path d="m240 164 4 4 8-9" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+          <text x="272" y="160" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600">Contract found</text>
+          <text x="272" y="178" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">PASS</text>
+        </g>
+        <g>
+          <rect x="220" y="216" width="220" height="56" rx="6" fill="#fffcf5" stroke="#2f6b4f"/>
+          <circle cx="246" cy="244" r="12" fill="#e3efe7" stroke="#2f6b4f"/><path d="m240 244 4 4 8-9" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+          <text x="272" y="240" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600">Line is in scope</text>
+          <text x="272" y="258" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">PASS</text>
+        </g>
+        <g>
+          <rect x="220" y="296" width="220" height="56" rx="6" fill="#fffcf5" stroke="#2f6b4f"/>
+          <circle cx="246" cy="324" r="12" fill="#e3efe7" stroke="#2f6b4f"/><path d="m240 324 4 4 8-9" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+          <text x="272" y="320" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600">Bid rule satisfied</text>
+          <text x="272" y="338" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">PASS</text>
+        </g>
+        <g>
+          <rect x="220" y="376" width="220" height="56" rx="6" fill="#fffcf5" stroke="#2f6b4f"/>
+          <circle cx="246" cy="404" r="12" fill="#e3efe7" stroke="#2f6b4f"/><path d="m240 404 4 4 8-9" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+          <text x="272" y="400" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600">Approval not required</text>
+          <text x="272" y="418" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">PASS</text>
+        </g>
+
+        <g>
+          <rect x="580" y="136" width="220" height="56" rx="6" fill="#fffcf5" stroke="#2f6b4f"/>
+          <circle cx="606" cy="164" r="12" fill="#e3efe7" stroke="#2f6b4f"/><path d="m600 164 4 4 8-9" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+          <text x="632" y="160" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600">Contract found</text>
+          <text x="632" y="178" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">PASS</text>
+        </g>
+        <g>
+          <rect x="580" y="216" width="220" height="56" rx="6" fill="#f7e4e3" stroke="#a6323c" stroke-width="2"/>
+          <path d="m606 232 24 24 m0-24-24 24" fill="none" stroke="#a6323c" stroke-width="2"/>
+          <text x="644" y="240" fill="#17212b" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="12" font-weight="600">Add-on not in scope</text>
+          <text x="644" y="258" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">FAIL · FIRST DIVERGENCE</text>
+        </g>
+        <g>
+          <rect x="580" y="296" width="220" height="56" rx="6" fill="#f5f1e8" stroke="#8c857a" stroke-dasharray="5,4"/>
+          <text x="606" y="324" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">— NOT REACHED</text>
+          <text x="632" y="342" fill="#46525c" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="11">stopped at scope failure</text>
+        </g>
+        <g>
+          <rect x="580" y="376" width="220" height="56" rx="6" fill="#f5f1e8" stroke="#8c857a" stroke-dasharray="5,4"/>
+          <text x="606" y="404" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="9">— NOT REACHED</text>
+          <text x="632" y="422" fill="#46525c" font-family="'IBM Plex Sans','Geist',Arial,sans-serif" font-size="11">no inferred approval</text>
+        </g>
+
+        <rect x="220" y="472" width="220" height="48" rx="24" fill="#e3efe7" stroke="#2f6b4f" stroke-width="2"/>
+        <text x="330" y="502" fill="#2f6b4f" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="12" font-weight="600" text-anchor="middle">RELEASE · SANDBOX ONLY</text>
+        <rect x="580" y="472" width="220" height="48" rx="24" fill="#f7e4e3" stroke="#a6323c" stroke-width="2"/>
+        <text x="690" y="502" fill="#a6323c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="12" font-weight="600" text-anchor="middle">HOLD · REQUEST DOCUMENTS</text>
+
+        <line x1="40" y1="548" x2="920" y2="548" stroke="#c9c2b6"/>
+        <text x="40" y="576" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">LEGEND</text>
+        <circle cx="132" cy="572" r="8" fill="#e3efe7" stroke="#2f6b4f"/><text x="148" y="576" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">PASS</text>
+        <path d="m224 564 16 16 m0-16-16 16" stroke="#a6323c" stroke-width="2"/><text x="248" y="576" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">FAIL</text>
+        <rect x="324" y="564" width="16" height="16" rx="2" fill="#f5f1e8" stroke="#8c857a" stroke-dasharray="4,3"/><text x="348" y="576" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8">NOT REACHED</text>
+        <text x="920" y="576" fill="#46525c" font-family="'IBM Plex Mono','Geist Mono',ui-monospace,monospace" font-size="8" text-anchor="end">MODEL CONFIDENCE NEVER OVERRIDES A FAILED RULE</text>
+      </svg>
