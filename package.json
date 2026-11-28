@@ -20,6 +20,7 @@
     "test:e2e": "playwright test",
     "spike:keenable": "node --experimental-strip-types scripts/spike-keenable.ts",
     "spike:tokenfactory": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/spike-tokenfactory.ts",
+    "spike:solari": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/spike-solari.ts",
     "spike:treg": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/spike-treg.ts",
     "statutes:refresh": "node --experimental-strip-types scripts/fetch-statutes.ts",
     "law:check": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/law-check.ts",
@@ -27,6 +28,7 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.27",
+    "@solarisdk/browser": "0.5.2",
     "better-auth": "1.7.27",
     "date-fns": "4.4.0",
     "drizzle-orm": "0.45.4",

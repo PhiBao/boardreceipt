@@ -1,0 +1,27 @@
+{
+  "provider": "solari",
+  "sdk": "@solarisdk/browser@0.5.2",
+  "verifiedAt": "2026-11-28T17:23:55.503Z",
+  "capture": {
+    "sessionId": "Ajscn0Cdj4IyC5Ih0OCEHg3xVStUBz6ANLCuwa0vL6GRa2VslVCP_yp8lWRHoQ2f-ifRmhSukAk7WarncEwY85K08_n0b8yNDmUvxgKFakOZaCiDAPBNFZ70Z8cgvjzG-xVGrnkVBsuUhgtCyxXCcvVC4wgZvw-z-9KOkNC14hq4zyFSYnDMJbbmN1bmDEylvDGPWgB5Rckc.O4u6DrneBWBs_iTtY1XvCg",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2026/0720.3055",
+    "title": "Chapter 720 Section 3055 - 2026 Florida Statutes - The Florida Senate",
+    "text": "Skip to Navigation | Skip to Main Content | Skip to Site Map\n\nFLHouse.gov | Mobile Site\n\nSenate Tracker: Sign Up | Login\n\nGo to Bill:  \n2027\n2026 Org.\n2026F\n2026E\n2026D\n2026\n2025\n2025C\n2025B\n2025A\n2024 Org.\n2024\n2023C\n2023\n2023B\n2022A\n2022 Org.\n2022D\n2022C\n2022\n2021B\n2021A\n2021\n2020 Org.\n2020\n2019 I\n2019\n2018 Org.\n2018\n2017A\n2017\n2016 Org.\n2016\n2015C\n2015B\n2015A\n2015\n2014 Org.\n2014A\n2014\n2013\n2012 Org.\n2012B\n2012\n2011\n2010A\n2010 Org.\n2010C\n2010\n2009B\n2009\n2009A\n2008 Org.\n2008\n2007D\n2007C\n2007B\n2007\n2007A\n2006 Org.\n2006\n2005B\n2005\n2004A\n2004 Org.\n2004\n2003E\n2003D\n2003C\n2003B\n2003A\n2003\n2002 Org.\n2002E\n2002D\n2002\n2001C\n2001B\n2001\n2000A (Dec.)\n2000 Org.\n2000\n2000A (Jan.)\n1999\n1998 Org\n1998\n  Find Statutes: \n2026\n2025\n2024\n2023\n2022\n2021\n2020\n2019\n2018\n2017\n2016\n2015\n2014\n2013\n2012\n2011\n2010\n2009\n2008\n2007\n2006\n2005\n2004\n2003\n2002\n2001\n2000\n1999\n1998\n1997\n    Search  \nHome\nSenators\n\nSenator List\n\nFind Your Legislators\n\nDistrict Maps\n\nVote Disclosures\n\nCommittees\n\nCommittee List\n\nCommittee\nPublications\n\nSession\n\nBills\n\nCalendars\n\nJournals\n\nAppropriations\n\nConferences\n\nReports\n\nExecutive Appointments\n\nExecutive Suspensions\n\nRedistricting\n\nLaws\n\nStatutes\n\nHelp Searching\nStatutes\n\nConstitution\n\nLaws of Florida \n\nOrder - Legistore \n\nMedia\n\nVideo Broadcast\nSchedule\n\nPublications\n\nVideos\n\nTopics\n\nAbout\n\nEmployment\n\nAccessibility\n\nVisit Us\n\nContact Us\n\nPage Program\n\nOffices\n\nPresident's Office\n\nMajority Office\n\nMinority Office\n\nSecretary's Office\n\nReference\n\nGlossary\n\nFAQ\n\nHelp\n\nLinks\n\nSearch Tips\n\nPublications\n\nRules\n\nHandbooks\n\nAdvisory Opinions\n\nPublic Records\n\nTracker\n\nLogin\n\nSign Up\n\nTracker Help\n\nHome > Laws > 2026 Florida Statutes > Title XL > Chapter 720 > Section 3055\n\nSee All 2027 Bills that Cite this Section\n\n\n\n\nQuick Links\n\nGeneral Laws Conversion Table (2026) (PDF)\nFlorida Statutes Definitions Index (2026) (PDF)\nTable of Section Changes (2026) (PDF)\nPreface to the Florida Statutes (2026) (PDF)\nTable Tracing Session Laws to Florida Statutes (2026) (PDF)\nIndex to Special and Local Laws (1971-2026) (PDF)\nIndex to Special and Local Laws (1845-1970) (PDF)\nStatute Search Tips\n2026 Florida Statutes\nTitle XL\nREAL AND PERSONAL PROPERTY\t\nChapter 720\nHOMEOWNERS' ASSOCIATIONS\nEntire Chapter\n\tSECTION 3055\nContracts for products and services; in writing; bids; exceptions.",
+    "contentHash": "e669616303d01f95df7f37fb948fa0517888314811b30220cc03613f44178139",
+    "capturedAt": "2026-11-28T17:23:55.501Z",
+    "browserVersion": "151.0.7922.34",
+    "recordingEnabled": true,
+    "stealthEnabled": true,
+    "egress": {
+      "country": "us",
+      "tier": "residential",
+      "timezoneId": "America/New_York"
+    },
+    "released": true,
+    "replay": {
+      "available": true,
+      "expiresInSeconds": 900,
+      "contentEncoding": "identity"
+    }
+  }
+}
