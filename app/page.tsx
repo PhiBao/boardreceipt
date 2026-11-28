@@ -1,0 +1,17 @@
+export default function Home() {
+  return (
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-8 py-16">
+      <p className="text-xs tracking-[0.24em] text-[var(--ink-soft)]">HOA EVIDENCE AGENT</p>
+      <h1 className="mt-5 text-4xl font-semibold tracking-tight">BOARDRECEIPT</h1>
+      <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--ink-soft)]">
+        The agent that stops a bad HOA invoice before the board pays it.
+      </p>
+      <div className="mt-10 border-l-4 border-[var(--hold)] bg-[var(--paper-raised)] p-5">
+        <p className="text-sm font-semibold">HOLD</p>
+        <p className="mt-2 text-sm text-[var(--ink-soft)]">
+          Every decision will show the invoice line, contract clause, approval record, and rule that justify it.
+        </p>
+      </div>
+    </main>
+  );
+}
