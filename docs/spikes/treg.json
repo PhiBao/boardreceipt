@@ -1,0 +1,73 @@
+{
+  "verifiedAt": "2026-11-28T17:16:53.052Z",
+  "provider": "treg",
+  "org": "my-team-16364",
+  "company": {
+    "receipt": {
+      "endpoint": "companyenrich.companies.enrich",
+      "status": 200,
+      "callId": "b5679b1e682a44cabcabe9f8d0642624",
+      "costMicro": 0,
+      "originalCostMicro": null,
+      "replayed": false,
+      "servedBy": null
+    },
+    "summary": {
+      "name": "Stripe",
+      "domain": "stripe.com",
+      "website": "https://stripe.com",
+      "industry": "Finance"
+    }
+  },
+  "idempotentReplay": {
+    "receipt": {
+      "endpoint": "companyenrich.companies.enrich",
+      "status": 200,
+      "callId": "b5679b1e682a44cabcabe9f8d0642624",
+      "costMicro": 0,
+      "originalCostMicro": 0,
+      "replayed": true,
+      "servedBy": null
+    },
+    "confirmed": true
+  },
+  "webSearch": {
+    "receipt": {
+      "endpoint": "treg.web.search",
+      "status": 200,
+      "callId": "0420e175c8f04e3d9c2a95b46cb2d2e9",
+      "costMicro": 150,
+      "originalCostMicro": null,
+      "replayed": false,
+      "servedBy": "crawl4ai.web.search"
+    },
+    "servedBy": "crawl4ai.web.search",
+    "results": [
+      {
+        "title": "Chapter 720 - 2010 Florida Statutes",
+        "url": "https://www.flsenate.gov/Laws/Statutes/2010/Chapter720/All"
+      },
+      {
+        "title": "Chapter 720 - 2016 Florida Statutes",
+        "url": "https://www.flsenate.gov/laws/statutes/2016/chapter720/all"
+      },
+      {
+        "title": "2018 Florida Statutes - The Florida Senate",
+        "url": "https://flsenate.gov/Laws/Statutes/2018?chapter=720"
+      },
+      {
+        "title": "Chapter 720 - 2011 Florida Statutes",
+        "url": "https://www.flsenate.gov/Laws/Statutes/2011/Chapter720/All"
+      },
+      {
+        "title": "Chapter 720 - 2026 Florida Statutes - The Florida Senate",
+        "url": "https://www.flsenate.gov/Laws/Statutes/2026/Chapter720/Part_I"
+      }
+    ]
+  },
+  "capRefusal": {
+    "status": 402,
+    "code": "route_max_cost"
+  },
+  "totalCostMicro": 150
+}
