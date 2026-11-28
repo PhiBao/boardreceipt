@@ -6,6 +6,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -139,7 +140,7 @@ export const approvals = pgTable("approvals", {
 }, (table) => [index("approvals_association_idx").on(table.associationId)]);
 
 export const rules = pgTable("rules", {
-  id: text("id").primaryKey(),
+  id: text("id").notNull(),
   jurisdiction: text("jurisdiction").notNull().default("FL"),
   sourceUrl: text("source_url").notNull(),
   sourceSnapshotHash: text("source_snapshot_hash").notNull(),
@@ -148,7 +149,26 @@ export const rules = pgTable("rules", {
   parameters: jsonb("parameters").notNull().default({}),
   active: boolean("active").notNull().default(true),
   createdAt,
-}, (table) => [uniqueIndex("rules_id_version_unique").on(table.id, table.version)]);
+}, (table) => [
+  primaryKey({ columns: [table.id, table.version] }),
+  index("rules_source_url_idx").on(table.sourceUrl),
+]);
+
+export const reviewTasks = pgTable("review_tasks", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  ruleId: text("rule_id").notNull(),
+  ruleVersion: text("rule_version").notNull(),
+  previousHash: text("previous_hash").notNull(),
+  observedHash: text("observed_hash").notNull(),
+  sourceUrl: text("source_url").notNull(),
+  status: text("status").notNull().default("open"),
+  createdAt,
+  resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: "string" }),
+}, (table) => [
+  uniqueIndex("review_tasks_change_unique").on(table.associationId, table.ruleId, table.ruleVersion, table.observedHash),
+  index("review_tasks_association_status_idx").on(table.associationId, table.status),
+]);
 
 export const evidenceLinks = pgTable("evidence_links", {
   id: text("id").primaryKey(),

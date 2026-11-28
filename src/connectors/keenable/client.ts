@@ -20,13 +20,14 @@ export function createKeenableClient(): Keenable {
   });
 }
 
-export async function fetchOfficialSource(url: string): Promise<OfficialSourceSnapshot> {
+export async function fetchOfficialSource(url: string, signal?: AbortSignal): Promise<OfficialSourceSnapshot> {
   const client = createKeenableClient();
   const response = await client.fetch([url], {
     maxAgeHours: 0,
     maxChars: 50_000,
     timeoutMs: 30_000,
     maxRetries: 1,
+    signal,
   });
   const page = response.results[0];
 
