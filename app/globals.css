@@ -18,6 +18,15 @@ body {
   outline-offset: 2px;
 }
 
+.evidence-thread {
+  animation: evidence-draw var(--motion-evidence) var(--easing-evidence) both;
+}
+
+@keyframes evidence-draw {
+  from { transform: translateX(-6px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
