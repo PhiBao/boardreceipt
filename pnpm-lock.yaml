@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      keenable:
+        specifier: 0.3.0
+        version: 0.3.0
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.13)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1744,6 +1747,10 @@ packages:
   jsx-ast-utils@3.3.5:
     resolution: {integrity: sha512-ZZow9HBI5O6EPgSJLUb8n2NKgmVWTwCvHGwFuJlMjvLFqlGG6pjirPhtdsseaLZjSibD8eegzmYpUZwoIlj2cQ==}
     engines: {node: '>=4.0'}
+
+  keenable@0.3.0:
+    resolution: {integrity: sha512-610cuxZUjSAiWQ7StIEcWDCfGvx8DC4pP7PdMEbMxu2caT02pSTBSUcA54z8/H8H1Yl8FCpI/ZPfXhfOTulzDw==}
+    engines: {node: '>=18'}
 
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
@@ -4024,6 +4031,8 @@ snapshots:
       array.prototype.flat: 1.3.3
       object.assign: 4.1.7
       object.values: 1.2.1
+
+  keenable@0.3.0: {}
 
   keyv@5.6.0:
     dependencies:
