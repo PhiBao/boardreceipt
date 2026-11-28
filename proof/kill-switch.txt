@@ -1,0 +1,8 @@
+fixture=true
+run=proof-kill-1795889556048-774b11c0
+state=cancelled
+cancellation_requested=true
+actions=1
+completed_actions=0
+cancelled_actions=1
+no_later_action=true

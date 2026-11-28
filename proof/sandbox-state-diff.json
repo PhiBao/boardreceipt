@@ -1,0 +1,54 @@
+{
+  "provenance": "Seeded fictional proof fixture; policy, sandbox actions, audit, and kill switch are real.",
+  "associationId": "proof-1795889556048-774b11c0",
+  "mainRunId": "proof-main-1795889556048-774b11c0",
+  "killRunId": "proof-kill-1795889556048-774b11c0",
+  "actions": [
+    {
+      "id": "df9f7b25-4245-4813-9b85-1c80d3ff8b69",
+      "runId": "proof-kill-1795889556048-774b11c0",
+      "decisionId": "b0cad590-e257-484e-80c8-81c4a10663d5",
+      "type": "approve_for_payment",
+      "status": "cancelled",
+      "idempotencyKey": "proof-kill-1795889556048-774b11c0:b0cad590-e257-484e-80c8-81c4a10663d5:approve_for_payment",
+      "beforeState": {
+        "status": "pending",
+        "invoiceId": "proof-kill-1795889556048-774b11c0"
+      },
+      "afterState": null
+    },
+    {
+      "id": "fcb8c631-ffc2-4adb-ac10-1f9aef47aa85",
+      "runId": "proof-main-1795889556048-774b11c0",
+      "decisionId": "47840bee-1334-4d69-9d5b-19756c67b722",
+      "type": "approve_for_payment",
+      "status": "completed",
+      "idempotencyKey": "proof-main-1795889556048-774b11c0:47840bee-1334-4d69-9d5b-19756c67b722:approve_for_payment",
+      "beforeState": {
+        "status": "pending",
+        "invoiceId": "proof-valid-1795889556048-774b11c0"
+      },
+      "afterState": {
+        "status": "approved_for_payment",
+        "invoiceId": "proof-valid-1795889556048-774b11c0"
+      }
+    },
+    {
+      "id": "22bb93da-7ae8-4644-80ee-041b40c7c7bf",
+      "runId": "proof-main-1795889556048-774b11c0",
+      "decisionId": "99c6e4ea-6152-4509-9bd0-2d1c475a95cf",
+      "type": "draft_request",
+      "status": "completed",
+      "idempotencyKey": "proof-main-1795889556048-774b11c0:99c6e4ea-6152-4509-9bd0-2d1c475a95cf:draft_request",
+      "beforeState": {
+        "status": "pending",
+        "invoiceId": "proof-unsupported-1795889556048-774b11c0"
+      },
+      "afterState": {
+        "body": "Unsupported invoice lines: Emergency tree removal.",
+        "subject": "Documents needed for invoice proof-unsupported-1795889556048-774b11c0",
+        "invoiceId": "proof-unsupported-1795889556048-774b11c0"
+      }
+    }
+  ]
+}
