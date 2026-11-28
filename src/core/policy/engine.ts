@@ -17,6 +17,7 @@ export interface PolicyContext {
   bid?: BidRecord;
   approval?: ApprovalRecord;
   vendor?: VendorRecord;
+  requiresApproval?: boolean;
 }
 
 export interface RuleOutcome {

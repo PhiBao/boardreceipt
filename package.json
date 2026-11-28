@@ -18,11 +18,13 @@
     "auth:seed": "node --experimental-strip-types scripts/seed-demo-user.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "spike:keenable": "node --experimental-strip-types scripts/spike-keenable.ts"
+    "spike:keenable": "node --experimental-strip-types scripts/spike-keenable.ts",
+    "statutes:refresh": "node --experimental-strip-types scripts/fetch-statutes.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.27",
     "better-auth": "1.7.27",
+    "date-fns": "4.4.0",
     "drizzle-orm": "0.45.4",
     "keenable": "0.3.0",
     "next": "16.4.6",

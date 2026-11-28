@@ -98,6 +98,8 @@ export const contractRecordSchema = z.object({
   effectiveAt: timestamp,
   expiresAt: timestamp.optional(),
   annualValueCents: cents.optional(),
+  bidRequirement: z.enum(["required", "exempt", "unknown"]).default("unknown"),
+  bidExceptionReason: z.string().optional(),
   clauses: z.array(contractClauseSchema).min(1),
   sourceDocumentId: id,
 }).strict();
@@ -111,6 +113,7 @@ export const bidRecordSchema = z.object({
   receivedAt: timestamp,
   status: z.enum(["submitted", "accepted", "rejected"]),
   sourceDocumentId: id,
+  sourceAnchor: sourceAnchorSchema,
 }).strict();
 
 export const approvalRecordSchema = z.object({

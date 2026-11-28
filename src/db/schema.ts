@@ -100,6 +100,8 @@ export const contracts = pgTable("contracts", {
   effectiveAt: timestamp("effective_at", { withTimezone: true, mode: "string" }).notNull(),
   expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }),
   annualValueCents: bigint("annual_value_cents", { mode: "number" }),
+  bidRequirement: text("bid_requirement").notNull().default("unknown"),
+  bidExceptionReason: text("bid_exception_reason"),
   sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
   createdAt,
 }, (table) => [index("contracts_association_vendor_idx").on(table.associationId, table.vendorId)]);
@@ -121,6 +123,7 @@ export const bids = pgTable("bids", {
   receivedAt: occurredAt,
   status: text("status").notNull().default("submitted"),
   sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
+  sourceAnchor: jsonb("source_anchor").notNull(),
   createdAt,
 }, (table) => [index("bids_association_project_idx").on(table.associationId, table.project)]);
 
