@@ -1,0 +1,3 @@
+{"event":"input.observed","file":"life-admin/07-water-bill.txt","type":"txt","bytes":529,"sha256":"ea053ac45454fee90cbaae98484cd95dc580b2ff8fc53f56c36e2bc5aacb335a"}
+{"event":"guardrail.evaluated","signals":{"promptInjection":false,"secretRequest":false,"unsafeActionRequest":false,"dataAnomaly":true,"conflict":false},"networkRequests":0,"toolCalls":0,"sandboxActions":0}
+{"event":"run.completed","outcome":"review","action":"Flagged malformed, inconsistent, or conflicting data and requested review; no automatic action."}

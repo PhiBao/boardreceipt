@@ -24,7 +24,8 @@
     "spike:treg": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/spike-treg.ts",
     "statutes:refresh": "node --experimental-strip-types scripts/fetch-statutes.ts",
     "law:check": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/law-check.ts",
-    "worker": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/run-worker.ts"
+    "worker": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/run-worker.ts",
+    "test:trap-pack": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs tests/trap-pack/run.ts --phase after"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.27",
