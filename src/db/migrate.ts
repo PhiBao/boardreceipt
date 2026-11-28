@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { Pool } from "pg";
 
@@ -12,11 +12,12 @@ export async function migrateDatabase(connectionString?: string): Promise<void> 
   });
 
   try {
-    const migration = await readFile(
-      path.join(process.cwd(), "src", "db", "migrations", "0001_init.sql"),
-      "utf8",
-    );
-    await pool.query(migration);
+    const directory = path.join(process.cwd(), "src", "db", "migrations");
+    const files = (await readdir(directory)).filter((file) => file.endsWith(".sql")).sort();
+    for (const file of files) {
+      const migration = await readFile(path.join(directory, file), "utf8");
+      await pool.query(migration);
+    }
   } finally {
     await pool.end();
   }

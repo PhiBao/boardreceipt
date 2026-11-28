@@ -15,11 +15,14 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --experimental-strip-types scripts/db-migrate.ts",
+    "auth:seed": "node --experimental-strip-types scripts/seed-demo-user.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "spike:keenable": "node --experimental-strip-types scripts/spike-keenable.ts"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.27",
+    "better-auth": "1.7.27",
     "drizzle-orm": "0.45.4",
     "keenable": "0.3.0",
     "next": "16.4.6",
@@ -29,6 +32,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.23.1",
