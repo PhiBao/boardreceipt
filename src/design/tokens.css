@@ -13,4 +13,21 @@
   --review-bg: #f6ecd8;
   --evidence: #315c7d;
   --evidence-bg: #e4edf4;
+  --black: #111111;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-document: 2px;
+  --radius-control: 4px;
+  --motion-state: 120ms;
+  --motion-evidence: 180ms;
+  --motion-panel: 240ms;
+  --easing-evidence: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
