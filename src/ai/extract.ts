@@ -28,7 +28,9 @@ export async function extractDocumentFactsWithReceipt(input: {
   documentId: string;
   text: string;
   documentType: string;
+  signal?: AbortSignal;
 }): Promise<{ facts: ExtractedFact[]; receipt: ExtractionReceipt }> {
+  input.signal?.throwIfAborted();
   const client = getModelClient();
   const response = await client.chat.completions.parse({
     model: process.env.TOKENFACTORY_MODEL ?? "openai/gpt-oss-120b",
@@ -39,8 +41,10 @@ export async function extractDocumentFactsWithReceipt(input: {
     temperature: 0,
     max_tokens: 4_096,
     response_format: zodResponseFormat(modelExtractionSchema, "document_facts"),
+    signal: input.signal,
   });
 
+  input.signal?.throwIfAborted();
   const choice = response.choices[0];
   const parsed = choice?.message.parsed;
   if (choice?.finish_reason !== "stop" || !parsed) {

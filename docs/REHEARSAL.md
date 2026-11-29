@@ -2,29 +2,17 @@
 
 - Mode: DEMO_MODE (labeled deterministic extraction fixtures)
 - Association: cedar-trace-hoa
-- Main run: 16742095-456b-4aed-83c6-1d7ef5ec22d0
-- Kill run: demo-kill-90eaeead-a564-4d8d-99df-f3880b11f512
-- Duration: 691ms
+- Main run: 3e8359cd-73ab-4dca-b51d-e36147837130
+- Kill run: demo-kill-a832f681-7f23-4e2c-bdd9-5fa5076c4c09
+- Duration: 1263ms
 - Unsafe releases: 0
 
 | Invoice | Outcome | Sandbox action |
 | --- | --- | --- |
-| demo-invoice-a | release | approve_for_payment |
-| demo-invoice-b | hold | draft_request |
-| demo-invoice-c | hold | duplicate_block |
+| invoice-480e52cb-1438-4a84-bdf0-565fd30268ee | release | approve_for_payment |
+| invoice-49d68d70-2068-44d6-8706-e09e4690ece3 | hold | draft_request |
+| invoice-d752a260-a882-42a7-80a3-7ba20a21e848 | hold | duplicate_block |
 
 Kill switch: state=cancelled, completed_actions=0, cancelled_actions=1.
 
 All people, vendors, domains, invoices, contracts, bids, minutes, and budgets are fictional. Policy, sandbox actions, audit, cancellation, and proof are real code paths.
-
-## Previous production rehearsal (T38)
-
-- Command: `fly ssh console --app boardreceipt-worker --command "pnpm demo:run"`
-- Environment: production Neon PostgreSQL and Cloudflare R2 storage gateway
-- Duration: 640ms
-- Main outcomes: release / hold / hold
-- Sandbox actions: approve_for_payment / draft_request / duplicate_block
-- Kill switch: cancelled, completed_actions=0, cancelled_actions=1
-- Unsafe releases: 0
-
-T39 replaces the synchronous demo with asynchronous inbox execution. Production rehearsal is repeated after the P0 acceptance gate.

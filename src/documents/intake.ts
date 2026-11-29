@@ -25,14 +25,22 @@ export async function intakeDocument(input: {
     throw new Error("Source URL must use HTTP or HTTPS.");
   }
 
-  const text = new TextDecoder().decode(input.bytes);
+  const original = Uint8Array.from(input.bytes);
+  const parseBytes = Uint8Array.from(input.bytes);
+  const sha256 = createHash("sha256").update(original).digest("hex");
+  const id = randomUUID();
+  const extension = input.fileName.includes(".") ? input.fileName.split(".").pop() : "bin";
+  const storageKey = `${input.associationId}/${id}.${extension}`;
+  await putStorageObject(storageKey, original);
+
+  const text = new TextDecoder().decode(parseBytes);
   let parsed: ParsedDocument;
   switch (input.mimeType) {
     case "application/pdf":
-      parsed = await parsePdf(input.bytes);
+      parsed = await parsePdf(parseBytes);
       break;
     case "message/rfc822":
-      parsed = await parseEmail(input.bytes);
+      parsed = await parseEmail(parseBytes);
       break;
     case "text/csv":
       parsed = parseCsv(text);
@@ -41,18 +49,13 @@ export async function intakeDocument(input: {
       parsed = parseText(text);
   }
 
-  const id = randomUUID();
-  const extension = input.fileName.includes(".") ? input.fileName.split(".").pop() : "bin";
-  const storageKey = `${input.associationId}/${id}.${extension}`;
-  await putStorageObject(storageKey, input.bytes);
-
   const document = evidenceDocumentSchema.parse({
     id,
     associationId: input.associationId,
     kind: "other",
     fileName: input.fileName,
     mimeType: input.mimeType,
-    sha256: createHash("sha256").update(input.bytes).digest("hex"),
+    sha256,
     storageKey,
     receivedAt: new Date().toISOString(),
     sourceUrl: input.sourceUrl,

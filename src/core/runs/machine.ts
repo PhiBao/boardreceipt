@@ -4,8 +4,8 @@ export type RunState = RunContext["state"];
 
 const transitions: Record<RunState, RunState[]> = {
   observe: ["normalize", "held", "review", "cancelled", "failed"],
-  normalize: ["match", "held", "review", "cancelled", "failed"],
-  match: ["verify", "held", "review", "cancelled", "failed"],
+  normalize: ["match", "completed", "held", "review", "cancelled", "failed"],
+  match: ["verify", "completed", "held", "review", "cancelled", "failed"],
   verify: ["decide", "held", "review", "cancelled", "failed"],
   decide: ["act", "held", "review", "cancelled", "failed"],
   act: ["record", "held", "review", "cancelled", "failed"],

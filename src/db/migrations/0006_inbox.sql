@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS inbox_items (
   id text PRIMARY KEY,
+  sequence bigserial,
   association_id text NOT NULL REFERENCES associations(id) ON DELETE CASCADE,
   run_id text NOT NULL UNIQUE REFERENCES runs(id) ON DELETE CASCADE,
   document_id text REFERENCES documents(id) ON DELETE SET NULL,

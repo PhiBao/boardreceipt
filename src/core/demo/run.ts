@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
 import type { DecisionReceipt, RunContext } from "@/core/contracts";
@@ -6,7 +8,7 @@ import { decide } from "@/core/decisions/decide";
 import { matchInvoice } from "@/core/matching/match-invoice";
 import { RunCancelledError, RunController } from "@/core/runs/controller";
 import { executeSandboxAction } from "@/connectors/sandbox/gateway";
-import { enqueueStoredDocument } from "@/core/inbox/store";
+import { enqueueInboxDocument } from "@/core/inbox/store";
 import { loadAssociationRecords } from "@/core/pipeline/records";
 import { runInboxCycle } from "../../../worker/src/inbox";
 
@@ -24,23 +26,28 @@ export interface DemoRunInput {
   associationId?: string;
 }
 
-const demoDocumentIds = ["demo-doc-invoice-a", "demo-doc-invoice-b", "demo-doc-invoice-c"];
+const demoFiles = ["contract.pdf", "bids.pdf", "minutes.pdf", "budget.csv", "invoice-a.pdf", "invoice-b.pdf", "invoice-c.pdf"] as const;
 
 async function resetDemoInbox(associationId: string): Promise<void> {
   const client = await database.connect();
   try {
     await client.query("BEGIN");
-    const existing = await client.query(
-      "SELECT run_id FROM inbox_items WHERE association_id=$1 AND document_id=ANY($2::text[])",
-      [associationId, demoDocumentIds],
-    );
-    const runIds = existing.rows.map((row) => String(row.run_id));
-    await client.query("DELETE FROM inbox_items WHERE association_id=$1 AND document_id=ANY($2::text[])", [associationId, demoDocumentIds]);
-    if (runIds.length > 0) {
-      await client.query("DELETE FROM actions WHERE run_id=ANY($1::text[])", [runIds]);
-      await client.query("DELETE FROM decisions WHERE run_id=ANY($1::text[])", [runIds]);
-      await client.query("DELETE FROM runs WHERE id=ANY($1::text[])", [runIds]);
-    }
+    await client.query("DELETE FROM inbox_items WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM actions WHERE run_id IN (SELECT id FROM runs WHERE association_id=$1)", [associationId]);
+    await client.query("DELETE FROM decisions WHERE run_id IN (SELECT id FROM runs WHERE association_id=$1)", [associationId]);
+    await client.query("DELETE FROM runs WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM invoice_lines WHERE invoice_id IN (SELECT id FROM invoices WHERE association_id=$1)", [associationId]);
+    await client.query("DELETE FROM invoices WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM contract_clauses WHERE contract_id IN (SELECT id FROM contracts WHERE association_id=$1)", [associationId]);
+    await client.query("DELETE FROM contracts WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM bids WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM approvals WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM evidence_links WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM connector_receipts WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM review_tasks WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM vendors WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM facts WHERE association_id=$1", [associationId]);
+    await client.query("DELETE FROM documents WHERE association_id=$1", [associationId]);
     await client.query("COMMIT");
   } catch (error) {
     await client.query("ROLLBACK").catch(() => undefined);
@@ -65,9 +72,9 @@ async function waitForDemoRuns(runIds: string[], timeoutMs = 90_000): Promise<vo
   throw new Error("Demo inbox runs did not finish within 90 seconds.");
 }
 
-async function runKillProof(associationId: string, invoiceId: string, runId: string): Promise<DemoRunResult["kill"]> {
+async function runKillProof(associationId: string, invoiceNumber: string, runId: string): Promise<DemoRunResult["kill"]> {
   const records = await loadAssociationRecords(associationId);
-  const invoice = records.invoices.find((item) => item.id === invoiceId);
+  const invoice = records.invoices.find((item) => item.invoiceNumber === invoiceNumber);
   if (!invoice) throw new Error("Kill-switch invoice is missing.");
   const createdAt = new Date().toISOString();
   await database.query(
@@ -139,41 +146,57 @@ async function runKillProof(associationId: string, invoiceId: string, runId: str
 }
 
 async function enqueueDemoInboxUnlocked(associationId: string): Promise<string[]> {
-  const records = await loadAssociationRecords(associationId);
-  if (!records.invoices.some((invoice) => invoice.id === "demo-invoice-a")) {
-    throw new Error("Demo records are missing. Run pnpm demo:seed first.");
-  }
+  const association = await database.query("SELECT id FROM associations WHERE id=$1", [associationId]);
+  if (!association.rows[0]) throw new Error("Demo association is missing. Run pnpm demo:seed first.");
   await resetDemoInbox(associationId);
+  const directory = path.join(process.cwd(), "fixtures", "demo");
   const runIds: string[] = [];
-  for (const documentId of demoDocumentIds) {
-    const enqueued = await enqueueStoredDocument({ associationId, documentId });
+  for (const fileName of demoFiles) {
+    const bytes = await readFile(path.join(directory, fileName));
+    const enqueued = await enqueueInboxDocument({
+      associationId,
+      fileName,
+      mimeType: fileName.endsWith(".pdf") ? "application/pdf" : "text/csv",
+      bytes: new Uint8Array(bytes),
+      sourceKey: `${associationId}/inbox/demo/${fileName}`,
+    });
     runIds.push(enqueued.item.runId);
   }
   return runIds;
 }
 
 async function runDemoUnlocked(input: DemoRunInput): Promise<DemoRunResult> {
+  process.env.DEMO_MODE = "1";
   const startedAt = Date.now();
   const associationId = input.associationId ?? "cedar-trace-hoa";
   const runIds = await enqueueDemoInboxUnlocked(associationId);
   await waitForDemoRuns(runIds);
 
+  const invoiceRunIds = runIds.slice(-3);
+  const inboxStates = await database.query(
+    "SELECT file_name,status,error FROM inbox_items WHERE run_id=ANY($1::text[]) ORDER BY sequence",
+    [invoiceRunIds],
+  );
+  const unsuccessful = inboxStates.rows.filter((item) => item.status !== "completed");
+  if (unsuccessful.length > 0) {
+    throw new Error(`Demo inbox runs did not all complete: ${JSON.stringify(unsuccessful)}`);
+  }
   const decisions: DemoRunResult["decisions"] = [];
-  for (const runId of runIds) {
+  for (const runId of invoiceRunIds) {
     const result = await database.query(
       `SELECT d.invoice_id,d.outcome,a.type FROM decisions d
-       JOIN actions a ON a.decision_id=d.id WHERE d.run_id=$1`,
+       LEFT JOIN actions a ON a.decision_id=d.id WHERE d.run_id=$1`,
       [runId],
     );
     const row = result.rows[0];
     if (!row) throw new Error(`Demo decision is missing for run ${runId}.`);
-    decisions.push({ invoiceId: String(row.invoice_id), outcome: row.outcome, action: String(row.type) });
+    decisions.push({ invoiceId: String(row.invoice_id), outcome: row.outcome, action: row.type ? String(row.type) : "none" });
   }
   const killRunId = `demo-kill-${randomUUID()}`;
-  const kill = await runKillProof(associationId, "demo-invoice-a", killRunId);
+  const kill = await runKillProof(associationId, "INV-1042", killRunId);
   return {
     associationId,
-    mainRunId: runIds[0],
+    mainRunId: invoiceRunIds[0],
     runIds,
     killRunId,
     durationMs: Date.now() - startedAt,

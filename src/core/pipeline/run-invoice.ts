@@ -1,18 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { database } from "@/db/client";
-import { appendAuditEvent } from "@/core/audit/log";
+import type { InboxItem } from "@/core/inbox/store";
 import type { DecisionReceipt, RunContext } from "@/core/contracts";
 import { decide } from "@/core/decisions/decide";
 import { matchInvoice, type InvoiceMatch } from "@/core/matching/match-invoice";
 import { RunCancelledError } from "@/core/runs/controller";
 import { executeSandboxAction } from "@/connectors/sandbox/gateway";
 import { createPipelineController } from "./controller";
+import { normalizeDocument, observeInboxDocument, type NormalizedDocument } from "./normalize";
 import { loadAssociationRecords } from "./records";
 
 export interface InvoicePipelineResult {
   runId: string;
   documentId: string;
-  outcome: DecisionReceipt["outcome"];
+  outcome: DecisionReceipt["outcome"] | "recorded";
   action: string | null;
 }
 
@@ -28,7 +29,7 @@ async function persistDecision(receipt: DecisionReceipt): Promise<void> {
 export async function runInvoicePipeline(input: {
   associationId: string;
   runId: string;
-  documentId: string;
+  inboxItem: InboxItem;
   signal?: AbortSignal;
 }): Promise<InvoicePipelineResult> {
   const run = await database.query("SELECT * FROM runs WHERE id=$1 AND association_id=$2", [input.runId, input.associationId]);
@@ -53,43 +54,62 @@ export async function runInvoicePipeline(input: {
   else input.signal?.addEventListener("abort", onAbort, { once: true });
 
   try {
+    let normalized: NormalizedDocument | undefined;
+    await controller.run([{
+      name: "observe", state: "observe", next: "normalize",
+      handler: async () => {
+        normalized = await observeInboxDocument({
+          associationId: input.associationId,
+          runId: input.runId,
+          inboxItem: input.inboxItem,
+          signal: input.signal,
+        });
+      },
+    }], { complete: false });
+    if (!normalized) throw new Error("Document observation did not produce a record.");
+    const observed = normalized;
+    const documentKind = observed.document.kind;
+    if (observed.hoaRelevant && observed.confidence < 0.7) {
+      await controller.transition("review");
+      return { runId: input.runId, documentId: observed.document.id, outcome: "review", action: null };
+    }
+
+    let missing: string[] = [];
+    await controller.run([{
+      name: "normalize", state: "normalize", next: "match",
+      handler: async () => {
+        if (documentKind === "other") return;
+        const result = await normalizeDocument({
+          associationId: input.associationId,
+          runId: input.runId,
+          document: observed.document,
+          signal: input.signal,
+        });
+        if (!result.ok) missing = result.missing;
+      },
+    }], { complete: false });
+
+    if (missing.length > 0) {
+      await controller.transition("review");
+      return { runId: input.runId, documentId: observed.document.id, outcome: "review", action: null };
+    }
+    if (documentKind !== "invoice") {
+      await controller.transition("completed");
+      return { runId: input.runId, documentId: observed.document.id, outcome: "recorded", action: null };
+    }
+
     const records = await loadAssociationRecords(input.associationId);
-    const orderedInvoices = [...records.invoices].sort((left, right) =>
-      left.issuedAt.localeCompare(right.issuedAt) || left.id.localeCompare(right.id));
-    const invoiceIndex = orderedInvoices.findIndex((invoice) => invoice.sourceDocumentId === input.documentId);
+    const orderedInvoices = [...records.invoices].sort((left, right) => left.issuedAt.localeCompare(right.issuedAt));
+    const invoiceIndex = orderedInvoices.findIndex((invoice) => invoice.sourceDocumentId === normalized?.document.id);
     const invoice = orderedInvoices[invoiceIndex];
     if (!invoice) {
       await controller.transition("review");
-      await appendAuditEvent({
-        associationId: input.associationId,
-        runId: input.runId,
-        actorType: "agent",
-        actorId: "boardreceipt",
-        type: "pipeline.review",
-        inputRefs: [input.documentId],
-        outputRef: "invoice record not available",
-        costMicro: 0,
-      });
-      return { runId: input.runId, documentId: input.documentId, outcome: "review", action: null };
+      return { runId: input.runId, documentId: normalized.document.id, outcome: "review", action: null };
     }
 
     let match: InvoiceMatch | undefined;
     let receipt: DecisionReceipt | undefined;
     await controller.run([
-      {
-        name: "observe", state: "observe", next: "normalize",
-        handler: async () => {
-          const result = await database.query("SELECT id FROM documents WHERE id=$1 AND association_id=$2", [input.documentId, input.associationId]);
-          if (!result.rows[0]) throw new Error("Inbox document is missing.");
-        },
-      },
-      {
-        name: "normalize", state: "normalize", next: "match",
-        handler: async () => {
-          const result = await database.query("SELECT count(*)::int AS count FROM facts WHERE document_id=$1", [input.documentId]);
-          if (Number(result.rows[0].count) === 0) throw new Error("No extracted facts are available.");
-        },
-      },
       {
         name: "match", state: "match", next: "verify",
         handler: async () => {
@@ -123,7 +143,7 @@ export async function runInvoicePipeline(input: {
     if (!receipt) throw new Error("Decision receipt was not produced.");
     if (receipt.outcome === "review") {
       await controller.transition("review");
-      return { runId: input.runId, documentId: input.documentId, outcome: "review", action: null };
+      return { runId: input.runId, documentId: normalized.document.id, outcome: "review", action: null };
     }
     await controller.run([
       {
@@ -136,7 +156,7 @@ export async function runInvoicePipeline(input: {
       { name: "record", state: "record", next: "completed", handler: async () => undefined },
     ]);
     const action = await database.query("SELECT type FROM actions WHERE decision_id=$1", [receipt.id]);
-    return { runId: input.runId, documentId: input.documentId, outcome: receipt.outcome, action: action.rows[0]?.type ?? null };
+    return { runId: input.runId, documentId: normalized.document.id, outcome: receipt.outcome, action: action.rows[0]?.type ?? null };
   } catch (error) {
     if (error instanceof RunCancelledError) throw error;
     throw error;

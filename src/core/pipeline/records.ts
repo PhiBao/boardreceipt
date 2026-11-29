@@ -78,7 +78,7 @@ export async function loadAssociationRecords(associationId: string): Promise<Ass
     sourceDocumentId: row.source_document_id,
     sourceAnchor: row.source_anchor,
   }));
-  const invoiceRows = await database.query("SELECT * FROM invoices WHERE association_id=$1 ORDER BY id", [associationId]);
+  const invoiceRows = await database.query("SELECT * FROM invoices WHERE association_id=$1 ORDER BY created_at,id", [associationId]);
   const invoices: InvoiceRecord[] = [];
   for (const row of invoiceRows.rows) {
     const lines = await database.query("SELECT * FROM invoice_lines WHERE invoice_id=$1 ORDER BY id", [row.id]);

@@ -78,7 +78,7 @@ export function matchInvoice(input: {
   const acceptedBids = input.bids.filter((bid) =>
     bid.vendorId === input.invoice.vendorId &&
     bid.status === "accepted" &&
-    (!contract || bid.project.toLowerCase().includes(contract.title.toLowerCase())),
+    (!contract || overlapScore(bid.project, contract.title) >= 0.5),
   );
   const bid = acceptedBids.sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))[0];
 

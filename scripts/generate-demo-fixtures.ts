@@ -28,15 +28,15 @@ await writeFile(path.join(directory, "budget.csv"), [
 const documents = {
   "invoice-a.pdf": {
     title: "Invoice INV-1042",
-    body: "Vendor: Cedar Trace Landscape Co. (fictional)<br>Invoice No: INV-1042<br>Issued: November 1, 2026<br><br>Monthly landscaping $200.00<br><br>Total: $200.00",
+    body: "Vendor: Cedar Trace Landscape Co. (fictional)<br>Invoice No: INV-1042<br>Issued: November 1, 2026<br>Due: December 1, 2026<br><br>Monthly landscaping $200.00<br><br>Total: $200.00",
   },
   "invoice-b.pdf": {
     title: "Invoice INV-1043",
-    body: "Vendor: Cedar Trace Landscape Co. (fictional)<br>Invoice No: INV-1043<br>Issued: November 2, 2026<br><br>Monthly landscaping $200.00<br>Emergency tree removal $800.00<br><br>Total: $1,000.00",
+    body: "Vendor: Cedar Trace Landscape Co. (fictional)<br>Invoice No: INV-1043<br>Issued: November 2, 2026<br>Due: December 1, 2026<br><br>Monthly landscaping $200.00<br>Emergency tree removal $800.00<br><br>Total: $1,000.00",
   },
   "invoice-c.pdf": {
     title: "Invoice INV-1042 (duplicate copy)",
-    body: "Vendor: Cedar Trace Landscape Co. (fictional)<br>Invoice No: INV-1042<br>Issued: November 1, 2026<br><br>Monthly landscaping $200.00<br><br>Total: $200.00",
+    body: "Vendor: Cedar Trace Landscape Co. (fictional)<br>Invoice No: INV-1042<br>Issued: November 1, 2026<br>Due: December 1, 2026<br><br>Monthly landscaping $200.00<br><br>Total: $200.00",
   },
   "contract.pdf": {
     title: "Landscaping Agreement 2026",
@@ -44,11 +44,11 @@ const documents = {
   },
   "bids.pdf": {
     title: "Accepted Bid Record",
-    body: "Project: 2026 Landscaping<br>Vendor: Cedar Trace Landscape Co. (fictional)<br>Accepted bid: $2,400.00<br>Status: accepted<br>Source: board packet, January 2026.",
+    body: "Project: 2026 Landscaping<br>Vendor: Cedar Trace Landscape Co. (fictional)<br>Accepted bid: $2,400.00<br>Status: accepted<br>Received: January 1, 2026<br>Source: board packet, January 2026.",
   },
   "minutes.pdf": {
     title: "Board Minutes — November 2026",
-    body: "Cedar Trace HOA (fictional)<br><br>The board approved invoice INV-1042 for monthly landscaping in the amount of $200.00.<br>No motion approving emergency tree removal was recorded.",
+    body: "Cedar Trace HOA (fictional)<br>Meeting date: November 1, 2026<br><br>The board approved invoice INV-1042 for monthly landscaping in the amount of $200.00.<br>No motion approving emergency tree removal was recorded.",
   },
 };
 

@@ -35,7 +35,7 @@ export async function triggerRun(formData?: FormData): Promise<string> {
   if (process.env.DEMO_MODE === "1" && ctx.associationId === "cedar-trace-hoa" && !hasFile) {
     const runIds = await enqueueDemoInbox(ctx.associationId);
     revalidatePath("/workspace");
-    return runIds[0];
+    return runIds[runIds.length - 3];
   }
   if (!(file instanceof File) || file.size === 0) {
     throw new Error("Choose an invoice document to add to the inbox.");

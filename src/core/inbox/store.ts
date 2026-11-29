@@ -6,6 +6,7 @@ import { getStorageObject, putStorageObject } from "@/storage";
 
 export interface InboxItem {
   id: string;
+  sequence: number;
   associationId: string;
   runId: string;
   documentId: string | null;
@@ -30,6 +31,7 @@ function safeFileName(fileName: string): string {
 function mapItem(row: Record<string, unknown>): InboxItem {
   return {
     id: String(row.id),
+    sequence: Number(row.sequence),
     associationId: String(row.association_id),
     runId: String(row.run_id),
     documentId: row.document_id ? String(row.document_id) : null,

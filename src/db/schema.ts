@@ -198,6 +198,7 @@ export const runs = pgTable("runs", {
 
 export const inboxItems = pgTable("inbox_items", {
   id: text("id").primaryKey(),
+  sequence: bigint("sequence", { mode: "number" }).notNull(),
   associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
   runId: text("run_id").notNull().unique().references(() => runs.id, { onDelete: "cascade" }),
   documentId: text("document_id").references(() => documents.id, { onDelete: "set null" }),

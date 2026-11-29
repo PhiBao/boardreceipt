@@ -53,6 +53,7 @@ export const extractedFactSchema = z.object({
   type: z.enum([
     "invoice_header",
     "invoice_line",
+    "contract_header",
     "contract_clause",
     "bid_total",
     "approval",
@@ -220,7 +221,7 @@ export const auditEventSchema = z.object({
 export const connectorReceiptSchema = z.object({
   id: id,
   associationId: id,
-  provider: z.enum(["treg", "keenable", "solari", "sandbox"]),
+  provider: z.enum(["tokenfactory", "treg", "keenable", "solari", "sandbox"]),
   callId: z.string().optional(),
   costMicro: z.number().int().nonnegative().optional(),
   status: z.enum(["success", "failure", "cancelled"]),

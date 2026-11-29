@@ -8,6 +8,7 @@ import { runInboxCycle } from "../../worker/src/inbox";
 
 const suffix = randomUUID().slice(0, 8);
 const associationId = `inbox-test-${suffix}`;
+process.env.DEMO_MODE = "1";
 
 beforeAll(async () => {
   await migrateDatabase();
@@ -24,16 +25,16 @@ afterAll(async () => {
 
 describe("association inbox", () => {
   it("claims a dropped object once and creates an unattended inbox run", async () => {
-    const bytes = new TextEncoder().encode("Fictional invoice intake test.\n");
+    const bytes = new TextEncoder().encode("Fictional out-of-scope note.\n");
     const first = await enqueueInboxDocument({
       associationId,
-      fileName: "invoice.txt",
+      fileName: "note.txt",
       mimeType: "text/plain",
       bytes,
     });
     const replay = await enqueueInboxDocument({
       associationId,
-      fileName: "invoice.txt",
+      fileName: "note.txt",
       mimeType: "text/plain",
       bytes,
     });
@@ -44,9 +45,9 @@ describe("association inbox", () => {
     const cycle = await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
     expect(cycle.claimed).toBeGreaterThan(0);
     const item = await database.query("SELECT * FROM inbox_items WHERE id=$1", [first.item.id]);
-    expect(item.rows[0]?.status).toBe("quarantined");
+    expect(item.rows[0]?.status).toBe("completed");
     const run = await database.query("SELECT trigger,state FROM runs WHERE id=$1", [first.item.runId]);
-    expect(run.rows[0]).toMatchObject({ trigger: "inbox", state: "review" });
+    expect(run.rows[0]).toMatchObject({ trigger: "inbox", state: "completed" });
   });
 
   it("discovers a file dropped under the association inbox prefix", async () => {
@@ -55,6 +56,6 @@ describe("association inbox", () => {
     const cycle = await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
     expect(cycle.discovered).toBeGreaterThan(0);
     const item = await database.query("SELECT * FROM inbox_items WHERE association_id=$1 AND source_key=$2", [associationId, key]);
-    expect(item.rows[0]).toMatchObject({ status: "quarantined", source_key: key });
+    expect(item.rows[0]).toMatchObject({ status: "completed", source_key: key });
   });
 });

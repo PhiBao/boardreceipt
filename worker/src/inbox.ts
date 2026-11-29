@@ -52,7 +52,7 @@ async function ingestAssociationInbox(associationId: string, signal: AbortSignal
   return discovered;
 }
 
-export async function runInboxCycle(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
+async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
   const result: InboxCycleResult = { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0 };
   if (input.signal.aborted) return result;
   result.recovered = await recoverStaleInboxItems();
@@ -62,7 +62,7 @@ export async function runInboxCycle(input: { signal: AbortSignal; limit?: number
     result.discovered += await ingestAssociationInbox(String(association.id), input.signal);
   }
 
-  const items = await claimInboxBatch(input.limit ?? 5);
+  const items = (await claimInboxBatch(input.limit ?? 10)).sort((left, right) => left.sequence - right.sequence);
   result.claimed = items.length;
   for (const item of items) {
     if (input.signal.aborted) break;
@@ -70,7 +70,7 @@ export async function runInboxCycle(input: { signal: AbortSignal; limit?: number
       const pipeline = await runInvoicePipeline({
         associationId: item.associationId,
         runId: item.runId,
-        documentId: item.documentId ?? item.id,
+        inboxItem: item,
         signal: input.signal,
       });
       await finishInboxItem({ id: item.id, status: pipeline.outcome === "review" && !pipeline.action ? "quarantined" : "completed" });
@@ -81,4 +81,22 @@ export async function runInboxCycle(input: { signal: AbortSignal; limit?: number
     }
   }
   return result;
+}
+
+export async function runInboxCycle(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
+  const lockKey = "boardreceipt-inbox-cycle";
+  for (;;) {
+    if (input.signal.aborted) return { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0 };
+    const client = await database.connect();
+    let acquired = false;
+    try {
+      const result = await client.query("SELECT pg_try_advisory_lock(hashtext($1)) AS acquired", [lockKey]);
+      acquired = result.rows[0]?.acquired === true;
+      if (acquired) return await runInboxCycleUnlocked(input);
+    } finally {
+      if (acquired) await client.query("SELECT pg_advisory_unlock(hashtext($1))", [lockKey]).catch(() => undefined);
+      client.release();
+    }
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
 }
