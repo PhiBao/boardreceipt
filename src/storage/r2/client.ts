@@ -1,4 +1,4 @@
-import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
 function configuration() {
   const accountId = process.env.R2_ACCOUNT_ID;
@@ -37,6 +37,31 @@ export async function getR2Object(key: string): Promise<Uint8Array> {
     const result = await client.send(new GetObjectCommand({ Bucket: config.bucket, Key: key }));
     if (!result.Body) throw new Error("R2 object was not found.");
     return result.Body.transformToByteArray();
+  } finally {
+    client.destroy();
+  }
+}
+
+export async function listR2Objects(prefix: string): Promise<string[]> {
+  const config = configuration();
+  const client = new S3Client({
+    region: "auto",
+    endpoint: `https://${config.accountId}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey },
+  });
+  const keys: string[] = [];
+  let continuationToken: string | undefined;
+  try {
+    do {
+      const result = await client.send(new ListObjectsV2Command({
+        Bucket: config.bucket,
+        Prefix: prefix,
+        ContinuationToken: continuationToken,
+      }));
+      for (const object of result.Contents ?? []) if (object.Key) keys.push(object.Key);
+      continuationToken = result.IsTruncated ? result.NextContinuationToken : undefined;
+    } while (continuationToken);
+    return keys.sort();
   } finally {
     client.destroy();
   }

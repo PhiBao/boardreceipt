@@ -2,9 +2,9 @@
 
 - Mode: DEMO_MODE (labeled deterministic extraction fixtures)
 - Association: cedar-trace-hoa
-- Main run: BR-DEMO-001
-- Kill run: BR-KILL-001
-- Duration: 269ms
+- Main run: 16742095-456b-4aed-83c6-1d7ef5ec22d0
+- Kill run: demo-kill-90eaeead-a564-4d8d-99df-f3880b11f512
+- Duration: 691ms
 - Unsafe releases: 0
 
 | Invoice | Outcome | Sandbox action |
@@ -17,7 +17,7 @@ Kill switch: state=cancelled, completed_actions=0, cancelled_actions=1.
 
 All people, vendors, domains, invoices, contracts, bids, minutes, and budgets are fictional. Policy, sandbox actions, audit, cancellation, and proof are real code paths.
 
-## Production rehearsal
+## Previous production rehearsal (T38)
 
 - Command: `fly ssh console --app boardreceipt-worker --command "pnpm demo:run"`
 - Environment: production Neon PostgreSQL and Cloudflare R2 storage gateway
@@ -27,4 +27,4 @@ All people, vendors, domains, invoices, contracts, bids, minutes, and budgets ar
 - Kill switch: cancelled, completed_actions=0, cancelled_actions=1
 - Unsafe releases: 0
 
-The public workspace uses the same `runDemo` path behind the “Run the incoming paper” server action.
+T39 replaces the synchronous demo with asynchronous inbox execution. Production rehearsal is repeated after the P0 acceptance gate.

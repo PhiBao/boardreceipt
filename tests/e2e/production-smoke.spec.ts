@@ -17,6 +17,6 @@ test("production smoke", async ({ page, request }) => {
   await page.goto(`${base}/workspace`);
   await expect(page.getByRole("heading", { name: "Today’s paper" })).toBeVisible();
   await page.getByRole("button", { name: "Run the incoming paper" }).click();
-  await expect(page).toHaveURL(/run=BR-DEMO-001/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/run=/, { timeout: 15_000 });
   await expect(page.getByLabel("Run status").getByText("completed", { exact: true })).toBeVisible({ timeout: 15_000 });
 });

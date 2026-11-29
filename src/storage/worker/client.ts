@@ -27,3 +27,17 @@ export async function getStorageWorkerObject(key: string): Promise<Uint8Array> {
   if (!response.ok) throw new Error(`Storage Worker GET failed (${response.status}).`);
   return new Uint8Array(await response.arrayBuffer());
 }
+
+export async function listStorageWorkerObjects(prefix: string): Promise<string[]> {
+  const config = configuration();
+  const response = await fetch(new URL(`/list?prefix=${encodeURIComponent(prefix)}`, config.url), {
+    headers: { Authorization: `Bearer ${config.token}` },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) throw new Error(`Storage Worker LIST failed (${response.status}).`);
+  const body = await response.json() as { keys?: unknown };
+  if (!Array.isArray(body.keys) || !body.keys.every((key) => typeof key === "string")) {
+    throw new Error("Storage Worker LIST returned an invalid key list.");
+  }
+  return body.keys.sort();
+}

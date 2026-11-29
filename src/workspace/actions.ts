@@ -1,12 +1,12 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
 import { getRunSnapshot } from "@/core/runs/events";
 import type { RunSnapshot } from "@/core/runs/monitor";
-import { runDemo } from "@/core/demo/run";
+import { enqueueDemoInbox } from "@/core/demo/run";
+import { enqueueInboxDocument } from "@/core/inbox/store";
 import { assertAssociationAccess, assertRole } from "@/auth/permissions";
 import { workspaceContext } from "./context";
 
@@ -27,31 +27,27 @@ export async function listWorkspaceRuns() {
   }));
 }
 
-export async function triggerRun(): Promise<string> {
+export async function triggerRun(formData?: FormData): Promise<string> {
   const ctx = await workspaceContext();
   assertRole(ctx.role, "treasurer");
-  if (process.env.DEMO_MODE === "1" && ctx.associationId === "cedar-trace-hoa") {
-    const demo = await runDemo();
+  const file = formData?.get("document");
+  const hasFile = file instanceof File && file.size > 0;
+  if (process.env.DEMO_MODE === "1" && ctx.associationId === "cedar-trace-hoa" && !hasFile) {
+    const runIds = await enqueueDemoInbox(ctx.associationId);
     revalidatePath("/workspace");
-    return demo.mainRunId;
+    return runIds[0];
   }
-
-  const id = randomUUID();
-  await database.query(
-    `INSERT INTO runs (id, association_id, trigger, state) VALUES ($1,$2,'incoming-paper','observe')`,
-    [id, ctx.associationId],
-  );
-  await appendAuditEvent({
+  if (!(file instanceof File) || file.size === 0) {
+    throw new Error("Choose an invoice document to add to the inbox.");
+  }
+  const enqueued = await enqueueInboxDocument({
     associationId: ctx.associationId,
-    runId: id,
-    actorType: "user",
-    actorId: ctx.userId,
-    type: "run.started",
-    inputRefs: [],
-    costMicro: 0,
+    fileName: file.name,
+    mimeType: file.type,
+    bytes: new Uint8Array(await file.arrayBuffer()),
   });
   revalidatePath("/workspace");
-  return id;
+  return enqueued.item.runId;
 }
 
 export async function stopRun(runId: string): Promise<void> {

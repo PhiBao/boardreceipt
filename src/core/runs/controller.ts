@@ -77,7 +77,7 @@ export class RunController {
     await this.save();
   }
 
-  async run(steps: RunStep[]): Promise<RunContext> {
+  async run(steps: RunStep[], options: { complete?: boolean } = {}): Promise<RunContext> {
     for (const step of steps) {
       if (this.completed.has(step.name)) continue;
       if (this.abortController.signal.aborted) throw new RunCancelledError();
@@ -100,7 +100,7 @@ export class RunController {
       await this.transition(step.next);
     }
 
-    if (!isTerminal(this.context.state)) {
+    if (options.complete !== false && !isTerminal(this.context.state)) {
       await this.transition("completed");
     }
     return this.context;

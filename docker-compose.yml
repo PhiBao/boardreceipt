@@ -27,6 +27,8 @@ services:
       NEXT_PUBLIC_APP_URL: http://localhost:3000
     ports:
       - "3000:3000"
+    volumes:
+      - inbox-data:/app/storage/local
     depends_on:
       postgres:
         condition: service_healthy
@@ -44,9 +46,12 @@ services:
     command: ["node", "--experimental-strip-types", "--import", "./scripts/register-ts-paths.mjs", "scripts/run-worker.ts"]
     ports:
       - "3001:3001"
+    volumes:
+      - inbox-data:/app/storage/local
     depends_on:
       postgres:
         condition: service_healthy
 
 volumes:
   postgres-data:
+  inbox-data:

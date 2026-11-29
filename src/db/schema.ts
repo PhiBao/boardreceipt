@@ -196,6 +196,28 @@ export const runs = pgTable("runs", {
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull(),
 }, (table) => [index("runs_association_state_idx").on(table.associationId, table.state)]);
 
+export const inboxItems = pgTable("inbox_items", {
+  id: text("id").primaryKey(),
+  associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
+  runId: text("run_id").notNull().unique().references(() => runs.id, { onDelete: "cascade" }),
+  documentId: text("document_id").references(() => documents.id, { onDelete: "set null" }),
+  fileName: text("file_name").notNull(),
+  mimeType: text("mime_type").notNull(),
+  sha256: text("sha256").notNull(),
+  storageKey: text("storage_key").notNull(),
+  sourceKey: text("source_key").unique(),
+  status: text("status").notNull().default("pending"),
+  claimedAt: timestamp("claimed_at", { withTimezone: true, mode: "string" }),
+  completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+  error: text("error"),
+  createdAt,
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull(),
+}, (table) => [
+  uniqueIndex("inbox_items_association_sha_unique").on(table.associationId, table.sha256),
+  index("inbox_items_association_status_idx").on(table.associationId, table.status, table.createdAt),
+  index("inbox_items_run_idx").on(table.runId),
+]);
+
 export const decisions = pgTable("decisions", {
   id: text("id").primaryKey(),
   runId: text("run_id").notNull().references(() => runs.id, { onDelete: "cascade" }),

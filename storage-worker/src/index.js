@@ -14,6 +14,14 @@ const worker = {
       return json(401, { error: "unauthorized" });
     }
     const url = new URL(request.url);
+    if (url.pathname === "/list" && request.method === "GET") {
+      const prefix = url.searchParams.get("prefix") ?? "";
+      if (prefix.length > 512 || prefix.startsWith("/") || prefix.split("/").includes("..")) {
+        return json(400, { error: "invalid_prefix" });
+      }
+      const result = await env.DOCUMENTS.list({ prefix, limit: 1000 });
+      return json(200, { keys: (result.objects ?? []).map((object) => object.key).sort() });
+    }
     if (!url.pathname.startsWith("/object/")) return json(404, { error: "not_found" });
     let key;
     try {

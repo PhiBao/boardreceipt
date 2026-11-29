@@ -1,0 +1,60 @@
+import { randomUUID } from "node:crypto";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { database } from "@/db/client";
+import { migrateDatabase } from "@/db/migrate";
+import { enqueueInboxDocument } from "@/core/inbox/store";
+import { putStorageObject } from "@/storage";
+import { runInboxCycle } from "../../worker/src/inbox";
+
+const suffix = randomUUID().slice(0, 8);
+const associationId = `inbox-test-${suffix}`;
+
+beforeAll(async () => {
+  await migrateDatabase();
+  await database.query(
+    "INSERT INTO associations (id,name,parcel_count,annual_budget_cents) VALUES ($1,'Inbox Test HOA',100,1000000)",
+    [associationId],
+  );
+});
+
+afterAll(async () => {
+  // Audit rows are append-only, so the isolated association is retained.
+  await database.end();
+});
+
+describe("association inbox", () => {
+  it("claims a dropped object once and creates an unattended inbox run", async () => {
+    const bytes = new TextEncoder().encode("Fictional invoice intake test.\n");
+    const first = await enqueueInboxDocument({
+      associationId,
+      fileName: "invoice.txt",
+      mimeType: "text/plain",
+      bytes,
+    });
+    const replay = await enqueueInboxDocument({
+      associationId,
+      fileName: "invoice.txt",
+      mimeType: "text/plain",
+      bytes,
+    });
+    expect(replay.duplicate).toBe(true);
+    expect(replay.item.id).toBe(first.item.id);
+    expect(replay.item.runId).toBe(first.item.runId);
+
+    const cycle = await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
+    expect(cycle.claimed).toBeGreaterThan(0);
+    const item = await database.query("SELECT * FROM inbox_items WHERE id=$1", [first.item.id]);
+    expect(item.rows[0]?.status).toBe("quarantined");
+    const run = await database.query("SELECT trigger,state FROM runs WHERE id=$1", [first.item.runId]);
+    expect(run.rows[0]).toMatchObject({ trigger: "inbox", state: "review" });
+  });
+
+  it("discovers a file dropped under the association inbox prefix", async () => {
+    const key = `${associationId}/inbox/dropped.txt`;
+    await putStorageObject(key, new TextEncoder().encode("Fictional dropped document.\n"));
+    const cycle = await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
+    expect(cycle.discovered).toBeGreaterThan(0);
+    const item = await database.query("SELECT * FROM inbox_items WHERE association_id=$1 AND source_key=$2", [associationId, key]);
+    expect(item.rows[0]).toMatchObject({ status: "quarantined", source_key: key });
+  });
+});

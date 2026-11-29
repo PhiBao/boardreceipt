@@ -157,15 +157,18 @@ for (const [key, text] of Object.entries(factTexts)) {
   }
 }
 
-for (const runId of ["BR-DEMO-001", "BR-KILL-001"]) {
-  await database.query("DELETE FROM actions WHERE run_id=$1", [runId]);
-  await database.query("DELETE FROM decisions WHERE run_id=$1", [runId]);
-  await database.query("DELETE FROM runs WHERE id=$1", [runId]);
-  await database.query(
-    "INSERT INTO runs (id,association_id,trigger,state) VALUES ($1,$2,$3,'observe')",
-    [runId, associationId, runId === "BR-DEMO-001" ? "demo-main" : "demo-kill"],
-  );
+const inboxRuns = await database.query("SELECT run_id FROM inbox_items WHERE association_id=$1", [associationId]);
+const oldRunIds = Array.from(new Set([
+  ...inboxRuns.rows.map((row) => String(row.run_id)),
+  "BR-DEMO-001",
+  "BR-KILL-001",
+]));
+await database.query("DELETE FROM inbox_items WHERE association_id=$1", [associationId]);
+if (oldRunIds.length > 0) {
+  await database.query("DELETE FROM actions WHERE run_id=ANY($1::text[])", [oldRunIds]);
+  await database.query("DELETE FROM decisions WHERE run_id=ANY($1::text[])", [oldRunIds]);
+  await database.query("DELETE FROM runs WHERE id=ANY($1::text[])", [oldRunIds]);
 }
 
-console.log(JSON.stringify({ seeded: true, associationId, invoices: invoices.length, runIds: ["BR-DEMO-001", "BR-KILL-001"] }));
+console.log(JSON.stringify({ seeded: true, associationId, invoices: invoices.length, inbox: "ready" }));
 await database.end();
