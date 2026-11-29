@@ -244,6 +244,7 @@ const manifest = {
   unsupportedInvoiceId: invoices[1].id,
   killInvoiceId: killInvoice.id,
   auditCount: auditVerification.count,
+  auditEventIds: auditRows.rows.map((row) => row.id),
   artifacts: Object.fromEntries(await Promise.all(artifactPaths.map(async (file) => [file, createHash("sha256").update(await readFile(path.join(root, file))).digest("hex")]))),
 };
 await writeFile(path.join(proofDirectory, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);

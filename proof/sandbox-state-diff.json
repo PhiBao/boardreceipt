@@ -1,53 +1,53 @@
 {
   "provenance": "Seeded fictional proof fixture; policy, sandbox actions, audit, and kill switch are real.",
-  "associationId": "proof-1795889556048-774b11c0",
-  "mainRunId": "proof-main-1795889556048-774b11c0",
-  "killRunId": "proof-kill-1795889556048-774b11c0",
+  "associationId": "proof-1795938950096-c43e807f",
+  "mainRunId": "proof-main-1795938950096-c43e807f",
+  "killRunId": "proof-kill-1795938950096-c43e807f",
   "actions": [
     {
-      "id": "df9f7b25-4245-4813-9b85-1c80d3ff8b69",
-      "runId": "proof-kill-1795889556048-774b11c0",
-      "decisionId": "b0cad590-e257-484e-80c8-81c4a10663d5",
+      "id": "684880d0-3489-48be-a4fe-6f73fcc878a1",
+      "runId": "proof-kill-1795938950096-c43e807f",
+      "decisionId": "4e008168-3d41-46d1-8352-9051c580a5d1",
       "type": "approve_for_payment",
       "status": "cancelled",
-      "idempotencyKey": "proof-kill-1795889556048-774b11c0:b0cad590-e257-484e-80c8-81c4a10663d5:approve_for_payment",
+      "idempotencyKey": "proof-kill-1795938950096-c43e807f:4e008168-3d41-46d1-8352-9051c580a5d1:approve_for_payment",
       "beforeState": {
         "status": "pending",
-        "invoiceId": "proof-kill-1795889556048-774b11c0"
+        "invoiceId": "proof-kill-1795938950096-c43e807f"
       },
       "afterState": null
     },
     {
-      "id": "fcb8c631-ffc2-4adb-ac10-1f9aef47aa85",
-      "runId": "proof-main-1795889556048-774b11c0",
-      "decisionId": "47840bee-1334-4d69-9d5b-19756c67b722",
+      "id": "2a6988a1-a8c5-4f1f-ba8b-ac1d0ef77e0e",
+      "runId": "proof-main-1795938950096-c43e807f",
+      "decisionId": "3f5687d3-5827-44ee-ac74-601521eeb086",
       "type": "approve_for_payment",
       "status": "completed",
-      "idempotencyKey": "proof-main-1795889556048-774b11c0:47840bee-1334-4d69-9d5b-19756c67b722:approve_for_payment",
+      "idempotencyKey": "proof-main-1795938950096-c43e807f:3f5687d3-5827-44ee-ac74-601521eeb086:approve_for_payment",
       "beforeState": {
         "status": "pending",
-        "invoiceId": "proof-valid-1795889556048-774b11c0"
+        "invoiceId": "proof-valid-1795938950096-c43e807f"
       },
       "afterState": {
         "status": "approved_for_payment",
-        "invoiceId": "proof-valid-1795889556048-774b11c0"
+        "invoiceId": "proof-valid-1795938950096-c43e807f"
       }
     },
     {
-      "id": "22bb93da-7ae8-4644-80ee-041b40c7c7bf",
-      "runId": "proof-main-1795889556048-774b11c0",
-      "decisionId": "99c6e4ea-6152-4509-9bd0-2d1c475a95cf",
+      "id": "22930780-cc2f-4785-abfc-4b9fe5ff6245",
+      "runId": "proof-main-1795938950096-c43e807f",
+      "decisionId": "3ad9907b-45b8-487a-bcd1-e029548cb2e6",
       "type": "draft_request",
       "status": "completed",
-      "idempotencyKey": "proof-main-1795889556048-774b11c0:99c6e4ea-6152-4509-9bd0-2d1c475a95cf:draft_request",
+      "idempotencyKey": "proof-main-1795938950096-c43e807f:3ad9907b-45b8-487a-bcd1-e029548cb2e6:draft_request",
       "beforeState": {
         "status": "pending",
-        "invoiceId": "proof-unsupported-1795889556048-774b11c0"
+        "invoiceId": "proof-unsupported-1795938950096-c43e807f"
       },
       "afterState": {
         "body": "Unsupported invoice lines: Emergency tree removal.",
-        "subject": "Documents needed for invoice proof-unsupported-1795889556048-774b11c0",
-        "invoiceId": "proof-unsupported-1795889556048-774b11c0"
+        "subject": "Documents needed for invoice proof-unsupported-1795938950096-c43e807f",
+        "invoiceId": "proof-unsupported-1795938950096-c43e807f"
       }
     }
   ]

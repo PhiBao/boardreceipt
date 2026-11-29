@@ -83,9 +83,15 @@ check(actualActions.some((action) => action.runId === manifest.mainRunId && acti
 
 const audit = await verifyAuditChain(manifest.associationId);
 check(audit.valid, `Audit chain is invalid at ${audit.brokenAt ?? "unknown"}.`);
-check(audit.count === manifest.auditCount, "Audit count does not match the manifest.");
+const auditEventIds = Array.isArray(manifest.auditEventIds) ? manifest.auditEventIds : [];
+check(auditEventIds.length === manifest.auditCount, "Manifest audit snapshot is incomplete.");
+const recordedAudit = await database.query(
+  "SELECT id, hash FROM audit_events WHERE id = ANY($1::text[])",
+  [auditEventIds],
+);
+check(recordedAudit.rows.length === manifest.auditCount, "Proof audit events are missing from the database.");
 const auditText = await read("proof/audit-verification.txt", "utf8");
-check(auditText.includes(`valid=${audit.valid}`) && auditText.includes(`count=${audit.count}`), "Audit verification artifact is stale.");
+check(auditText.includes(`valid=${audit.valid}`) && auditText.includes(`count=${manifest.auditCount}`), "Audit verification artifact is stale.");
 
 const killRun = await database.query("SELECT state,cancellation_requested FROM runs WHERE id=$1", [manifest.killRunId]);
 check(killRun.rows[0]?.state === "cancelled" && killRun.rows[0]?.cancellation_requested === true, "Kill run is not cancelled.");

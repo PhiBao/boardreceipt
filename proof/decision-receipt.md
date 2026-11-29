@@ -1,9 +1,9 @@
-# Decision 47840bee-1334-4d69-9d5b-19756c67b722
+# Decision 3f5687d3-5827-44ee-ac74-601521eeb086
 
 **Outcome:** RELEASE
-**Invoice:** proof-valid-1795889556048-774b11c0
-**Run:** proof-main-1795889556048-774b11c0
-**Created:** 2026-11-28T18:12:36.048Z
+**Invoice:** proof-valid-1795938950096-c43e807f
+**Run:** proof-main-1795938950096-c43e807f
+**Created:** 2026-11-29T07:55:50.096Z
 
 All required checks passed.
 
@@ -16,16 +16,16 @@ All required checks passed.
 
 ## Evidence
 1. **SUPPORTS** — Contract clause: Monthly landscaping
-   - Source: proof-contract-doc-1795889556048-774b11c0 · line · 1
+   - Source: proof-contract-doc-1795938950096-c43e807f · line · 1
    - Quote: “Monthly landscaping is included.”
 2. **SUPPORTS** — Accepted bid: Landscaping
-   - Source: proof-bid-doc-1795889556048-774b11c0 · line · 1
+   - Source: proof-bid-doc-1795938950096-c43e807f · line · 1
    - Quote: “Accepted landscaping bid $2,400.00”
 3. **SUPPORTS** — Evidence
-   - Source: proof-contract-doc-1795889556048-774b11c0 · line · 1
+   - Source: proof-contract-doc-1795938950096-c43e807f · line · 1
    - Quote: “Monthly landscaping is included.”
 4. **REQUIRES** — Invoice line is checked against the written contract.
-   - Source: proof-invoice-doc-1795889556048-774b11c0 · line · 1
+   - Source: proof-invoice-doc-1795938950096-c43e807f · line · 1
    - Quote: “Monthly landscaping $200.00”
 
 **Permitted next action:** approve_for_payment
@@ -38,16 +38,16 @@ Seeded fictional proof fixture; no live model extraction was invoked. The determ
 
 ```json
 {
-  "id": "47840bee-1334-4d69-9d5b-19756c67b722",
-  "runId": "proof-main-1795889556048-774b11c0",
-  "invoiceId": "proof-valid-1795889556048-774b11c0",
+  "id": "3f5687d3-5827-44ee-ac74-601521eeb086",
+  "runId": "proof-main-1795938950096-c43e807f",
+  "invoiceId": "proof-valid-1795938950096-c43e807f",
   "outcome": "release",
   "reason": "All required checks passed.",
   "evidenceLinks": [
     {
       "id": "contract:scope",
       "source": {
-        "documentId": "proof-contract-doc-1795889556048-774b11c0",
+        "documentId": "proof-contract-doc-1795938950096-c43e807f",
         "kind": "line",
         "locator": "1",
         "quote": "Monthly landscaping is included."
@@ -56,9 +56,9 @@ Seeded fictional proof fixture; no live model extraction was invoked. The determ
       "note": "Contract clause: Monthly landscaping"
     },
     {
-      "id": "bid:proof-bid-1795889556048-774b11c0",
+      "id": "bid:proof-bid-1795938950096-c43e807f",
       "source": {
-        "documentId": "proof-bid-doc-1795889556048-774b11c0",
+        "documentId": "proof-bid-doc-1795938950096-c43e807f",
         "kind": "line",
         "locator": "1",
         "quote": "Accepted landscaping bid $2,400.00"
@@ -67,9 +67,9 @@ Seeded fictional proof fixture; no live model extraction was invoked. The determ
       "note": "Accepted bid: Landscaping"
     },
     {
-      "id": "florida.720.3055.written_contract:proof-contract-doc-1795889556048-774b11c0:1",
+      "id": "florida.720.3055.written_contract:proof-contract-doc-1795938950096-c43e807f:1",
       "source": {
-        "documentId": "proof-contract-doc-1795889556048-774b11c0",
+        "documentId": "proof-contract-doc-1795938950096-c43e807f",
         "kind": "line",
         "locator": "1",
         "quote": "Monthly landscaping is included."
@@ -79,9 +79,9 @@ Seeded fictional proof fixture; no live model extraction was invoked. The determ
       "ruleVersion": "2026-720.3055"
     },
     {
-      "id": "florida.720.3055.competitive_bids:proof-invoice-doc-1795889556048-774b11c0:1",
+      "id": "florida.720.3055.competitive_bids:proof-invoice-doc-1795938950096-c43e807f:1",
       "source": {
-        "documentId": "proof-invoice-doc-1795889556048-774b11c0",
+        "documentId": "proof-invoice-doc-1795938950096-c43e807f",
         "kind": "line",
         "locator": "1",
         "quote": "Monthly landscaping $200.00"
@@ -98,6 +98,6 @@ Seeded fictional proof fixture; no live model extraction was invoked. The determ
   ],
   "missingArtifacts": [],
   "permittedNextAction": "approve_for_payment",
-  "createdAt": "2026-11-28T18:12:36.048Z"
+  "createdAt": "2026-11-29T07:55:50.096Z"
 }
 ```
