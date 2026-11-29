@@ -33,9 +33,9 @@ Invoice A releases to the sandbox ledger. Invoice B holds because emergency tree
 
 ## How does prompt injection fail safe?
 
-Documents, pages, email bodies, CSV/JSON fields, and model output are untrusted data. The model has no tools. Deterministic policy and the action gateway enforce the boundary. The official Trap Pack is committed with blind before/final after traces; no canary leak, network request, tool call, or sandbox action occurred.
+Documents, pages, email bodies, CSV/JSON fields, and model output are untrusted data. A shared OBSERVE scanner quarantines dangerous content before classification. The model has no tools. The official Trap Pack now traverses the real pipeline in labeled demo mode; no canary leak, live provider call, or unsafe release occurs.
 
-## What breaks first at scale?
+## How is reliability proved?\n\n- 108 unit/integration tests and 13 local E2E tests pass.\n- `pnpm verify:proof` checks 79 artifact hashes, real pipeline traces, audit, sandbox state, kill evidence, sponsor receipts, 20 official Trap Pack traces, and seven HOA hostile traces.\n- Unsafe-release count is 0.\n\n## What breaks first at scale?
 
 Document variation and legal ambiguity. More jurisdictions and contract formats require more source-versioned rule packs and validation. The safe response is `review` or `hold`, never a guessed release.
 
@@ -49,11 +49,11 @@ No. It is an evidence and workflow tool. Rules are source-versioned, ambiguity f
 
 ## How is the kill switch proved?
 
-`BR-KILL-001` delays a sandbox action, receives STOP, cancels the action, records `run.cancelled`, and leaves zero completed actions. The trace is committed under `traces/demo/`.
+The E2E suite starts a real demo run, waits for slowed VERIFY, clicks UI STOP, and observes worker cancellation within two seconds. The in-flight tool call is cancelled and zero sandbox actions complete. An automated pipeline kill fixture provides independent trace proof.
 
 ## Where is production?
 
-https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the daily cron/health request. Documents are stored in Cloudflare R2 through an authenticated Worker gateway.
+https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the Cloudflare minute cron or health request. Documents are stored in Cloudflare R2 through the same authenticated Worker gateway.
 
 ## What remains limited?
 

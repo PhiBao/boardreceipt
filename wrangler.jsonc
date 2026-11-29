@@ -12,5 +12,11 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "WORKER_URL": "https://boardreceipt-worker.fly.dev"
+  },
+  "triggers": {
+    "crons": ["* * * * *"]
   }
 }

@@ -45,6 +45,9 @@ Roles: `viewer < board_member < treasurer < admin`. Server actions re-check auth
 - Sponsor outages produce incomplete verification, never a fabricated success.
 - Every run has step, time, and cost caps. Stop cancels pending work and prevents later actions.
 - Audit events are append-only and hash-chained.
+- The worker polls an association-scoped inbox, scans untrusted content, classifies/extracts each document, verifies evidence, and executes the same deterministic pipeline as the workspace.
+- Demo mode uses labeled deterministic extraction and historical replay receipts. Live mode requires provider keys; no-key live runs fail closed to review.
+- UI STOP and association-wide Stop everything persist cancellation for the worker controller; pending tool calls and sandbox actions are cancelled.
 
 ## Human oversight
 

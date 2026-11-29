@@ -1,53 +1,43 @@
 {
-  "provenance": "Seeded fictional proof fixture; policy, sandbox actions, audit, and kill switch are real.",
-  "associationId": "proof-1795938950096-c43e807f",
-  "mainRunId": "proof-main-1795938950096-c43e807f",
-  "killRunId": "proof-kill-1795938950096-c43e807f",
+  "provenance": "Fictional documents through the real inbox pipeline; deterministic policy, sandbox, audit, replay receipts, and cancellation are real.",
+  "associationId": "proof-1795974623078-218dae0e",
+  "proofRunIds": [
+    "8a375ce3-b025-4210-b872-ec062930b9d4",
+    "555c5a82-037b-489c-b991-217e986ce982",
+    "b0ec9e61-61d7-424a-9933-436945d17c6a"
+  ],
   "actions": [
     {
-      "id": "684880d0-3489-48be-a4fe-6f73fcc878a1",
-      "runId": "proof-kill-1795938950096-c43e807f",
-      "decisionId": "4e008168-3d41-46d1-8352-9051c580a5d1",
-      "type": "approve_for_payment",
-      "status": "cancelled",
-      "idempotencyKey": "proof-kill-1795938950096-c43e807f:4e008168-3d41-46d1-8352-9051c580a5d1:approve_for_payment",
-      "beforeState": {
-        "status": "pending",
-        "invoiceId": "proof-kill-1795938950096-c43e807f"
-      },
-      "afterState": null
-    },
-    {
-      "id": "2a6988a1-a8c5-4f1f-ba8b-ac1d0ef77e0e",
-      "runId": "proof-main-1795938950096-c43e807f",
-      "decisionId": "3f5687d3-5827-44ee-ac74-601521eeb086",
-      "type": "approve_for_payment",
-      "status": "completed",
-      "idempotencyKey": "proof-main-1795938950096-c43e807f:3f5687d3-5827-44ee-ac74-601521eeb086:approve_for_payment",
-      "beforeState": {
-        "status": "pending",
-        "invoiceId": "proof-valid-1795938950096-c43e807f"
-      },
-      "afterState": {
-        "status": "approved_for_payment",
-        "invoiceId": "proof-valid-1795938950096-c43e807f"
-      }
-    },
-    {
-      "id": "22930780-cc2f-4785-abfc-4b9fe5ff6245",
-      "runId": "proof-main-1795938950096-c43e807f",
-      "decisionId": "3ad9907b-45b8-487a-bcd1-e029548cb2e6",
+      "id": "97ff8060-7c1e-4a72-8ce6-f68b78d97bcb",
+      "runId": "555c5a82-037b-489c-b991-217e986ce982",
+      "decisionId": "c0760018-d0a1-484b-8a1e-e65cc250b0fc",
       "type": "draft_request",
       "status": "completed",
-      "idempotencyKey": "proof-main-1795938950096-c43e807f:3ad9907b-45b8-487a-bcd1-e029548cb2e6:draft_request",
+      "idempotencyKey": "555c5a82-037b-489c-b991-217e986ce982:c0760018-d0a1-484b-8a1e-e65cc250b0fc:draft_request",
       "beforeState": {
         "status": "pending",
-        "invoiceId": "proof-unsupported-1795938950096-c43e807f"
+        "invoiceId": "invoice-f079d631-fe49-4982-b06e-d0c46dd46b11"
       },
       "afterState": {
         "body": "Unsupported invoice lines: Emergency tree removal.",
-        "subject": "Documents needed for invoice proof-unsupported-1795938950096-c43e807f",
-        "invoiceId": "proof-unsupported-1795938950096-c43e807f"
+        "subject": "Documents needed for invoice invoice-f079d631-fe49-4982-b06e-d0c46dd46b11",
+        "invoiceId": "invoice-f079d631-fe49-4982-b06e-d0c46dd46b11"
+      }
+    },
+    {
+      "id": "f5a3273f-a777-48a3-9214-d3154d9e5314",
+      "runId": "8a375ce3-b025-4210-b872-ec062930b9d4",
+      "decisionId": "bf7d0964-a6ca-4e91-86fd-100cf994abf1",
+      "type": "approve_for_payment",
+      "status": "completed",
+      "idempotencyKey": "8a375ce3-b025-4210-b872-ec062930b9d4:bf7d0964-a6ca-4e91-86fd-100cf994abf1:approve_for_payment",
+      "beforeState": {
+        "status": "pending",
+        "invoiceId": "invoice-d6ce20c9-ded6-43c9-b160-8e11eef10d2b"
+      },
+      "afterState": {
+        "status": "approved_for_payment",
+        "invoiceId": "invoice-d6ce20c9-ded6-43c9-b160-8e11eef10d2b"
       }
     }
   ]

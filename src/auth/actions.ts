@@ -25,7 +25,7 @@ export async function signIn(formData: FormData): Promise<void> {
       body: {
         email: parsed.data.email,
         password: parsed.data.password,
-        callbackURL: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/`,
+        callbackURL: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/workspace`,
       },
       headers: await headers(),
     });
@@ -33,7 +33,7 @@ export async function signIn(formData: FormData): Promise<void> {
     redirect("/sign-in?error=invalid");
   }
 
-  redirect("/");
+  redirect("/workspace");
 }
 
 export async function signOut(): Promise<void> {

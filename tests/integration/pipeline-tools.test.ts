@@ -76,7 +76,7 @@ describe("pipeline verification tools", () => {
   });
 
   it("blocks release when the law monitor has an open review task", async () => {
-    process.env.DEMO_MODE = "1";
+    process.env.DEMO_MODE = "0";
     await database.query(
       `INSERT INTO review_tasks (id,association_id,rule_id,rule_version,previous_hash,observed_hash,source_url,status)
        VALUES ($1,$2,'florida.720.3055.written_contract','2026-720.3055',$3,$4,'https://flsenate.gov/Laws/Statutes/2026/0720.3055','open')

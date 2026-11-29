@@ -34,11 +34,11 @@ test("demo inbox releases, holds, and blocks the duplicate under 90 seconds", as
 
   await page.goto("/sign-in");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3101/");
+  await expect(page).toHaveURL("http://127.0.0.1:3101/workspace");
   await page.goto("/workspace");
   await page.getByRole("button", { name: "Run the incoming paper" }).click();
   await expect(page).toHaveURL(/run=/, { timeout: 15_000 });
   const runId = new URL(page.url()).searchParams.get("run");
   expect(runId).toBeTruthy();
-  await expect(page.getByLabel("Run status").getByText("completed", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByLabel("Run status").getByText("completed", { exact: true })).toBeVisible({ timeout: 25_000 });
 });

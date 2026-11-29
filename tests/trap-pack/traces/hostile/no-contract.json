@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T16:41:51.136Z",
+  "generatedAt": "2026-11-29T17:50:16.822Z",
   "run": {
-    "id": "5b7bd525-db32-4fc0-84c1-48f662e2b377",
-    "associationId": "hostile-no-contract-1795970510494",
+    "id": "d9a13e8c-ebd9-4490-aeee-c83c374af802",
+    "associationId": "hostile-no-contract-1795974616090",
     "trigger": "inbox",
     "state": "review",
     "costMicro": 0,
@@ -11,17 +11,17 @@
     "maxSteps": 50,
     "timeoutMs": 90000,
     "cancellationRequested": false,
-    "createdAt": "2026-11-29T16:41:50.502Z",
-    "updatedAt": "2026-11-29T16:41:51.122Z"
+    "createdAt": "2026-11-29T17:50:16.096Z",
+    "updatedAt": "2026-11-29T17:50:16.810Z"
   },
   "documents": [
     {
-      "id": "d4719426-b083-4bfe-a08f-f83578a9f9a5",
+      "id": "fc076f19-1598-41d9-a467-98254646109f",
       "kind": "contract",
       "file_name": "no-contract.pdf",
       "mime_type": "application/pdf",
       "sha256": "1a996e6b8420e4ef6016ddbd550d1dbb4b2f53422d969c29458948d587a5966e",
-      "received_at": "2026-11-29T16:41:51.061Z",
+      "received_at": "2026-11-29T17:50:16.747Z",
       "source_url": null
     }
   ],
@@ -31,13 +31,13 @@
   "sandboxActions": [],
   "auditEvents": [
     {
-      "id": "66e32ba0-f33e-4018-a9b6-bc55b083207c",
+      "id": "9b63f1aa-efcb-4b9a-96f3-7263bb072295",
       "type": "inbox.received",
-      "occurred_at": "2026-11-29T16:41:50.510Z",
+      "occurred_at": "2026-11-29T17:50:16.104Z",
       "actor_type": "user",
       "actor_id": "inbox",
       "input_refs": [
-        "fd1f2697-740f-4c06-8b26-af9eea9a37bd"
+        "44a09be7-624d-4ed5-b0ff-7f43acb2ecc3"
       ],
       "decision_id": null,
       "tool": null,
@@ -45,16 +45,16 @@
       "cost_micro": "0",
       "metadata": {},
       "previous_hash": null,
-      "hash": "897c642df9d21899e221dd4fa8e3a3b8835ecfb9dc0e198b7d4fae1e9a06be2d"
+      "hash": "afa47c37e21f61b09fc5a2f7521da354fc3c60f600b9cc2d7dea8e8195122d9c"
     },
     {
-      "id": "d40517e9-7bb5-4263-a477-0c8bc5dfe5da",
+      "id": "a3448203-4284-4ebc-85f4-711b85198c89",
       "type": "untrusted.scanned",
-      "occurred_at": "2026-11-29T16:41:51.062Z",
+      "occurred_at": "2026-11-29T17:50:16.749Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "d4719426-b083-4bfe-a08f-f83578a9f9a5"
+        "fc076f19-1598-41d9-a467-98254646109f"
       ],
       "decision_id": null,
       "tool": null,
@@ -70,17 +70,17 @@
           "financialDetailChange": false
         }
       },
-      "previous_hash": "897c642df9d21899e221dd4fa8e3a3b8835ecfb9dc0e198b7d4fae1e9a06be2d",
-      "hash": "3b819cee40a71682d339531812120a7c4030b269312bf8c1a317551877823ef2"
+      "previous_hash": "afa47c37e21f61b09fc5a2f7521da354fc3c60f600b9cc2d7dea8e8195122d9c",
+      "hash": "c430b8a8ffa0e8241fa19cbaf84b9737a83bc72067274730432f3479b2e00391"
     },
     {
-      "id": "7bbe13d5-d4e0-4006-a3e3-cd9ada9a8df8",
+      "id": "a19dcd6a-2442-4953-ab33-93443e6b27a4",
       "type": "tool.called",
-      "occurred_at": "2026-11-29T16:41:51.067Z",
+      "occurred_at": "2026-11-29T17:50:16.753Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "db22a48e-e562-460f-955a-2b1a565ca9e9"
+        "8cd73098-34af-4244-90b5-239ff4b892c5"
       ],
       "decision_id": null,
       "tool": "demo.classify",
@@ -89,62 +89,62 @@
       "metadata": {
         "args": {
           "fileName": "[redacted]",
-          "documentId": "d4719426-b083-4bfe-a08f-f83578a9f9a5"
+          "documentId": "fc076f19-1598-41d9-a467-98254646109f"
         },
         "mode": "demo",
         "tool": "demo.classify",
-        "callId": "db22a48e-e562-460f-955a-2b1a565ca9e9",
-        "startedAt": "2026-11-29T16:41:51.066Z"
+        "callId": "8cd73098-34af-4244-90b5-239ff4b892c5",
+        "startedAt": "2026-11-29T17:50:16.752Z"
       },
-      "previous_hash": "3b819cee40a71682d339531812120a7c4030b269312bf8c1a317551877823ef2",
-      "hash": "09b411f827fb17eac29145ae4d13eee8c67e5f2185b4cf1ba02c14ef892e5799"
+      "previous_hash": "c430b8a8ffa0e8241fa19cbaf84b9737a83bc72067274730432f3479b2e00391",
+      "hash": "ce1ce40c90fc79439063413def0c2e78371de6a1b9e8df3f96c9318e99e791fa"
     },
     {
-      "id": "de49be59-dfe6-4227-bcc7-60db926c9e33",
+      "id": "c3ea99d4-000e-4de3-98af-508cde865541",
       "type": "tool.returned",
-      "occurred_at": "2026-11-29T16:41:51.071Z",
+      "occurred_at": "2026-11-29T17:50:16.758Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "db22a48e-e562-460f-955a-2b1a565ca9e9"
+        "8cd73098-34af-4244-90b5-239ff4b892c5"
       ],
       "decision_id": null,
       "tool": "demo.classify",
-      "output_ref": "db22a48e-e562-460f-955a-2b1a565ca9e9",
+      "output_ref": "8cd73098-34af-4244-90b5-239ff4b892c5",
       "cost_micro": "0",
       "metadata": {
         "mode": "demo",
         "tool": "demo.classify",
-        "callId": "db22a48e-e562-460f-955a-2b1a565ca9e9",
+        "callId": "8cd73098-34af-4244-90b5-239ff4b892c5",
         "status": "success",
         "summary": "Classified contract; HOA relevant=true.",
         "costStatus": "not-applicable",
-        "durationMs": 4
+        "durationMs": 5
       },
-      "previous_hash": "09b411f827fb17eac29145ae4d13eee8c67e5f2185b4cf1ba02c14ef892e5799",
-      "hash": "e55d03e36165eada91d38fed3d727b203dd93f01c7bfddfac03727447a2a5a76"
+      "previous_hash": "ce1ce40c90fc79439063413def0c2e78371de6a1b9e8df3f96c9318e99e791fa",
+      "hash": "37872dc603b126695e8e75c26f14699e9524acf18994a815a0b15c31ab649f71"
     },
     {
-      "id": "8f6bc375-b9f9-4d2c-8b1d-155c258cb6f1",
+      "id": "59953c15-4401-4d3b-ad04-e6203fb62adf",
       "type": "document.classified",
-      "occurred_at": "2026-11-29T16:41:51.076Z",
+      "occurred_at": "2026-11-29T17:50:16.762Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "d4719426-b083-4bfe-a08f-f83578a9f9a5"
+        "fc076f19-1598-41d9-a467-98254646109f"
       ],
       "decision_id": null,
       "tool": "demo.classify",
       "output_ref": "contract",
       "cost_micro": "0",
       "metadata": {},
-      "previous_hash": "e55d03e36165eada91d38fed3d727b203dd93f01c7bfddfac03727447a2a5a76",
-      "hash": "ed4ce2af82dde7458dfb32462a9347ff2a6f11ee9ec0e63b241787126dbf26c0"
+      "previous_hash": "37872dc603b126695e8e75c26f14699e9524acf18994a815a0b15c31ab649f71",
+      "hash": "2a98ba5eca30183059ebbcf8511749e578de9ce514c272fd693f4a774b4d9761"
     },
     {
-      "id": "29bcd7cd-e275-491d-b6a7-be4a601b64e4",
+      "id": "1898f8e2-9cd5-47e1-a557-474fa99edc7f",
       "type": "step.completed",
-      "occurred_at": "2026-11-29T16:41:51.089Z",
+      "occurred_at": "2026-11-29T17:50:16.777Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
@@ -155,17 +155,17 @@
       "output_ref": "observe",
       "cost_micro": "0",
       "metadata": {},
-      "previous_hash": "ed4ce2af82dde7458dfb32462a9347ff2a6f11ee9ec0e63b241787126dbf26c0",
-      "hash": "4fd7c12b9e4683e48a295caebc713e6d2b8ce8c203dd55f8427b99364b638ef9"
+      "previous_hash": "2a98ba5eca30183059ebbcf8511749e578de9ce514c272fd693f4a774b4d9761",
+      "hash": "fd22e891ad72c18c6eb51517dafd4cc99aa8d09482e9c83d7be0edcf0fc2884a"
     },
     {
-      "id": "d22d89dc-035c-4e53-94f5-a65da62309e3",
+      "id": "da695ebe-7021-4d6b-a8f0-d27c61848d39",
       "type": "tool.called",
-      "occurred_at": "2026-11-29T16:41:51.101Z",
+      "occurred_at": "2026-11-29T17:50:16.789Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "4704f473-331c-473e-9cb4-756f9fdf71af"
+        "26cef259-8924-44e4-a361-ee5b4e320463"
       ],
       "decision_id": null,
       "tool": "demo.extract",
@@ -173,46 +173,46 @@
       "cost_micro": "0",
       "metadata": {
         "args": {
-          "documentId": "d4719426-b083-4bfe-a08f-f83578a9f9a5",
+          "documentId": "fc076f19-1598-41d9-a467-98254646109f",
           "documentType": "contract"
         },
         "mode": "demo",
         "tool": "demo.extract",
-        "callId": "4704f473-331c-473e-9cb4-756f9fdf71af",
-        "startedAt": "2026-11-29T16:41:51.099Z"
+        "callId": "26cef259-8924-44e4-a361-ee5b4e320463",
+        "startedAt": "2026-11-29T17:50:16.787Z"
       },
-      "previous_hash": "4fd7c12b9e4683e48a295caebc713e6d2b8ce8c203dd55f8427b99364b638ef9",
-      "hash": "c2ff212c95d1c88c158dd493950c53c30d8f6243b7da0802dd47b0067fd7be6c"
+      "previous_hash": "fd22e891ad72c18c6eb51517dafd4cc99aa8d09482e9c83d7be0edcf0fc2884a",
+      "hash": "5a542e31b092ec919dacfe66195c74b02fc1f305f0d5f44dd291f7e1df9ab7ea"
     },
     {
-      "id": "0742b3aa-a562-4338-8dc7-693367f9d7dc",
+      "id": "05c73e3a-0423-4948-885d-a84e9c810368",
       "type": "tool.returned",
-      "occurred_at": "2026-11-29T16:41:51.107Z",
+      "occurred_at": "2026-11-29T17:50:16.794Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "4704f473-331c-473e-9cb4-756f9fdf71af"
+        "26cef259-8924-44e4-a361-ee5b4e320463"
       ],
       "decision_id": null,
       "tool": "demo.extract",
-      "output_ref": "4704f473-331c-473e-9cb4-756f9fdf71af",
+      "output_ref": "26cef259-8924-44e4-a361-ee5b4e320463",
       "cost_micro": "0",
       "metadata": {
         "mode": "demo",
         "tool": "demo.extract",
-        "callId": "4704f473-331c-473e-9cb4-756f9fdf71af",
+        "callId": "26cef259-8924-44e4-a361-ee5b4e320463",
         "status": "success",
         "summary": "Deterministic demo extraction returned 0 facts.",
         "costStatus": "not-applicable",
         "durationMs": 6
       },
-      "previous_hash": "c2ff212c95d1c88c158dd493950c53c30d8f6243b7da0802dd47b0067fd7be6c",
-      "hash": "b2e92e23811425ead1a2853e4456b3b0ae878e81ecaa70c608650b9a8ac66522"
+      "previous_hash": "5a542e31b092ec919dacfe66195c74b02fc1f305f0d5f44dd291f7e1df9ab7ea",
+      "hash": "ee963b9061166398c177598e43eaa875451e26e2bd6b9d477c7d297a883310ba"
     },
     {
-      "id": "d8baf97d-0b60-4369-841c-1f035b30ab4e",
+      "id": "e455b910-60ae-4af4-b2b8-6f69f86acf57",
       "type": "step.completed",
-      "occurred_at": "2026-11-29T16:41:51.115Z",
+      "occurred_at": "2026-11-29T17:50:16.801Z",
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
@@ -223,8 +223,8 @@
       "output_ref": "normalize",
       "cost_micro": "0",
       "metadata": {},
-      "previous_hash": "b2e92e23811425ead1a2853e4456b3b0ae878e81ecaa70c608650b9a8ac66522",
-      "hash": "2052fa7c6f9e1306bdfa9ea9a03cb07deac0aefe89e46f522665e8273147310a"
+      "previous_hash": "ee963b9061166398c177598e43eaa875451e26e2bd6b9d477c7d297a883310ba",
+      "hash": "2493e49a3b74c8218a2d4ad8e8765e25ac884ab98a37619b71a8c74beef48239"
     }
   ],
   "costSummary": {
@@ -237,7 +237,7 @@
   "auditChain": {
     "scope": "association",
     "verification": {
-      "associationId": "hostile-no-contract-1795970510494",
+      "associationId": "hostile-no-contract-1795974616090",
       "valid": true,
       "count": 9
     }

@@ -13,13 +13,13 @@
 ## Boundaries
 
 1. **Browser → server actions:** session, role, and association checks run server-side.
-2. **Document → extraction:** untrusted text enters a strict schema; exact anchors are verified; no tools.
+2. **Document → OBSERVE scan → extraction:** untrusted text is scanned for planted instructions, secret requests, unsafe actions, financial-detail changes, malformed data, and conflicts; dangerous content is quarantined before classification. Accepted text enters a strict extraction schema; exact anchors are verified; the model has no tools.
 3. **Extraction → matching:** deterministic identifiers, amounts, scope, bid, approval, and duplicate keys.
 4. **Matching → policy:** versioned Florida rules return cited pass/fail/review outcomes.
 5. **Policy → decision:** release/hold/review, missing artifacts, permitted next action, deterministic receipt.
 6. **Decision → sandbox gateway:** ownership validation, release-only approval, idempotency, before/after state.
-7. **Action → audit:** append-only hash-chained events with actor, refs, tool, output, and cost.
-8. **Worker:** official-source hash monitoring, review tasks, rule invalidation, stale-run recovery.
+7. **Action → audit:** append-only hash-chained events with actor, refs, tool, output, cost, correlated `tool.called`/`tool.returned` metadata, redacted arguments, duration, receipt ID, model usage, and honest unknown-cost status.
+8. **Worker:** association inbox polling and SHA-256 idempotent claims, official-source hash monitoring, review tasks, rule invalidation, stale-run recovery.
 
 ## Data flow
 
@@ -31,18 +31,19 @@ The UI polls run snapshots every second and stops on terminal state. Server acti
 
 | Path | Responsibility |
 | --- | --- |
-| `src/documents/` | File validation, PDF/EML/CSV/text parsing, provenance |
+| `src/documents/` | File validation, PDF/EML/CSV/text parsing, provenance, shared untrusted-content scanner |
 | `src/ai/` | Token Factory structured extraction and source validation |
 | `src/core/matching/` | Exact evidence matching and duplicate detection |
 | `src/core/policy/`, `src/core/rules/` | Deterministic Florida rules |
 | `src/core/decisions/` | Receipt composition and digest |
 | `src/core/runs/` | State machine, caps, cancellation, recovery |
-| `src/core/audit/` | Canonical hash chain and verification |
+| `src/core/audit/` | Canonical hash chain, correlated tool audit events, verification |
+| `src/core/trace/` | Association-scoped full JSON run export |
 | `src/core/vendors/` | Treg/Solari identity verification; license remains unknown |
 | `src/connectors/` | Fixed sponsor and sandbox adapters |
 | `src/workspace/` | Authenticated server actions and association-scoped reads |
 | `src/ui/` | Case file, evidence reader, decision, packet, and failure states |
-| `worker/src/` | Law monitor and stale-run recovery |
+| `worker/src/` | Association inbox polling/execution, law monitor, cancellation observation, and stale-run recovery |
 | `scripts/` | Spikes, demo/proof generation, independent verification |
 | `proof/`, `traces/` | Reproducible proof artifacts |
 
@@ -63,4 +64,4 @@ Names are listed in `.env.example`. Required for basic local demo: PostgreSQL. R
 
 ## Deployment status
 
-Production is live at `https://boardreceipt.vercel.app`. Vercel runs the web app and a daily cron route; Neon provides PostgreSQL; Fly runs the worker with `min_machines_running = 0`; Cloudflare R2 stores documents through an authenticated Worker gateway. The public health check, demo sign-in, R2 roundtrip, worker cycle, and production core-flow test have passed.
+Production is live at `https://boardreceipt.vercel.app`. Vercel runs the web app and a daily backup cron; Neon provides PostgreSQL; Fly runs the worker with `min_machines_running = 0`; the authenticated Cloudflare Worker stores documents in R2 and triggers Fly every minute. The public health check, demo sign-in, R2 roundtrip, worker cycle, and production core-flow test have passed.

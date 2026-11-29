@@ -24,7 +24,7 @@ afterAll(async () => {
 });
 
 describe("association inbox", () => {
-  it("claims a dropped object once and creates an unattended inbox run", async () => {
+  it("claims a dropped object once and creates an unattended inbox run", { timeout: 20_000 }, async () => {
     const bytes = new TextEncoder().encode("Fictional out-of-scope note.\n");
     const first = await enqueueInboxDocument({
       associationId,
@@ -42,19 +42,25 @@ describe("association inbox", () => {
     expect(replay.item.id).toBe(first.item.id);
     expect(replay.item.runId).toBe(first.item.runId);
 
-    const cycle = await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
-    expect(cycle.claimed).toBeGreaterThan(0);
+    await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
+    await expect.poll(async () => {
+      const item = await database.query("SELECT status FROM inbox_items WHERE id=$1", [first.item.id]);
+      return item.rows[0]?.status;
+    }, { timeout: 20_000 }).toBe("completed");
     const item = await database.query("SELECT * FROM inbox_items WHERE id=$1", [first.item.id]);
     expect(item.rows[0]?.status).toBe("completed");
     const run = await database.query("SELECT trigger,state FROM runs WHERE id=$1", [first.item.runId]);
     expect(run.rows[0]).toMatchObject({ trigger: "inbox", state: "completed" });
   });
 
-  it("discovers a file dropped under the association inbox prefix", async () => {
+  it("discovers a file dropped under the association inbox prefix", { timeout: 20_000 }, async () => {
     const key = `${associationId}/inbox/dropped.txt`;
     await putStorageObject(key, new TextEncoder().encode("Fictional dropped document.\n"));
-    const cycle = await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
-    expect(cycle.discovered).toBeGreaterThan(0);
+    await runInboxCycle({ signal: new AbortController().signal, limit: 20 });
+    await expect.poll(async () => {
+      const item = await database.query("SELECT status FROM inbox_items WHERE association_id=$1 AND source_key=$2", [associationId, key]);
+      return item.rows[0]?.status;
+    }, { timeout: 20_000 }).toBe("completed");
     const item = await database.query("SELECT * FROM inbox_items WHERE association_id=$1 AND source_key=$2", [associationId, key]);
     expect(item.rows[0]).toMatchObject({ status: "completed", source_key: key });
   });

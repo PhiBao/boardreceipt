@@ -16,7 +16,7 @@ test("core flow renders a real release, a blocked hold, and safe failure states"
   await page.getByLabel("Email").fill(fixtures.email);
   await page.getByLabel("Password").fill(fixtures.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3101/");
+  await expect(page).toHaveURL("http://127.0.0.1:3101/workspace");
 
   await page.goto(`/workspace/runs/${fixtures.runs.release}`);
   await expect(page.locator('[data-outcome="release"]').first()).toBeVisible();

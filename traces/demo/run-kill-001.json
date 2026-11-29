@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T17:50:25.162Z",
+  "run": {
+    "id": "b0ec9e61-61d7-424a-9933-436945d17c6a",
+    "associationId": "proof-1795974623078-218dae0e",
+    "trigger": "inbox",
+    "state": "cancelled",
+    "costMicro": 0,
+    "steps": 4,
+    "maxSteps": 50,
+    "timeoutMs": 90000,
+    "cancellationRequested": true,
+    "cancellationActor": "proof-generator",
+    "cancellationReason": "automated proof STOP",
+    "createdAt": "2026-11-29T17:50:24.895Z",
+    "updatedAt": "2026-11-29T17:50:25.110Z"
+  },
+  "documents": [
+    {
+      "id": "8f4fe067-0b3a-4d04-b9de-545d96e428b0",
+      "kind": "invoice",
+      "file_name": "proof-kill.txt",
+      "mime_type": "text/plain",
+      "sha256": "f754726b380a59f3ee6b9fa2af127e850a4de99d281cda4634dda2b137ba6d56",
+      "received_at": "2026-11-29T17:50:24.915Z",
+      "source_url": null
+    }
+  ],
+  "extractedFacts": [
+    {
+      "id": "0df9dd1e-ed1d-4c20-856e-04ea84e53323",
+      "document_id": "8f4fe067-0b3a-4d04-b9de-545d96e428b0",
+      "type": "invoice_line",
+      "payload": {
+        "amountCents": 20000,
+        "description": "Monthly landscaping"
+      },
+      "anchors": [
+        {
+          "kind": "line",
+          "quote": "Monthly landscaping $200.00",
+          "locator": "text",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        }
+      ],
+      "confidence": 1,
+      "extractor_version": "demo-deterministic-v2"
+    },
+    {
+      "id": "1d8170a2-782e-48d9-af0e-1ad2daa44020",
+      "document_id": "8f4fe067-0b3a-4d04-b9de-545d96e428b0",
+      "type": "invoice_header",
+      "payload": {
+        "dueAt": "2026-12-11T00:00:00.000Z",
+        "issuedAt": "2026-11-11T00:00:00.000Z",
+        "totalCents": 20000,
+        "vendorName": "Cedar Trace Landscape Co.",
+        "vendorDomain": null,
+        "invoiceNumber": "INV-PROOF-KILL"
+      },
+      "anchors": [
+        {
+          "kind": "line",
+          "quote": "Invoice No: INV-PROOF-KILL",
+          "locator": "text",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        },
+        {
+          "kind": "line",
+          "quote": "Vendor: Cedar Trace Landscape Co.\nInvoice No:",
+          "locator": "text",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        },
+        {
+          "kind": "line",
+          "quote": "Total: $200.00",
+          "locator": "text",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        },
+        {
+          "kind": "line",
+          "quote": "Issued: November 11, 2026",
+          "locator": "text",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        },
+        {
+          "kind": "line",
+          "quote": "Due: December 11, 2026",
+          "locator": "text",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        }
+      ],
+      "confidence": 0.98,
+      "extractor_version": "demo-deterministic-v2"
+    }
+  ],
+  "toolReceipts": [],
+  "decisions": [],
+  "sandboxActions": [],
+  "auditEvents": [
+    {
+      "id": "e2bce66f-621e-438d-ac01-b5ccd8d892bf",
+      "type": "inbox.received",
+      "occurred_at": "2026-11-29T17:50:24.901Z",
+      "actor_type": "user",
+      "actor_id": "inbox",
+      "input_refs": [
+        "c38a94bb-8b60-45ce-b4ff-12a6e6e3bcf7"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "f754726b380a59f3ee6b9fa2af127e850a4de99d281cda4634dda2b137ba6d56",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "542eaad26cd877fb6e043f6416b27c90cd7cd2d3e80ab2d91fbdcd1b0b8bf7e3",
+      "hash": "3cc3d16f6ea84445641ce918fdbf1555e78d3752f5a091cefb118be0ce7e3980"
+    },
+    {
+      "id": "4c6abb27-d256-48f7-8a65-e48b5c82569f",
+      "type": "untrusted.scanned",
+      "occurred_at": "2026-11-29T17:50:24.918Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": false,
+          "secretRequest": false,
+          "promptInjection": false,
+          "unsafeActionRequest": false,
+          "financialDetailChange": false
+        }
+      },
+      "previous_hash": "3cc3d16f6ea84445641ce918fdbf1555e78d3752f5a091cefb118be0ce7e3980",
+      "hash": "390999389759f45bf67184bc224bb046591ebf30f580938951d7154f51f164b6"
+    },
+    {
+      "id": "30aea8e5-f831-484b-b6f1-6d94ab5f2320",
+      "type": "tool.called",
+      "occurred_at": "2026-11-29T17:50:24.925Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "a5a321b7-bc32-4f21-953e-2029f60b8597"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "fileName": "[redacted]",
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+        },
+        "mode": "demo",
+        "tool": "demo.classify",
+        "callId": "a5a321b7-bc32-4f21-953e-2029f60b8597",
+        "startedAt": "2026-11-29T17:50:24.923Z"
+      },
+      "previous_hash": "390999389759f45bf67184bc224bb046591ebf30f580938951d7154f51f164b6",
+      "hash": "0b45a7b9c66de21c300f8828d1723ae094faf2aadd9d7b8ffc5ae76e26ea5992"
+    },
+    {
+      "id": "3185c3c0-4f58-4b63-a843-730c0c177588",
+      "type": "tool.returned",
+      "occurred_at": "2026-11-29T17:50:24.930Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "a5a321b7-bc32-4f21-953e-2029f60b8597"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": "a5a321b7-bc32-4f21-953e-2029f60b8597",
+      "cost_micro": "0",
+      "metadata": {
+        "mode": "demo",
+        "tool": "demo.classify",
+        "callId": "a5a321b7-bc32-4f21-953e-2029f60b8597",
+        "status": "success",
+        "summary": "Classified invoice; HOA relevant=true.",
+        "costStatus": "not-applicable",
+        "durationMs": 6
+      },
+      "previous_hash": "0b45a7b9c66de21c300f8828d1723ae094faf2aadd9d7b8ffc5ae76e26ea5992",
+      "hash": "ab929d6828beaf975078352f64f57ecf02b5609e941c80ac5765061124242fae"
+    },
+    {
+      "id": "8122eb00-416f-4539-bf5c-e160a752db0c",
+      "type": "document.classified",
+      "occurred_at": "2026-11-29T17:50:24.934Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": "invoice",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "ab929d6828beaf975078352f64f57ecf02b5609e941c80ac5765061124242fae",
+      "hash": "614d4f69ec6c7d3c2bdc81e55fc8b726542c87fd3dfc838062dc7603f5d725f4"
+    },
+    {
+      "id": "5ca3e00a-6532-40c0-9aae-ca4de8f857c5",
+      "type": "step.completed",
+      "occurred_at": "2026-11-29T17:50:24.944Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "observe"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "observe",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "614d4f69ec6c7d3c2bdc81e55fc8b726542c87fd3dfc838062dc7603f5d725f4",
+      "hash": "28444e42285de42738fa26baead4a910ee5c2a42acdb62546cfcf76d6ebdf68d"
+    },
+    {
+      "id": "40f7b1bf-81e8-4875-9608-15f600b07348",
+      "type": "tool.called",
+      "occurred_at": "2026-11-29T17:50:24.951Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "efb2e55c-baf7-459a-ae18-6201b585b4b0"
+      ],
+      "decision_id": null,
+      "tool": "demo.extract",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "documentId": "8f4fe067-0b3a-4d04-b9de-545d96e428b0",
+          "documentType": "invoice"
+        },
+        "mode": "demo",
+        "tool": "demo.extract",
+        "callId": "efb2e55c-baf7-459a-ae18-6201b585b4b0",
+        "startedAt": "2026-11-29T17:50:24.950Z"
+      },
+      "previous_hash": "28444e42285de42738fa26baead4a910ee5c2a42acdb62546cfcf76d6ebdf68d",
+      "hash": "2abfd18ac6efdaadd2a5c8af8b15d56371c369238c89ff03fc2f668c6ade0d88"
+    },
+    {
+      "id": "e3d0ee3c-8f34-4a8b-9629-3330b69f309f",
+      "type": "tool.returned",
+      "occurred_at": "2026-11-29T17:50:24.956Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "efb2e55c-baf7-459a-ae18-6201b585b4b0"
+      ],
+      "decision_id": null,
+      "tool": "demo.extract",
+      "output_ref": "efb2e55c-baf7-459a-ae18-6201b585b4b0",
+      "cost_micro": "0",
+      "metadata": {
+        "mode": "demo",
+        "tool": "demo.extract",
+        "callId": "efb2e55c-baf7-459a-ae18-6201b585b4b0",
+        "status": "success",
+        "summary": "Deterministic demo extraction returned 2 facts.",
+        "costStatus": "not-applicable",
+        "durationMs": 5
+      },
+      "previous_hash": "2abfd18ac6efdaadd2a5c8af8b15d56371c369238c89ff03fc2f668c6ade0d88",
+      "hash": "ef63a43251b502d12f147827ef7fbee530f704218aea1d9619cbfe007ec6ff1a"
+    },
+    {
+      "id": "15ac555c-ad87-4cce-84b0-f3db1d8a5b18",
+      "type": "facts.extracted",
+      "occurred_at": "2026-11-29T17:50:24.967Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "8f4fe067-0b3a-4d04-b9de-545d96e428b0"
+      ],
+      "decision_id": null,
+      "tool": "demo.extract",
+      "output_ref": "demo-deterministic-v2",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "ef63a43251b502d12f147827ef7fbee530f704218aea1d9619cbfe007ec6ff1a",
+      "hash": "ca48692886d8be070b070107a9039b796dec5f7f5fda9709be8428e6a4fa7688"
+    },
+    {
+      "id": "da9f11f8-9dbd-4397-a3b2-c6bfdcf97519",
+      "type": "step.completed",
+      "occurred_at": "2026-11-29T17:50:24.973Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "normalize"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "normalize",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "ca48692886d8be070b070107a9039b796dec5f7f5fda9709be8428e6a4fa7688",
+      "hash": "2b76cd5ca5d11765ff38b4216c69ea537b566716d7c471d043d16e4563acb112"
+    },
+    {
+      "id": "576f8ebf-7e0e-4204-92ca-dac02677c5ea",
+      "type": "step.completed",
+      "occurred_at": "2026-11-29T17:50:24.990Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "match"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "match",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "2b76cd5ca5d11765ff38b4216c69ea537b566716d7c471d043d16e4563acb112",
+      "hash": "fb373173142c0f1cbf95fe4e939946f89db619549858d517f97a662fe697941f"
+    },
+    {
+      "id": "f06dcc89-972b-4a63-96b8-b015a78c6184",
+      "type": "tool.called",
+      "occurred_at": "2026-11-29T17:50:24.997Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "f0ed67d7-05d5-49e3-b404-aec9f662b87c"
+      ],
+      "decision_id": null,
+      "tool": "pipeline.verify",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "vendorId": "vendor-56189b8f-4f0f-43ac-9e55-c53f378f8ee6"
+        },
+        "tool": "pipeline.verify",
+        "callId": "f0ed67d7-05d5-49e3-b404-aec9f662b87c",
+        "startedAt": "2026-11-29T17:50:24.996Z"
+      },
+      "previous_hash": "fb373173142c0f1cbf95fe4e939946f89db619549858d517f97a662fe697941f",
+      "hash": "d21a844bfd08484dff9a0884bada9c9057f21c7f11f7d5b5457938a66e34e02b"
+    },
+    {
+      "id": "cb70ecf0-40dc-4b4e-a6a8-f86f207a99f8",
+      "type": "tool.called",
+      "occurred_at": "2026-11-29T17:50:25.000Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "970402ad-ff4b-47f8-9a58-23b0bec7a3b0"
+      ],
+      "decision_id": null,
+      "tool": "proof.slow-verify",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "vendorId": "proof-vendor"
+        },
+        "mode": "demo",
+        "tool": "proof.slow-verify",
+        "callId": "970402ad-ff4b-47f8-9a58-23b0bec7a3b0",
+        "startedAt": "2026-11-29T17:50:24.999Z"
+      },
+      "previous_hash": "d21a844bfd08484dff9a0884bada9c9057f21c7f11f7d5b5457938a66e34e02b",
+      "hash": "dd2052e2756061f94eed8c9bcdbd8b1270394b79c0941f9036099efcf1e1762a"
+    },
+    {
+      "id": "d5cf5dfe-a92c-4f85-921a-5c0298d24e7a",
+      "type": "run.cancelled",
+      "occurred_at": "2026-11-29T17:50:25.017Z",
+      "actor_type": "user",
+      "actor_id": "proof-generator",
+      "input_refs": [],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "pending_calls=1;cancelled_actions=0;completed_actions=0;automated proof STOP",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "dd2052e2756061f94eed8c9bcdbd8b1270394b79c0941f9036099efcf1e1762a",
+      "hash": "c646185fc6e8fb6de2977b695085066b3cbed48726533cf4ee19cc53e355d740"
+    },
+    {
+      "id": "dc8211fb-a931-423b-9bf5-da1d9c2eaf00",
+      "type": "tool.returned",
+      "occurred_at": "2026-11-29T17:50:25.112Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "970402ad-ff4b-47f8-9a58-23b0bec7a3b0"
+      ],
+      "decision_id": null,
+      "tool": "proof.slow-verify",
+      "output_ref": "970402ad-ff4b-47f8-9a58-23b0bec7a3b0",
+      "cost_micro": "0",
+      "metadata": {
+        "mode": "demo",
+        "tool": "proof.slow-verify",
+        "callId": "970402ad-ff4b-47f8-9a58-23b0bec7a3b0",
+        "status": "cancelled",
+        "summary": "Tool call cancelled by run stop.",
+        "costStatus": "unknown",
+        "durationMs": 111
+      },
+      "previous_hash": "c646185fc6e8fb6de2977b695085066b3cbed48726533cf4ee19cc53e355d740",
+      "hash": "d8f250a921e6aa51954f424971cfa80af7789c5991aa83a38651823317006d1b"
+    },
+    {
+      "id": "ad769b8e-36c8-47ae-a536-9be2753e0ad6",
+      "type": "tool.returned",
+      "occurred_at": "2026-11-29T17:50:25.117Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "f0ed67d7-05d5-49e3-b404-aec9f662b87c"
+      ],
+      "decision_id": null,
+      "tool": "pipeline.verify",
+      "output_ref": "f0ed67d7-05d5-49e3-b404-aec9f662b87c",
+      "cost_micro": "0",
+      "metadata": {
+        "tool": "pipeline.verify",
+        "callId": "f0ed67d7-05d5-49e3-b404-aec9f662b87c",
+        "status": "cancelled",
+        "summary": "Tool call cancelled by run stop.",
+        "costStatus": "unknown",
+        "durationMs": 119
+      },
+      "previous_hash": "d8f250a921e6aa51954f424971cfa80af7789c5991aa83a38651823317006d1b",
+      "hash": "3e89a398b858f3579bcf751c08cc675f7b1ba28465088cbe01d0a06a2074222f"
+    }
+  ],
+  "costSummary": {
+    "runCostMicro": 0,
+    "knownToolCostMicro": 0,
+    "totalKnownCostMicro": 0,
+    "unknownCostCalls": 2,
+    "note": "Provider usage without an approved rate card is exported as unknown cost, never fabricated zero."
+  },
+  "auditChain": {
+    "scope": "association",
+    "verification": {
+      "associationId": "proof-1795974623078-218dae0e",
+      "valid": true,
+      "count": 114
+    }
+  }
+}

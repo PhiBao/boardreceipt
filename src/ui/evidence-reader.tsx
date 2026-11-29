@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { demoDocuments, demoFacts, demoLinks } from "@fixtures/demo/evidence";
+import type { EvidenceDocumentView, EvidenceFactView, EvidenceLinkView } from "@/workspace/evidence-data";
 import { EvidenceLink } from "./evidence-link";
 import { ExtractedFacts } from "./extracted-facts";
 import { SourceExcerpt } from "./source-excerpt";
@@ -13,9 +13,9 @@ export function EvidenceReader({
   missingEvidence,
   initialDocumentId,
 }: {
-  documents: readonly (typeof demoDocuments)[number][];
-  facts: readonly (typeof demoFacts)[number][];
-  links: readonly (typeof demoLinks)[number][];
+  documents: readonly EvidenceDocumentView[];
+  facts: readonly EvidenceFactView[];
+  links: readonly EvidenceLinkView[];
   missingEvidence: readonly string[];
   initialDocumentId?: string;
 }) {
@@ -40,10 +40,10 @@ export function EvidenceReader({
       </nav>
 
       <section id="evidence-source" aria-live="polite" className="min-w-0 space-y-5">
-        <SourceExcerpt label={selected?.label ?? "Source"} quote={selected?.text ?? ""} url={selected && "url" in selected ? selected.url : undefined} />
+        <SourceExcerpt label={selected?.label ?? "Source"} quote={selected?.text ?? ""} url={selected?.url} />
         <div>
           <h3 className="text-sm font-semibold">Extracted facts</h3>
-          <div className="mt-3"><ExtractedFacts facts={facts} /></div>
+          <div className="mt-3"><ExtractedFacts facts={facts.filter((fact) => fact.documentId === selected?.id)} /></div>
         </div>
       </section>
 

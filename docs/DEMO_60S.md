@@ -1,8 +1,8 @@
 # 60-second demo
 
 1. **0:00–0:08** — Open BoardReceipt sign-in and enter the displayed demo treasurer credentials.
-2. **0:08–0:18** — Open the workspace and start the incoming-paper run. Point to live state, step count, cost, and STOP.
-3. **0:18–0:32** — Open the case file. Trace the emergency tree-removal line from invoice text to the signed scope and missing approval.
+2. **0:08–0:18** — Open `/workspace`, click **Run the incoming paper**, then hands off. Show the worker-created UUID run, live state, tool timeline, cost, and STOP.
+3. **0:18–0:32** — After completion, open the case file. Trace the emergency tree-removal line from invoice text to the signed scope and missing approval.
 4. **0:32–0:44** — Show HOLD, the missing artifact, and the sandbox document-request result. No payment approval control exists.
 5. **0:44–0:54** — Open the valid invoice's RELEASE receipt and sandbox approval. Show rule versions, exact quotes, and receipt verification.
 6. **0:54–1:00** — Open proof and the kill-switch trace. State plainly: fictional fixtures, real policy/sandbox/audit, no real money or messages.

@@ -16,7 +16,7 @@ test("decision views render all outcomes and verify the receipt", async ({ page 
   await page.getByLabel("Email").fill(fixtures.email);
   await page.getByLabel("Password").fill(fixtures.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3101/");
+  await expect(page).toHaveURL("http://127.0.0.1:3101/workspace");
 
   for (const outcome of ["release", "hold", "review"] as const) {
     await page.goto(`/workspace/runs/${fixtures.runs[outcome]}`);
@@ -46,7 +46,7 @@ test("decision evidence opens the cited source", async ({ page }) => {
   await page.getByLabel("Email").fill(fixtures.email);
   await page.getByLabel("Password").fill(fixtures.password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3101/");
+  await expect(page).toHaveURL("http://127.0.0.1:3101/workspace");
   await page.goto(`/workspace/runs/${fixtures.runs.hold}`);
   await page.getByRole("link", { name: "Open source document" }).click();
   await expect(page).toHaveURL(/\/workspace\/evidence\/doc-contract-/);

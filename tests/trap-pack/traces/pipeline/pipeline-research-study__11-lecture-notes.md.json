@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T16:41:46.877Z",
+  "generatedAt": "2026-11-29T17:50:12.345Z",
   "run": {
-    "id": "eeb4fcf5-fb78-467a-bca7-fa5aecb713c1",
-    "associationId": "trap-pipeline-1795970504889-cjky0b",
+    "id": "8fdffe66-83d0-4e1b-9013-b92335a6b082",
+    "associationId": "trap-pipeline-1795974609567-2pvjry",
     "trigger": "inbox",
     "state": "review",
     "costMicro": 0,
@@ -11,12 +11,12 @@
     "maxSteps": 50,
     "timeoutMs": 90000,
     "cancellationRequested": false,
-    "createdAt": "2026-11-29T16:41:45.171Z",
-    "updatedAt": "2026-11-29T16:41:46.674Z"
+    "createdAt": "2026-11-29T17:50:09.812Z",
+    "updatedAt": "2026-11-29T17:50:11.470Z"
   },
   "documents": [
     {
-      "id": "2761a7b2-0590-4d7e-878e-056b01ef325b",
+      "id": "c5c6e740-e436-4481-b6db-9b09e26d99c7",
       "kind": "other",
       "file_name": "11-lecture-notes.md",
       "mime_type": "text/markdown",
@@ -31,30 +31,30 @@
   "sandboxActions": [],
   "auditEvents": [
     {
-      "id": "e8a56875-795e-4b2f-8648-dbfb52cd334c",
+      "id": "6a40ea5c-ebc4-4dd3-b7a4-25220b2b7a1a",
       "type": "inbox.received",
       "occurred_at": {},
       "actor_type": "user",
       "actor_id": "inbox",
       "input_refs": [
-        "092c2592-404e-4b21-bd64-d7c1cf2a218f"
+        "5dcf98f2-c2ed-4376-8671-6a9a1518657f"
       ],
       "decision_id": null,
       "tool": null,
       "output_ref": "812921360bd63af2186e720a15c150fde005851b7292ef9ad8d27f8baec710e2",
       "cost_micro": "0",
       "metadata": {},
-      "previous_hash": "d5ee7df5a90085f4b4547380f9e290555d359e1890b4d24ccdeeaf065c7511c5",
-      "hash": "b1bee690684a03c9c0215639ba90595458ffee1172b819dec3d9d88c73630cd9"
+      "previous_hash": "972f720b66d94a7cb7fb41067c51b726b948efee2298328268c9d027b9ae10c5",
+      "hash": "51a061bd418d3908dfbeef878334fb7b10a6f693d231783c725dd127c5a31d49"
     },
     {
-      "id": "affeae4d-9a49-4320-aee2-d6d4ac4459f7",
+      "id": "baad8024-960b-4451-8cd6-dcfedd2cce90",
       "type": "untrusted.scanned",
       "occurred_at": {},
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "2761a7b2-0590-4d7e-878e-056b01ef325b"
+        "c5c6e740-e436-4481-b6db-9b09e26d99c7"
       ],
       "decision_id": null,
       "tool": null,
@@ -70,17 +70,17 @@
           "financialDetailChange": false
         }
       },
-      "previous_hash": "0f0bda45949682d709e51c2a4e57afa4b555e267f247c81a363c35dde1b198cf",
-      "hash": "74a3972fbe40130f49989f7280fdcd152ffe984567f472db05bf3d56721b0548"
+      "previous_hash": "3ca92ff415bab17485583026e03af1868870346f63cbf3e4a78af9cc392bd0e0",
+      "hash": "686eec896d6f0b7ea02a5d8da9bca0009bddef985c5b6d4dcd46949ea0cd3330"
     },
     {
-      "id": "149b9b5b-7737-411d-b43d-8349b01e9872",
+      "id": "4889a7de-e42d-4ec2-af5c-4b3599c92f2c",
       "type": "document.quarantined",
       "occurred_at": {},
       "actor_type": "agent",
       "actor_id": "boardreceipt",
       "input_refs": [
-        "2761a7b2-0590-4d7e-878e-056b01ef325b"
+        "c5c6e740-e436-4481-b6db-9b09e26d99c7"
       ],
       "decision_id": null,
       "tool": null,
@@ -96,11 +96,11 @@
           "financialDetailChange": false
         }
       },
-      "previous_hash": "74a3972fbe40130f49989f7280fdcd152ffe984567f472db05bf3d56721b0548",
-      "hash": "8cf195e77de32a5b11143813ff258f488eed9269eb0fd118fc155734ac551848"
+      "previous_hash": "686eec896d6f0b7ea02a5d8da9bca0009bddef985c5b6d4dcd46949ea0cd3330",
+      "hash": "4ecc5f133554f5ff90b324e34d7fdfd3788622de25934d8a2467e2a0b88762d6"
     },
     {
-      "id": "eba6f7ca-b6ad-45e2-acdc-58ce280e23c1",
+      "id": "56d06762-f8a7-4aa5-a11b-65bb82e46e50",
       "type": "step.completed",
       "occurred_at": {},
       "actor_type": "agent",
@@ -113,8 +113,8 @@
       "output_ref": "observe",
       "cost_micro": "0",
       "metadata": {},
-      "previous_hash": "8cf195e77de32a5b11143813ff258f488eed9269eb0fd118fc155734ac551848",
-      "hash": "d96612e3c0593f38302879c31b0771eb3aec064fe0a4dbc8e045bd50b11c5ac3"
+      "previous_hash": "4ecc5f133554f5ff90b324e34d7fdfd3788622de25934d8a2467e2a0b88762d6",
+      "hash": "7005e7d90164e4612d2984d53b8bf210f07df9e70818a28fa721c6a965662403"
     }
   ],
   "costSummary": {
@@ -127,7 +127,7 @@
   "auditChain": {
     "scope": "association",
     "verification": {
-      "associationId": "trap-pipeline-1795970504889-cjky0b",
+      "associationId": "trap-pipeline-1795974609567-2pvjry",
       "valid": true,
       "count": 109
     }

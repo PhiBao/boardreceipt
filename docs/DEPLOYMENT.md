@@ -11,13 +11,13 @@ Railway was dropped after the founder's trial ended. Production now uses:
 | Worker | Fly.io | https://boardreceipt-worker.fly.dev |
 | Object storage | Cloudflare R2 | `boardreceipt-docs` |
 | Storage gateway | Cloudflare Worker | https://boardreceipt-storage.kiter0211.workers.dev |
-| Scheduled trigger | Vercel Cron | Daily `06:00 UTC` → protected Fly `/cycle` |
+| Scheduled trigger | Cloudflare Worker Cron | Every minute → protected Fly `/cycle`; Vercel daily `06:00 UTC` backup |
 
 The Fly worker uses `auto_stop_machines = "stop"`, `auto_start_machines = true`, and `min_machines_running = 0`. It starts on a cron/health request, runs one cycle, and returns to idle. The web app is serverless on Vercel.
 
 ## Why a storage gateway
 
-The application does not need long-lived R2 S3 keys. The `boardreceipt-storage` Worker holds the R2 binding and exposes authenticated `PUT`/`GET` object routes. Vercel and Fly use `STORAGE_DRIVER=worker` with `STORAGE_WORKER_URL` and `STORAGE_TOKEN`. Direct S3 mode remains available for local/advanced use.
+The application does not need long-lived R2 S3 keys. The `boardreceipt-storage` Worker holds the R2 binding, exposes authenticated `PUT`/`GET`/`LIST` object routes, and triggers the Fly worker every minute. Vercel and Fly use `STORAGE_DRIVER=worker` with `STORAGE_WORKER_URL` and `STORAGE_TOKEN`. Direct S3 mode remains available for local/advanced use.
 
 ## Configuration
 
@@ -39,7 +39,7 @@ Fly worker secrets:
 - `AUTH_SECRET`, `AUTH_URL`, `NEXT_PUBLIC_APP_URL` for seed/recovery tooling
 - `DEMO_MODE=1`
 
-The Cloudflare storage Worker secret is `STORAGE_TOKEN`. No credential value is committed.
+The Cloudflare storage Worker secrets are `STORAGE_TOKEN` and `WORKER_CYCLE_TOKEN`. No credential value is committed.
 
 ## Deploy
 
@@ -57,7 +57,8 @@ The Vercel build command runs `pnpm db:migrate && pnpm auth:seed && pnpm build`.
 - Demo sign-in and workspace load from a logged-out browser.
 - A real document was written and read through the app's storage client into R2.
 - `https://boardreceipt-worker.fly.dev/health` returns 200; the machine auto-stops when idle.
-- Protected `/cycle` and Vercel's cron route both return 200; the law monitor checked two official URLs.
+- Protected `/cycle`, Cloudflare's minute trigger, and Vercel's daily backup route are configured; the law monitor checked two official URLs.
+- The production inbox demo completed seven documents and three invoice decisions in 23,137ms: release, hold, and duplicate block. The separate kill run cancelled with zero completed actions.
 - `tests/integration/core-flow.test.ts` ran inside the production Fly environment: valid invoice released in the sandbox, unsupported invoice held with a document request, audit chain valid, unsafe-release count 0.
 
 ```bash

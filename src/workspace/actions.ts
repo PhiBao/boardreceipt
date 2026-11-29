@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { database } from "@/db/client";
 import { requestAssociationStop, requestRunCancellation, resumeAssociationInbox } from "@/core/runs/cancel";
 import { getRunSnapshot } from "@/core/runs/events";
@@ -27,6 +28,20 @@ export async function listWorkspaceRuns() {
   }));
 }
 
+function wakeWorker(): void {
+  const workerUrl = process.env.WORKER_URL;
+  const token = process.env.WORKER_CYCLE_TOKEN;
+  if (!workerUrl || !token) return;
+  after(async () => {
+    await fetch(`${workerUrl.replace(/\/$/, "")}/cycle`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(120_000),
+      cache: "no-store",
+    }).catch(() => undefined);
+  });
+}
+
 export async function triggerRun(formData?: FormData): Promise<string> {
   const ctx = await workspaceContext();
   assertRole(ctx.role, "treasurer");
@@ -34,6 +49,7 @@ export async function triggerRun(formData?: FormData): Promise<string> {
   const hasFile = file instanceof File && file.size > 0;
   if (process.env.DEMO_MODE === "1" && ctx.associationId === "cedar-trace-hoa" && !hasFile) {
     const runIds = await enqueueDemoInbox(ctx.associationId);
+    wakeWorker();
     revalidatePath("/workspace");
     return runIds[runIds.length - 3];
   }
@@ -46,6 +62,7 @@ export async function triggerRun(formData?: FormData): Promise<string> {
     mimeType: file.type,
     bytes: new Uint8Array(await file.arrayBuffer()),
   });
+  wakeWorker();
   revalidatePath("/workspace");
   return enqueued.item.runId;
 }

@@ -1,8 +1,8 @@
-fixture=true
-run=proof-kill-1795938950096-c43e807f
+fixture=demo-pipeline
+run=b0ec9e61-61d7-424a-9933-436945d17c6a
 state=cancelled
 cancellation_requested=true
-actions=1
+actions=0
 completed_actions=0
-cancelled_actions=1
+cancelled_actions=0
 no_later_action=true

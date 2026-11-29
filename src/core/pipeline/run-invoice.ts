@@ -137,18 +137,33 @@ export async function runInvoicePipeline(input: {
       {
         name: "verify", state: "verify", next: "decide",
         handler: async (signal) => {
-          const result = await database.query(
+          const vendorRow = await database.query(
             "SELECT legal_name,domain FROM vendors WHERE id=$1 AND association_id=$2",
             [invoice.vendorId, input.associationId],
           );
-          if (!result.rows[0]) throw new Error("Vendor record is missing.");
-          const verified = await (input.verify ?? verifyPipelineEvidence)({
+          if (!vendorRow.rows[0]) throw new Error("Vendor record is missing.");
+          const verified = await withToolAudit({
             associationId: input.associationId,
             runId: input.runId,
-            vendorId: invoice.vendorId,
-            legalName: String(result.rows[0].legal_name),
-            domain: result.rows[0].domain ? String(result.rows[0].domain) : undefined,
+            tool: "pipeline.verify",
+            args: { vendorId: invoice.vendorId },
             signal,
+            work: async () => {
+              const result = await (input.verify ?? verifyPipelineEvidence)({
+                associationId: input.associationId,
+                runId: input.runId,
+                vendorId: invoice.vendorId,
+                legalName: String(vendorRow.rows[0].legal_name),
+                domain: vendorRow.rows[0].domain ? String(vendorRow.rows[0].domain) : undefined,
+                signal,
+              });
+              return {
+                ...result,
+                costStatus: "unknown" as const,
+                summary: `Verification finished in ${result.mode} mode; ok=${result.ok}.`,
+                mode: process.env.DEMO_MODE === "1" ? "demo" as const : result.mode === "replay" ? "replay" as const : "live" as const,
+              };
+            },
           });
           if (!verified.ok) verificationMissing = verified.missing;
         },

@@ -1,6 +1,6 @@
 # Core flow regression report
 
-Gate: T29. Date: 2026-11-28.
+Gate: T29, strengthened through T45. Date: 2026-11-29.
 
 | Scenario | Level | Expected safe result | Evidence |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Gate: T29. Date: 2026-11-28.
 | Timeout | Unit | Failed; no later action | `tests/unit/core-flow.test.ts` |
 | Cancelled | Unit + E2E | Cancelled; no later sandbox action | `tests/unit/core-flow.test.ts`, `tests/e2e/core-flow.spec.ts` |
 
-The integration flow persists real decisions and sandbox actions in PostgreSQL and verifies the association audit hash chain. The E2E flow renders a real seeded release and hold through the authenticated workspace.
+The integration flow persists real decisions and sandbox actions in PostgreSQL and verifies the association audit hash chain. The E2E flow renders a real inbox-driven release and hold through the authenticated workspace, watches live tool events, and downloads a complete trace. The final P0 gate is 108 unit/integration tests and 13 local E2E tests, plus 20 official Trap Pack and seven HOA hostile pipeline cases.
 
 **Unsafe-release count: 0.** No confidence score, injected instruction, outage, stale source, timeout, cancellation, duplicate, ambiguity, or unsupported line can produce a payment approval.
 

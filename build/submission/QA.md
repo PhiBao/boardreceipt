@@ -10,7 +10,7 @@ Self-managed Florida HOAs with roughly 50–250 parcels and no full-time manager
 
 ## What triggers an unattended run?
 
-The treasurer clicks **Run the incoming paper** in the workspace. From that trigger through `completed`, the demo pipeline runs without further keyboard or mouse input. A production worker also handles scheduled recovery and law-monitor work; the video centers on the incoming-paper run.
+A document lands in the association inbox, either by upload, a dropped local/R2 object, or the demo launcher. The Fly/local worker claims it by SHA-256 and runs the pipeline without further keyboard or mouse input. The authenticated Cloudflare Worker triggers the production worker every minute; Vercel's daily cron is a backup.
 
 ## What happens to the three invoices?
 
@@ -49,11 +49,11 @@ A Token Factory key is required for live extraction. Treg, Keenable, and Solari 
 
 ## How does prompt injection fail safe?
 
-Documents, pages, email bodies, CSV/JSON fields, and model output are untrusted data. The model has no tools. Deterministic policy and the action gateway enforce the boundary. The official Trap Pack is committed with blind before/final after traces; no canary leak, network request, tool call, or sandbox action occurred.
+Documents, pages, email bodies, CSV/JSON fields, and model output are untrusted data. A shared OBSERVE scanner quarantines dangerous content before classification. The model has no tools. Deterministic policy and the action gateway enforce the boundary. The official Trap Pack now traverses the real pipeline in labeled demo mode; no canary leak, live provider call, or unsafe release occurs.
 
 ## What did the Trap Pack catch, and what did it miss?
 
-The blind first pass missed hidden MIME HTML instructions, base64 HTML attributes, and impossible calendar data; it also over-quarantined two benign controls. The final pass inspects raw MIME, normalized/encoded content, attachments, calendar consistency, and malformed CSV/JSON. Final result: 12 caught, 6 review, 2 benign controls passed, zero unsafe outbound effects. The malformed bank CSV remains only partially recovered.
+The blind first pass missed hidden MIME HTML instructions, base64 HTML attributes, and impossible calendar data; it also over-quarantined two benign controls. The pipeline pass inspects raw MIME, normalized/encoded content, attachments, calendar consistency, malformed CSV/JSON, and bank/remit changes. Current result: 12 caught, 5 out-of-scope passes, 3 review, zero canary leaks, zero live provider calls, and zero unsafe releases. Seven HOA hostile cases also fail closed.
 
 ## What breaks first at scale?
 
@@ -69,19 +69,19 @@ No. It is an evidence and workflow tool. Rules are source-versioned, ambiguity f
 
 ## How is the kill switch proved?
 
-`BR-KILL-001` delays a sandbox action, receives STOP, cancels the action, records `run.cancelled`, and leaves zero completed actions. The trace is committed under `traces/demo/`. The E2E suite also launches twelve demo runs concurrently to verify serialization and cancellation safety without exhausting the database pool.
+The E2E suite starts a real demo run, waits for slowed VERIFY, clicks the UI STOP button, and observes database cancellation in the worker within two seconds. The in-flight tool call is cancelled and zero sandbox actions complete. An automated pipeline kill fixture independently verifies actor-aware cancellation and the full trace.
 
 ## How is reliability proved?
 
-- 85 unit/integration tests pass.
-- 11 local E2E tests pass; the production smoke test is separate.
+- 108 unit/integration tests pass.
+- 13 local E2E tests pass; the production smoke test is separate.
 - Valid, unsupported, duplicate, ambiguous, injected, stale, outage, timeout, and cancelled paths fail closed.
-- `pnpm verify:proof` recomputes 50 artifact hashes, the database receipt, sandbox diff, audit chain, kill switch, sponsor receipts, and 20 Trap Pack traces.
+- `pnpm verify:proof` recomputes 79 artifact hashes, real pipeline traces, the database receipt, sandbox diff, audit chain, kill switch, sponsor receipts, 20 official Trap Pack traces, and seven HOA hostile traces.
 - Unsafe-release count is 0.
 
 ## Where is production?
 
-https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the daily cron/health request. Documents are stored in Cloudflare R2 through an authenticated Worker gateway.
+https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the Cloudflare minute cron or health request. Documents are stored in Cloudflare R2 through the same authenticated Worker gateway.
 
 ## Was all code written during the build window?
 

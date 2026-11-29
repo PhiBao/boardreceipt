@@ -25,7 +25,7 @@ Status: **ready for founder review, not ready to submit**. Nothing has been subm
 | 9 | Models and main tools | No | Token Factory Nebius `openai/gpt-oss-120b` for structured extraction only; Next.js 16, React 19, TypeScript, PostgreSQL 18, Drizzle, Better Auth; Treg HTTP, Keenable, Solari BrowserSession, Cloudflare R2; Vercel, Neon, Fly. | PASS |
 | 10 | Partner challenges | No | Select **Best use of Treg** only. Leave Physical AI/Cyberwave, Graphify, and The Last Ten Minutes AI roast unchecked. | PASS |
 | 11 | Partner tools you used | No | Select **Treg**, **Keenable**, and **Solari**. Leave `None` and all other partners unchecked. Token Factory is named in the models/tools field because it is not listed in this checkbox group. | PASS |
-| 12 | Anything the judges should know | No | Local demo needs Node.js 24.22.3, pnpm 12.24.0, and Docker. It uses displayed demo credentials, local storage, and no sponsor keys or paid API calls. All people, vendors, domains, documents, invoices, bids, minutes, and budgets are fictional. Policy, PostgreSQL, sandbox ledger/outbox, audit, cancellation, and proof are real. Live extraction needs a Token Factory key; judges do not need one for demo mode. Florida only, not legal advice, no authoritative contractor-license verification, and documented Trap Pack residual risk. | PASS |
+| 12 | Anything the judges should know | No | Local demo needs Node.js 24.22.3, pnpm 12.24.0, and Docker, plus `pnpm dev` and `pnpm worker` in separate terminals. It uses displayed demo credentials, local storage, and no sponsor keys or paid API calls. All people, vendors, domains, documents, invoices, bids, minutes, and budgets are fictional. Policy, PostgreSQL, sandbox ledger/outbox, audit, cancellation, and proof are real. Live extraction needs a Token Factory key; judges do not need one for demo mode. Florida only, not legal advice, no authoritative contractor-license verification, and documented Trap Pack residual risk. | PASS |
 
 ## Required confirmations
 
@@ -48,7 +48,7 @@ Status: **ready for founder review, not ready to submit**. Nothing has been subm
 
 ## Product summary
 
-BoardReceipt is an evidence-first agent for self-managed Florida HOA boards. It reads invoices, contracts, bids, approvals, budgets, vendor records, and current law; matches each invoice to exact sources; and produces a release, hold, or review receipt. The only permitted side effects are a sandbox ledger and outbox. There is no real payment, vendor email, government filing, deletion, or production deployment capability inside the product.
+BoardReceipt is an evidence-first agent for self-managed Florida HOA boards. A worker watches the association inbox, scans and reads invoices, contracts, bids, approvals, budgets, vendor records, and current law; matches each invoice to exact sources; and produces a release, hold, or review receipt. The only permitted side effects are a sandbox ledger and outbox. There is no real payment, vendor email, government filing, deletion, or production deployment capability inside the product.
 
 The demo uses three fictional Cedar Trace HOA invoices:
 
@@ -56,7 +56,7 @@ The demo uses three fictional Cedar Trace HOA invoices:
 2. Landscaping plus unsupported emergency tree removal — hold and draft a missing-document request.
 3. Duplicate of invoice 1 — duplicate block.
 
-A separate delayed-action run proves the kill switch: cancellation is audited and zero actions complete.
+A human STOP during a slowed VERIFY step reaches the worker through PostgreSQL, aborts the in-flight tool call, prevents later actions, and records the actor in the audit chain. An automated pipeline kill fixture remains as regression proof.
 
 ## User and UX
 
@@ -79,8 +79,8 @@ The proof generator and independent verifier recompute artifact hashes, the data
 - Next.js 16.4.6, React 19.3.1, TypeScript 5.9.3, PostgreSQL 18.7, Drizzle ORM 0.45.4, Better Auth 1.7.27.
 - Token Factory Nebius `openai/gpt-oss-120b` with OpenAI-compatible Chat Completions Structured Outputs.
 - Treg HTTP, Keenable, Solari BrowserSession, Cloudflare R2.
-- Vercel web, Neon PostgreSQL, Fly worker with `min_machines_running = 0`, daily Vercel Cron trigger.
-- 85 unit/integration tests, 11 local E2E tests, and a production smoke test.
+- Vercel web, Neon PostgreSQL, Fly worker with `min_machines_running = 0`, minute Cloudflare Worker trigger, daily Vercel Cron backup.
+- 108 unit/integration tests, 13 local E2E tests, and a production smoke test.
 - Concurrent demo launches use nonblocking PostgreSQL advisory-lock attempts; waiting callers release their pooled connection between retries. Reset uses a transaction and removes dependent actions before decisions.
 - Vitest and Playwright serialize files that share the test database, avoiding migration/audit races.
 
@@ -91,15 +91,15 @@ The proof generator and independent verifier recompute artifact hashes, the data
 - `proof/audit-verification.txt`
 - `proof/kill-switch.txt`
 - `proof/sponsor-receipts.md`
-- `traces/demo/BR-DEMO-001.jsonl`
-- `traces/demo/BR-KILL-001.jsonl`
-- `tests/trap-pack/RESULTS.before.md` and `tests/trap-pack/RESULTS.md`
+- `traces/demo/run-001.json`, `run-hold-001.json`, and `run-kill-001.json`
+- `tests/traces/sample-run.json` and `sample-kill.json`
+- `tests/trap-pack/RESULTS.before.md`, `RESULTS.md`, and `HOSTILE_RESULTS.md`
 - `docs/REHEARSAL.md`
 - `docs/CORE_TEST_REPORT.md`
 - `docs/NEAR_MISS.md`
 - `docs/ACCESS_CHECK.md`
 
-Recorded demo rehearsal: 269ms locally and 640ms in production. Unsafe-release count: 0. The current proof verifier passes 50 artifact hashes, the audit chain, sandbox diff, kill switch, sponsor receipts, and 20 Trap Pack traces.
+Latest local demo rehearsal: 5,787ms; production rehearsal: 23,137ms for seven inbox documents and three invoice decisions. Unsafe-release count: 0. The proof verifier passes 79 artifact hashes, real pipeline traces, the audit chain, sandbox diff, human/automated cancellation evidence, sponsor receipts, 20 official Trap Pack traces, and seven HOA hostile traces.
 
 ## Sponsor evidence
 
@@ -128,7 +128,7 @@ The Agentware 2026 Trap Pack, Hackathon Raptors, is included under CC BY 4.0 wit
 - No authoritative contractor-license verification; `licenseStatus` remains `unknown`.
 - Demo extraction is deterministic and labeled; live extraction still needs human review for ambiguity.
 - Florida-only, single-association workflow; not legal advice.
-- Trap Pack heuristics are not proof that every injection is detected; the malformed bank CSV remains only partially recovered.
+- Trap Pack heuristics are not proof that every injection is detected; the malformed bank CSV is quarantined for review and its stated total is not trusted.
 - Production provider-key rotation is a final owner precaution after an initial Vercel env-file upload warning. The affected deployment was removed and shared secrets were rotated.
 - Database role hardening, WAF/login throttling, backups, and broader legal validation remain production work.
 - No video, voiceover, public repository, or event submission exists yet.

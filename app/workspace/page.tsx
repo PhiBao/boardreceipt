@@ -16,7 +16,7 @@ export default async function WorkspacePage({ searchParams }: { searchParams: Pr
     <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[240px_minmax(0,1fr)_360px]">
       <aside>
         <h1 className="text-xl font-semibold">Today’s paper</h1>
-        <p className="mt-2 text-sm text-[var(--ink-soft)]">Evidence and decisions for Cedar Trace HOA.</p>
+        <p className="mt-2 text-sm text-[var(--ink-soft)]">Evidence and decisions for {ctx.associationName}.</p>
         <div className="mt-6"><RunList runs={runs} selectedId={run} /></div>
       </aside>
 
@@ -24,7 +24,7 @@ export default async function WorkspacePage({ searchParams }: { searchParams: Pr
         <p className="text-xs tracking-[0.18em] text-[var(--ink-soft)]">CASE FILE</p>
         <h2 className="mt-3 text-2xl font-semibold">Incoming invoices</h2>
         <p className="mt-3 text-sm leading-6 text-[var(--ink-soft)]">
-          Start a run to inspect the seeded invoices against contracts, bids, approvals, and Florida rules.
+          Add a document to the association inbox. The worker reads, extracts, verifies, decides, and records the result without further clicks.
         </p>
         <div className="mt-6"><RunLauncher /></div>
         <div className="mt-4"><StopEverythingButton paused={paused} /></div>

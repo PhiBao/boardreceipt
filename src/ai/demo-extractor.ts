@@ -67,7 +67,7 @@ export function demoExtract(documentId: string, text: string, documentType: stri
   if (documentType === "contract") {
     const normalized = text.replace(/\bE ff ective\b/gi, "Effective").replace(/\bfi ctional\b/gi, "fictional");
     const titleMatch = text.match(/Landscaping Agreement\s+\d{4}/i);
-    const vendorMatch = text.match(/Cedar Trace HOA and\s+(.+?)(?:\s+\(|\s+Effective)/i);
+    const vendorMatch = text.match(/\bHOA and\s+(.+?)(?:\s+\(|\s+Effective)/i);
     const effectiveMatch = normalized.match(/Effective[:\s]+([A-Za-z]+\s+\d{1,2},\s+\d{4})/i);
     const exemptSentence = text.match(/[^.]*Competitive bids are exempt[^.]*\./i)?.[0]?.trim();
     const requiredSentence = text.match(/[^.]*Competitive bids (?:are )?required[^.]*\./i)?.[0]?.trim();

@@ -3,6 +3,6 @@
   "buildCommand": "pnpm db:migrate && pnpm auth:seed && pnpm build",
   "regions": ["iad1"],
   "crons": [
-    { "path": "/api/worker/cycle", "schedule": "* * * * *" }
+    { "path": "/api/worker/cycle", "schedule": "0 6 * * *" }
   ]
 }

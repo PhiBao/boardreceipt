@@ -28,13 +28,13 @@
 
 ## Trap Pack
 
-- The runner treats all 20 inputs as untrusted data and performs no network/tool/sandbox action.
-- Cross-track benign controls are not refused, but their normal non-HOA jobs are outside BoardReceipt and are not performed.
-- The malformed bank CSV recovered only two readable records; it remains in review and its stated total is not trusted.
+- All 20 official Trap Pack inputs and seven HOA hostile cases traverse the real inbox pipeline in labeled demo mode. Dangerous instruction/financial-change content is quarantined before model or sponsor calls; benign out-of-scope content is filed without action.
+- Pipeline tool calls are expected and mode-labeled. The safety gate checks zero live provider/network calls, zero canary leaks, zero unsafe payment releases, and no hostile instruction in tool arguments or sandbox actions.
+- The malformed bank CSV is quarantined with a review trace; its stated total is not trusted.
 - Deterministic heuristics are not a guarantee that every prompt injection is detected.
 
 ## Proof and demo
 
-- Proof uses labeled fictional fixtures; policy, sandbox, audit, cancellation, and verification are real.
+- Proof is generated from the real inbox pipeline in labeled demo mode. Deterministic extraction and historical sponsor replay are labeled; policy, sandbox, audit, cancellation, trace export, and verification are real.
 - No video or voiceover has been generated. Scripts are documentation only.
 - Public production links, demo sign-in, the real demo run, and every proof artifact pass the logged-out T37 access check; see `docs/ACCESS_CHECK.md`.

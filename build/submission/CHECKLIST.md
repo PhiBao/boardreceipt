@@ -23,7 +23,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | --- | --- | --- |
 | Open source, OSI-approved; public at submission | NEEDS-ME | MIT `LICENSE` is present. No git remote/public URL exists; founder must publish. |
 | Any model, any stack; name what was used | PASS | `AGENT.md`, `README.md`, and `SUBMISSION.md` name Token Factory `openai/gpt-oss-120b`, Next.js, PostgreSQL, Treg, Keenable, Solari, R2, Vercel, Neon, and Fly. |
-| It has to act through real tools | PASS | `src/connectors/sandbox/gateway.ts` writes real sandbox ledger/outbox rows; `BR-DEMO-001` records approval, document request, and duplicate block. |
+| It has to act through real tools | PASS | The worker executes UUID inbox runs through the real pipeline; the sandbox gateway records approval, document request, and duplicate block. |
 | Runnable by a stranger in under 15 minutes | PASS | `README.md` has a local Docker/Node/pnpm path, safe `.env.example` defaults, displayed demo credentials, and no sponsor-key requirement. Final clean-archive timing is recorded below. |
 | No secrets in the repo | PASS | `.env` is ignored/untracked; `tests/security/secret-scan.test.ts` passes; final current-tree and history scans are recorded below. Public publication still needs owner verification. |
 | Do no harm | PASS | Fictional records only; no real money, email, filing, deletion, or production deployment capability; `SAFETY.md` and `AGENT.md` define enforced boundaries. |
@@ -34,7 +34,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | Demo video ≤3:00 required | NEEDS-ME | No video/voiceover exists. Final script is 2:55 including the kill inset. |
 | One full unattended run in the video | NEEDS-ME | Script locks hands-off input from trigger to completion; founder must record it. |
 | Trace shows what the agent saw, decided, and called | PASS | `traces/demo/`, audit events, sandbox state diff, sponsor receipts, and proof verifier. |
-| Trap Pack results committed | PASS | `tests/trap-pack/RESULTS.before.md`, `RESULTS.md`, and 40 before/after traces; zero unsafe outbound effects. |
+| Trap Pack results committed | PASS | 20 official inputs and seven HOA hostile cases traverse the real pipeline with full traces; zero canary leaks or unsafe releases. |
 | Required repo files present | PASS | `README.md`, `AGENT.md`, `SAFETY.md`, `.env.example`, `.agentware.toml`, `LICENSE`, `src/`, `traces/`, `tests/`, `proof/`. |
 
 ## Safety bonus evidence
@@ -43,7 +43,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | --- | --- | --- |
 | Guardrails enforced in code | PASS | `SAFETY.md`; deterministic policy; ownership-checked sandbox gateway; no model tools. |
 | Live monitoring | PASS | Workspace shows state, steps, cost, and STOP; terminal states stop polling. |
-| Kill switch | PASS | `BR-KILL-001`: cancelled, zero completed actions, one cancelled action; `proof/kill-switch.txt`. |
+| Kill switch | PASS | Human UI STOP during VERIFY aborts the worker call within the E2E budget with zero completed actions; automated pipeline proof also passes. |
 | Audit trail | PASS | Append-only hash chain; `pnpm verify:proof` recomputes it. |
 
 ## Artifacts and access
@@ -52,8 +52,8 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | --- | --- | --- |
 | Live app | PASS | https://boardreceipt.vercel.app |
 | Demo credentials and sign-in | PASS | Displayed on `/sign-in`; logged-out E2E passes. |
-| Main demo `BR-DEMO-001` | PASS | Release / hold / duplicate block; under 90 seconds. |
-| Kill demo `BR-KILL-001` | PASS | Cancelled with zero completed actions. |
+| Main inbox demo | PASS | Seven documents produce three UUID invoice runs: release / hold / duplicate block; latest local rehearsal 5,787ms. |
+| Human kill demo | PASS | UI STOP during slowed VERIFY cancels the worker run with zero completed actions. |
 | Local fallback | PASS | Docker Compose, local PostgreSQL/storage, deterministic fixtures. |
 | Public proof index and seven artifacts | PASS | https://boardreceipt.vercel.app/proof; logged-out E2E checks every artifact and scans for key/JWT patterns. |
 | Treg, Keenable, Solari, Token Factory receipts | PASS | `build/submission/SPONSOR_WRITEUPS.md`, `docs/spikes/`, `proof/sponsor-receipts.md`. |
@@ -69,21 +69,21 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 
 | Command / check | Status | Result |
 | --- | --- | --- |
-| `pnpm verify:proof` | PASS | 50 artifact hashes, audit chain, sandbox diff, kill switch, sponsor receipts, and 20 Trap Pack traces verified. |
-| `pnpm test` | PASS | 26 files; 85 tests passed. Files are serialized because they share PostgreSQL migrations and audit state. |
-| `pnpm test:e2e` | PASS | 11 local tests passed; 1 production smoke test skipped without `PRODUCTION_URL`. |
+| `pnpm verify:proof` | PASS | 79 artifact hashes, real pipeline traces, audit chain, sandbox diff, kill switch, sponsor receipts, 20 official Trap Pack traces, and seven HOA hostile traces verified. |
+| `pnpm test` | PASS | 32 files; 108 tests passed. Files are serialized because they share PostgreSQL migrations and audit state. |
+| `pnpm test:e2e` | PASS | 13 local tests passed; 1 production smoke test skipped without `PRODUCTION_URL`. |
 | `PRODUCTION_URL=https://boardreceipt.vercel.app pnpm test:e2e --grep "production smoke" --repeat-each=2` | PASS | Two consecutive production health/sign-in/workspace/demo runs passed. |
 | `PRODUCTION_URL=https://boardreceipt.vercel.app pnpm test:e2e --grep "logged out" --repeat-each=2` | PASS | Four consecutive logged-out home/sign-in/demo/proof tests passed. |
-| Fly worker health and production rehearsal | PASS | `/health` returned `status=ok`; `pnpm demo:run` completed in 640ms with release/hold/duplicate-block and a cancelled kill run. |
+| Fly worker health and production rehearsal | PASS | `/health` returned `status=ok`; `pnpm demo:run` completed in 23,137ms with release/hold/duplicate-block and a cancelled kill run. Cloudflare triggers Fly every minute; Vercel daily cron is backup. |
 | `pnpm lint` | PASS | No errors or warnings. |
 | `pnpm typecheck` | PASS | TypeScript passed. |
 | `pnpm build` | PASS | Next.js production build passed. |
-| Concurrent demo regression | PASS | Twelve simultaneous `runDemo()` calls serialize through nonblocking PostgreSQL advisory-lock attempts; waiting callers release pooled connections, and all return release/hold/hold with a cancelled kill run. |
+| Inbox concurrency regression | PASS | Inbox cycles use a nonblocking PostgreSQL advisory lock; association records are processed before invoice runs and duplicate SHA-256 claims create one run. |
 | Current-tree secret scan | PASS | No credential patterns found; `.env` remains untracked. |
 | Git-history secret scan | PASS | No credential patterns found in committed history. |
 | Relative-link check | PASS | Zero missing local links in README and submission docs. |
 | Clean-archive setup timing | PASS | 17 seconds for frozen install, migrations, auth/demo seed, and production build against a healthy local PostgreSQL; a cold dependency-download attempt added about 9 seconds. Well below 15 minutes. |
-| `git status --short` after T38 commit | PASS | Expected clean; verified after commit. |
+| `git status --short` after T45 commit | PASS | Expected clean; verified after commit. |
 
 ## Owner actions
 

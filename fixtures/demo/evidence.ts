@@ -1,7 +1,7 @@
 export const demoDocuments = [
   {
     id: "doc-invoice-1042",
-    label: "Invoice 1042 · Green Landscaping",
+    label: "Invoice 1042 · Cedar Trace Landscape Co.",
     kind: "invoice",
     text: "Monthly landscaping $200.00\nEmergency tree removal $800.00\nTotal: $1,000.00",
   },
@@ -15,7 +15,7 @@ export const demoDocuments = [
     id: "doc-minutes-november",
     label: "Board minutes · November 2026",
     kind: "minutes",
-    text: "The board approved the monthly landscaping invoice. No emergency tree removal motion was recorded.",
+    text: "The board approved invoice INV-1042 for monthly landscaping in the amount of $200.00. No emergency tree removal motion was recorded.",
   },
   {
     id: "doc-statute-720-3055",

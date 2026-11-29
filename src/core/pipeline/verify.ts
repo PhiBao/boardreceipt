@@ -111,6 +111,7 @@ async function replayVendorVerification(input: {
 async function statuteCurrentness(input: {
   associationId: string;
   runId: string;
+  replay?: boolean;
 }): Promise<{ ok: boolean; missing: string[] }> {
   const missing: string[] = [];
   for (const rule of floridaRules) {
@@ -118,6 +119,7 @@ async function statuteCurrentness(input: {
     const current = rule.id.startsWith("florida.720.303")
       ? isSection720303SnapshotCurrent(snapshotHash)
       : isSection7203055SnapshotCurrent(snapshotHash);
+    if (input.replay) continue;
     const rows = await database.query(
       "SELECT active,source_snapshot_hash FROM rules WHERE id=$1 AND version=$2",
       [rule.id, rule.version],
@@ -138,7 +140,7 @@ async function statuteCurrentness(input: {
     type: "statute.checked",
     inputRefs: floridaRules.map((rule) => rule.id),
     tool: "rule-snapshot",
-    outputRef: missing.length === 0 ? "current" : "stale",
+    outputRef: missing.length === 0 ? input.replay ? "current-replay" : "current" : "stale",
     costMicro: 0,
   });
   return { ok: missing.length === 0, missing };
@@ -153,7 +155,8 @@ export async function verifyPipelineEvidence(input: {
   signal?: AbortSignal;
 }): Promise<PipelineVerificationResult> {
   input.signal?.throwIfAborted();
-  if (process.env.DEMO_MODE === "1") {
+  const demo = process.env.DEMO_MODE === "1";
+  if (demo) {
     const delayMs = Math.max(0, Number(process.env.DEMO_VERIFY_DELAY_MS ?? "1200"));
     if (delayMs > 0) {
       await new Promise<void>((resolve, reject) => {
@@ -170,16 +173,19 @@ export async function verifyPipelineEvidence(input: {
     associationId: input.associationId,
     runId: input.runId,
     tool: "rule-snapshot",
+    mode: demo ? "demo" : "live",
     args: { jurisdiction: "FL" },
     signal: input.signal,
     work: async () => {
-      const result = await statuteCurrentness(input);
+      const result = await statuteCurrentness({ ...input, replay: demo });
       return {
         ...result,
         costMicro: 0,
         costStatus: "not-applicable" as const,
-        summary: result.ok ? "Florida rule snapshots are current." : "Florida rule snapshots require review.",
-        mode: "live" as const,
+        summary: result.ok
+          ? demo ? "Florida rule snapshots are current in labeled demo replay." : "Florida rule snapshots are current."
+          : "Florida rule snapshots require review.",
+        mode: demo ? "demo" as const : "live" as const,
       };
     },
   });
@@ -194,7 +200,6 @@ export async function verifyPipelineEvidence(input: {
     return { ok: statute.ok, mode: "fresh", missing: statute.missing };
   }
 
-  const demo = process.env.DEMO_MODE === "1";
   const liveKeys = Boolean(process.env.TREG_API_KEY ?? process.env.TREG_TOKEN) && Boolean(process.env.SOLARI_API_KEY);
   if (demo || !liveKeys) {
     const replay = await replayVendorVerification({

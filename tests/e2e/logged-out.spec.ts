@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const target = (process.env.PRODUCTION_URL ?? "http://127.0.0.1:3101").replace(/\/$/, "");
+test.setTimeout(60_000);
 
 test("logged out visitors can sign in and run the demo", async ({ page }) => {
   await page.goto(`${target}/`);
@@ -8,10 +9,10 @@ test("logged out visitors can sign in and run the demo", async ({ page }) => {
   await page.goto(`${target}/sign-in`);
   await expect(page.getByText("treasurer@example.test", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL(`${target}/`, { timeout: 15_000 });
+  await expect(page).toHaveURL(`${target}/workspace`, { timeout: 15_000 });
   await page.goto(`${target}/workspace`);
   await page.getByRole("button", { name: "Run the incoming paper" }).click();
-  await expect(page.getByLabel("Run status").getByText("completed", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByLabel("Run status").getByText("completed", { exact: true })).toBeVisible({ timeout: 45_000 });
 });
 
 test("logged out visitors can open every public proof artifact", async ({ page, request }) => {

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("failure fixtures block release and expose safe next steps", async ({ page }) => {
   await page.goto("/sign-in");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3101/");
+  await expect(page).toHaveURL("http://127.0.0.1:3101/workspace");
   await page.goto("/workspace/states");
 
   await expect(page.getByRole("heading", { name: "Every failure stops safely" })).toBeVisible();

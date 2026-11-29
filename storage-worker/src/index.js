@@ -9,6 +9,16 @@ function validKey(key) {
 }
 
 const worker = {
+  async scheduled(_event, env) {
+    if (!env.WORKER_URL || !env.WORKER_CYCLE_TOKEN) throw new Error("Worker cycle trigger is not configured.");
+    const response = await fetch(`${env.WORKER_URL.replace(/\/$/, "")}/cycle`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.WORKER_CYCLE_TOKEN}` },
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!response.ok) throw new Error(`Worker cycle failed (${response.status}).`);
+  },
+
   async fetch(request, env) {
     if (!env.STORAGE_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.STORAGE_TOKEN}`) {
       return json(401, { error: "unauthorized" });
