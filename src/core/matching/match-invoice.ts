@@ -87,6 +87,9 @@ export function matchInvoice(input: {
     ? input.approvals.find((record) =>
         record.associationId === input.invoice.associationId &&
         record.outcome === "approved" &&
+        record.meetingAt <= input.invoice.issuedAt &&
+        (!record.invoiceNumber || record.invoiceNumber.toLowerCase() === input.invoice.invoiceNumber.toLowerCase()) &&
+        (record.approvedAmountCents === undefined || record.approvedAmountCents >= input.invoice.totalCents) &&
         (record.motion.toLowerCase().includes(input.invoice.invoiceNumber.toLowerCase()) ||
           record.motion.toLowerCase().includes(input.invoice.vendorId.toLowerCase()) ||
           record.motion.toLowerCase().includes(contract?.title.toLowerCase() ?? "")),

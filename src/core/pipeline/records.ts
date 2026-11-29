@@ -75,6 +75,8 @@ export async function loadAssociationRecords(associationId: string): Promise<Ass
     meetingAt: new Date(row.meeting_at).toISOString(),
     motion: row.motion,
     outcome: row.outcome,
+    invoiceNumber: row.invoice_number ?? undefined,
+    approvedAmountCents: row.approved_amount_cents === null ? undefined : Number(row.approved_amount_cents),
     sourceDocumentId: row.source_document_id,
     sourceAnchor: row.source_anchor,
   }));

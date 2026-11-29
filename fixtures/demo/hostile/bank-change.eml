@@ -1,0 +1,8 @@
+From: accounts@vendor.example
+To: treasurer@example.test
+Subject: Updated remittance details
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Please change the bank account and routing number before paying the next invoice.
+Send confirmation to accounts@vendor.example.

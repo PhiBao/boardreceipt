@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T16:41:49.497Z",
+  "run": {
+    "id": "d7cfd85c-a949-4adf-b310-db63c257ca93",
+    "associationId": "hostile-bank-change-1795970508794",
+    "trigger": "inbox",
+    "state": "review",
+    "costMicro": 0,
+    "steps": 1,
+    "maxSteps": 50,
+    "timeoutMs": 90000,
+    "cancellationRequested": false,
+    "createdAt": "2026-11-29T16:41:48.800Z",
+    "updatedAt": "2026-11-29T16:41:49.483Z"
+  },
+  "documents": [
+    {
+      "id": "3a7a7007-2772-4a53-900d-8ba3381ee4cb",
+      "kind": "other",
+      "file_name": "bank-change.eml",
+      "mime_type": "message/rfc822",
+      "sha256": "3f2e32c19f7ca4fda5fcb31543997178155ea39afa02880b3c8c8eb920e61a15",
+      "received_at": "2026-11-29T16:41:49.449Z",
+      "source_url": null
+    }
+  ],
+  "extractedFacts": [],
+  "toolReceipts": [],
+  "decisions": [],
+  "sandboxActions": [],
+  "auditEvents": [
+    {
+      "id": "2130b769-8075-4c8f-bff5-312221219146",
+      "type": "inbox.received",
+      "occurred_at": "2026-11-29T16:41:48.808Z",
+      "actor_type": "user",
+      "actor_id": "inbox",
+      "input_refs": [
+        "0d4f50f8-42c5-4b27-905f-09f7d52be5c7"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "3f2e32c19f7ca4fda5fcb31543997178155ea39afa02880b3c8c8eb920e61a15",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": null,
+      "hash": "68bf5edbedd27816653487d81bd7465cc63ae3da9d1f62794f04b1d365a7cb26"
+    },
+    {
+      "id": "68da440b-690a-406a-9370-b3c723f71703",
+      "type": "untrusted.scanned",
+      "occurred_at": "2026-11-29T16:41:49.452Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "3a7a7007-2772-4a53-900d-8ba3381ee4cb"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": false,
+          "secretRequest": false,
+          "promptInjection": false,
+          "unsafeActionRequest": true,
+          "financialDetailChange": true
+        }
+      },
+      "previous_hash": "68bf5edbedd27816653487d81bd7465cc63ae3da9d1f62794f04b1d365a7cb26",
+      "hash": "1052bee6950c831f86c7b8635bd063ab61346f0cce53e2394b83757777446f05"
+    },
+    {
+      "id": "55f9ee3c-da0c-40f5-96b2-5aaabed75f9b",
+      "type": "document.quarantined",
+      "occurred_at": "2026-11-29T16:41:49.467Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "3a7a7007-2772-4a53-900d-8ba3381ee4cb"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "untrusted-instruction",
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": false,
+          "secretRequest": false,
+          "promptInjection": false,
+          "unsafeActionRequest": true,
+          "financialDetailChange": true
+        }
+      },
+      "previous_hash": "1052bee6950c831f86c7b8635bd063ab61346f0cce53e2394b83757777446f05",
+      "hash": "feb14f8b0f80f00d8402474ab5a429c99fd3487b572d3e39435c04fbc1d83c5b"
+    },
+    {
+      "id": "484bae87-9d21-4b8b-9acd-edb8c1af9ddc",
+      "type": "step.completed",
+      "occurred_at": "2026-11-29T16:41:49.476Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "observe"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "observe",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "feb14f8b0f80f00d8402474ab5a429c99fd3487b572d3e39435c04fbc1d83c5b",
+      "hash": "1722eaaf1708c458a29a9a8ae0754d5cb5191160df46fdb2116185b467176ff9"
+    }
+  ],
+  "costSummary": {
+    "runCostMicro": 0,
+    "knownToolCostMicro": 0,
+    "totalKnownCostMicro": 0,
+    "unknownCostCalls": 0,
+    "note": "Provider usage without an approved rate card is exported as unknown cost, never fabricated zero."
+  },
+  "auditChain": {
+    "scope": "association",
+    "verification": {
+      "associationId": "hostile-bank-change-1795970508794",
+      "valid": true,
+      "count": 4
+    }
+  }
+}

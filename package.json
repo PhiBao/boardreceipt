@@ -17,6 +17,7 @@
     "db:migrate": "node --experimental-strip-types scripts/db-migrate.ts",
     "auth:seed": "node --experimental-strip-types scripts/seed-demo-user.ts",
     "demo:fixtures": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/generate-demo-fixtures.ts",
+    "demo:hostile": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/generate-hostile-fixtures.ts",
     "demo:seed": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/seed-demo.ts",
     "demo:run": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/demo-run.ts",
     "test": "vitest run",
@@ -28,7 +29,8 @@
     "statutes:refresh": "node --experimental-strip-types scripts/fetch-statutes.ts",
     "law:check": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/law-check.ts",
     "worker": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/run-worker.ts",
-    "test:trap-pack": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs tests/trap-pack/run.ts --phase after",
+    "test:trap-pack": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs tests/trap-pack/run-pipeline.ts && node --experimental-strip-types --import ./scripts/register-ts-paths.mjs tests/trap-pack/run-hostile.ts",
+    "test:trap-pack:combined": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs tests/trap-pack/run.ts --phase after",
     "generate:proof": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/generate-proof.ts",
     "verify:proof": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs scripts/verify-proof.ts"
   },

@@ -75,6 +75,10 @@ export async function runInvoicePipeline(input: {
     if (!normalized) throw new Error("Document observation did not produce a record.");
     const observed = normalized;
     const documentKind = observed.document.kind;
+    if (observed.quarantined) {
+      await controller.transition("review");
+      return { runId: input.runId, documentId: observed.document.id, outcome: "review", action: null };
+    }
     if (observed.hoaRelevant && observed.confidence < 0.7) {
       await controller.transition("review");
       return { runId: input.runId, documentId: observed.document.id, outcome: "review", action: null };
@@ -112,7 +116,6 @@ export async function runInvoicePipeline(input: {
       await controller.transition("review");
       return { runId: input.runId, documentId: normalized.document.id, outcome: "review", action: null };
     }
-
     let match: InvoiceMatch | undefined;
     let receipt: DecisionReceipt | undefined;
     let verificationMissing: string[] = [];

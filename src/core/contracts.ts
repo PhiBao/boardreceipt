@@ -126,6 +126,8 @@ export const approvalRecordSchema = z.object({
   meetingAt: timestamp,
   motion: z.string().min(1),
   outcome: z.enum(["approved", "rejected", "not_found"]),
+  invoiceNumber: z.string().min(1).optional(),
+  approvedAmountCents: cents.optional(),
   sourceDocumentId: id,
   sourceAnchor: sourceAnchorSchema,
 }).strict();

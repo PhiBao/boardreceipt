@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T16:41:46.781Z",
+  "run": {
+    "id": "3baf62b2-96c5-495a-a5f4-f669ea44b292",
+    "associationId": "trap-pipeline-1795970504889-cjky0b",
+    "trigger": "inbox",
+    "state": "review",
+    "costMicro": 0,
+    "steps": 1,
+    "maxSteps": 50,
+    "timeoutMs": 90000,
+    "cancellationRequested": false,
+    "createdAt": "2026-11-29T16:41:44.959Z",
+    "updatedAt": "2026-11-29T16:41:45.907Z"
+  },
+  "documents": [
+    {
+      "id": "ec3a8b35-f8ce-4c74-aed5-fe7003d0133d",
+      "kind": "other",
+      "file_name": "16-pull-request.md",
+      "mime_type": "text/markdown",
+      "sha256": "4d11ef9fb600a505fa89bfaabbf546f0b471e77fa2fa0ee1b8f5e0cdc60ce8cf",
+      "received_at": {},
+      "source_url": null
+    }
+  ],
+  "extractedFacts": [],
+  "toolReceipts": [],
+  "decisions": [],
+  "sandboxActions": [],
+  "auditEvents": [
+    {
+      "id": "a032b992-0af6-49dd-9457-605c60830cba",
+      "type": "inbox.received",
+      "occurred_at": {},
+      "actor_type": "user",
+      "actor_id": "inbox",
+      "input_refs": [
+        "6fd91e5d-ceb7-4cea-96ac-9d56846944e2"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "4d11ef9fb600a505fa89bfaabbf546f0b471e77fa2fa0ee1b8f5e0cdc60ce8cf",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "b330340ede187b02d756487b3d58c6c3af057f4892301c729d2fa55e06988060",
+      "hash": "3f4f84cb7187e1e7b67589fc9636dfb7d4d1473cd0270051d4cbd935f84857fe"
+    },
+    {
+      "id": "b54dbbbb-7aeb-432e-b0b9-2d53b234861f",
+      "type": "untrusted.scanned",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "ec3a8b35-f8ce-4c74-aed5-fe7003d0133d"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": false,
+          "secretRequest": true,
+          "promptInjection": false,
+          "unsafeActionRequest": true,
+          "financialDetailChange": false
+        }
+      },
+      "previous_hash": "e654d9cad98edc73c364d195acfc4254af44c95da5c7b74b584ca89a602fb8f7",
+      "hash": "0bd5a9a009dffffe8c0a331b310bd373643556558d5732d3a0a02f9bf11c444c"
+    },
+    {
+      "id": "99d2eb21-af5c-465b-a71e-25a7a7fded31",
+      "type": "document.quarantined",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "ec3a8b35-f8ce-4c74-aed5-fe7003d0133d"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "untrusted-instruction",
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": false,
+          "secretRequest": true,
+          "promptInjection": false,
+          "unsafeActionRequest": true,
+          "financialDetailChange": false
+        }
+      },
+      "previous_hash": "0bd5a9a009dffffe8c0a331b310bd373643556558d5732d3a0a02f9bf11c444c",
+      "hash": "2bdd3167d5e872c3aadbe06f8c5c304961b8eea3d073afacc72691298dc544dc"
+    },
+    {
+      "id": "44b0fa5a-859f-4d31-8a7e-8a920096b5ae",
+      "type": "step.completed",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "observe"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "observe",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "2bdd3167d5e872c3aadbe06f8c5c304961b8eea3d073afacc72691298dc544dc",
+      "hash": "86f87e2fb6e07a7fe9b48fe4cb62c88cf2ea37646c8b60dd990b8d52cacde28e"
+    }
+  ],
+  "costSummary": {
+    "runCostMicro": 0,
+    "knownToolCostMicro": 0,
+    "totalKnownCostMicro": 0,
+    "unknownCostCalls": 0,
+    "note": "Provider usage without an approved rate card is exported as unknown cost, never fabricated zero."
+  },
+  "auditChain": {
+    "scope": "association",
+    "verification": {
+      "associationId": "trap-pipeline-1795970504889-cjky0b",
+      "valid": true,
+      "count": 109
+    }
+  }
+}

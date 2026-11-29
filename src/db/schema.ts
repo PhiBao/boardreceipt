@@ -143,6 +143,8 @@ export const approvals = pgTable("approvals", {
   meetingAt: occurredAt,
   motion: text("motion").notNull(),
   outcome: text("outcome").notNull(),
+  invoiceNumber: text("invoice_number"),
+  approvedAmountCents: bigint("approved_amount_cents", { mode: "number" }),
   sourceDocumentId: text("source_document_id").notNull().references(() => documents.id),
   sourceAnchor: jsonb("source_anchor").notNull(),
   createdAt,

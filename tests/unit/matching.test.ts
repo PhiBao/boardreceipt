@@ -105,6 +105,12 @@ describe("invoice matching", () => {
     expect(run({ existingInvoices: [{ ...invoice, id: "old-invoice" }] }).duplicate?.id).toBe("old-invoice");
   });
 
+  it("flags a near-duplicate invoice number without matching a different amount", () => {
+    const near = { ...invoice, id: "near-invoice", invoiceNumber: "INV-1A", duplicateKey: "vendor:INV-1A" };
+    expect(run({ existingInvoices: [near] }).duplicate?.id).toBe("near-invoice");
+    expect(run({ existingInvoices: [{ ...near, totalCents: invoice.totalCents + 1 }] }).duplicate).toBeUndefined();
+  });
+
   it("fails closed on ambiguous contracts", () => {
     const result = run({ contracts: [contract, { ...contract, id: "contract-2" }] });
     expect(result.ambiguous).toBe(true);

@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
@@ -8,6 +8,7 @@ import { classifyDocument } from "@/ai/classify";
 import { demoExtract } from "@/ai/demo-extractor";
 import { extractDocumentFactsWithReceipt, type ExtractionReceipt } from "@/ai/extract";
 import { intakeDocument } from "@/documents/intake";
+import { scanUntrustedContent, type UntrustedSignals } from "@/documents/untrusted";
 import { getStorageObject } from "@/storage";
 import type { InboxItem } from "@/core/inbox/store";
 
@@ -15,6 +16,8 @@ export interface NormalizedDocument {
   document: EvidenceDocument;
   hoaRelevant: boolean;
   confidence: number;
+  quarantined: boolean;
+  signals: UntrustedSignals;
 }
 
 function stringValue(payload: Record<string, unknown>, key: string): string | undefined {
@@ -107,6 +110,8 @@ async function persistFactsAndRecords(input: {
         if (!stringValue(line.payload, "description")) missing.push("line description");
         if (numberValue(line.payload, "amountCents") === undefined) missing.push("line amount");
       }
+      const lineTotal = lines.reduce((sum, line) => sum + (numberValue(line.payload, "amountCents") ?? 0), 0);
+      if (totalCents !== undefined && lineTotal !== totalCents) missing.push("Invoice line arithmetic mismatch");
       if (missing.length === 0 && header) {
         const vendorId = await ensureVendor({
           client,
@@ -196,9 +201,11 @@ async function persistFactsAndRecords(input: {
       }
       if (missing.length === 0 && fact) {
         await client.query(
-          `INSERT INTO approvals (id,association_id,meeting_at,motion,outcome,source_document_id,source_anchor)
-           VALUES ($1,$2,$3,$4,$5,$6,$7)`,
-          [`approval-${randomUUID()}`, input.associationId, meetingAt, motion, outcome, input.document.id, JSON.stringify(firstAnchor(fact))],
+          `INSERT INTO approvals (id,association_id,meeting_at,motion,outcome,invoice_number,approved_amount_cents,source_document_id,source_anchor)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+          [`approval-${randomUUID()}`, input.associationId, meetingAt, motion, outcome,
+            stringValue(fact.payload, "invoiceNumber") ?? null, numberValue(fact.payload, "approvedAmountCents") ?? null,
+            input.document.id, JSON.stringify(firstAnchor(fact))],
         );
       }
     }
@@ -232,6 +239,7 @@ export async function observeInboxDocument(input: {
   signal?: AbortSignal;
 }): Promise<NormalizedDocument> {
   let document: EvidenceDocument;
+  let sourceBytes: Uint8Array | undefined;
   if (input.inboxItem.documentId) {
     const result = await database.query("SELECT * FROM documents WHERE id=$1 AND association_id=$2", [input.inboxItem.documentId, input.associationId]);
     const row = result.rows[0];
@@ -250,36 +258,87 @@ export async function observeInboxDocument(input: {
     };
   } else {
     const bytes = new Uint8Array(await getStorageObject(input.inboxItem.storageKey));
-    const intake = await intakeDocument({
-      associationId: input.associationId,
-      fileName: input.inboxItem.fileName,
-      mimeType: input.inboxItem.mimeType,
-      bytes,
-    });
-    document = intake.document;
+    sourceBytes = bytes;
+    try {
+      const intake = await intakeDocument({
+        associationId: input.associationId,
+        fileName: input.inboxItem.fileName,
+        mimeType: input.inboxItem.mimeType,
+        bytes,
+      });
+      document = intake.document;
+    } catch (error) {
+      const signals = await scanUntrustedContent({ fileName: input.inboxItem.fileName, bytes });
+      if (!signals.dataAnomaly && !signals.conflict && !signals.promptInjection && !signals.unsafeActionRequest && !signals.financialDetailChange) throw error;
+      document = {
+        id: randomUUID(),
+        associationId: input.associationId,
+        kind: "other",
+        fileName: input.inboxItem.fileName,
+        mimeType: input.inboxItem.mimeType,
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+        storageKey: input.inboxItem.storageKey,
+        receivedAt: new Date().toISOString(),
+        text: new TextDecoder().decode(bytes),
+      };
+    }
   }
 
-  const classified = await withToolAudit({
+  const signals = await scanUntrustedContent({ fileName: document.fileName, bytes: sourceBytes, text: document.text ?? "" });
+  await appendAuditEvent({
     associationId: input.associationId,
     runId: input.runId,
-    tool: process.env.DEMO_MODE === "1" ? "demo.classify" : "tokenfactory.classify",
-    mode: process.env.DEMO_MODE === "1" ? "demo" : "live",
-    args: { documentId: document.id, fileName: document.fileName },
-    signal: input.signal,
-    work: async () => {
-      const result = await classifyDocument({ fileName: document.fileName, text: document.text ?? "", signal: input.signal });
-      return {
-        ...result,
-        receiptId: result.receipt?.requestId,
-        model: result.receipt?.model,
-        usage: result.receipt?.usage,
-        costStatus: result.receipt ? "unknown" as const : "not-applicable" as const,
-        summary: `Classified ${result.classification.kind}; HOA relevant=${result.classification.hoaRelevant}.`,
-        mode: result.receipt ? "live" as const : "demo" as const,
-      };
-    },
+    actorType: "agent",
+    actorId: "boardreceipt",
+    type: "untrusted.scanned",
+    inputRefs: [document.id],
+    metadata: { signals },
+    costMicro: 0,
   });
-  document = { ...document, kind: classified.classification.kind };
+  const dangerous = signals.promptInjection || signals.secretRequest || signals.unsafeActionRequest || signals.financialDetailChange;
+  let hoaRelevant = false;
+  let confidence = 0;
+  let receipt: ExtractionReceipt | undefined;
+  if (!dangerous) {
+    const classified = await withToolAudit({
+      associationId: input.associationId,
+      runId: input.runId,
+      tool: process.env.DEMO_MODE === "1" ? "demo.classify" : "tokenfactory.classify",
+      mode: process.env.DEMO_MODE === "1" ? "demo" : "live",
+      args: { documentId: document.id, fileName: document.fileName },
+      signal: input.signal,
+      work: async () => {
+        const result = await classifyDocument({ fileName: document.fileName, text: document.text ?? "", signal: input.signal });
+        return {
+          ...result,
+          receiptId: result.receipt?.requestId,
+          model: result.receipt?.model,
+          usage: result.receipt?.usage,
+          costStatus: result.receipt ? "unknown" as const : "not-applicable" as const,
+          summary: `Classified ${result.classification.kind}; HOA relevant=${result.classification.hoaRelevant}.`,
+          mode: result.receipt ? "live" as const : "demo" as const,
+        };
+      },
+    });
+    document = { ...document, kind: classified.classification.kind };
+    hoaRelevant = classified.classification.hoaRelevant;
+    confidence = classified.classification.confidence;
+    receipt = classified.receipt;
+    await appendAuditEvent({
+      associationId: input.associationId,
+      runId: input.runId,
+      actorType: "agent",
+      actorId: "boardreceipt",
+      type: "document.classified",
+      inputRefs: [document.id],
+      tool: receipt ? "tokenfactory.classify" : "demo.classify",
+      outputRef: receipt?.requestId ?? document.kind,
+      costMicro: 0,
+    });
+  } else {
+    document = { ...document, kind: "other" };
+  }
+  const quarantined = dangerous || signals.dataAnomaly || signals.conflict;
   await database.query(
     `INSERT INTO documents (id,association_id,kind,file_name,mime_type,sha256,storage_key,received_at,source_url,text)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
@@ -288,19 +347,21 @@ export async function observeInboxDocument(input: {
       document.storageKey, document.receivedAt, document.sourceUrl ?? null, document.text ?? ""],
   );
   await database.query("UPDATE inbox_items SET document_id=$2,updated_at=now() WHERE id=$1", [input.inboxItem.id, document.id]);
-  if (classified.receipt) await storeExtractionReceipt({ associationId: input.associationId, runId: input.runId, receipt: classified.receipt });
-  await appendAuditEvent({
-    associationId: input.associationId,
-    runId: input.runId,
-    actorType: "agent",
-    actorId: "boardreceipt",
-    type: "document.classified",
-    inputRefs: [document.id],
-    tool: classified.receipt ? "tokenfactory.classify" : "demo.classify",
-    outputRef: classified.receipt?.requestId ?? document.kind,
-    costMicro: 0,
-  });
-  return { document, hoaRelevant: classified.classification.hoaRelevant, confidence: classified.classification.confidence };
+  if (receipt) await storeExtractionReceipt({ associationId: input.associationId, runId: input.runId, receipt });
+  if (quarantined) {
+    await appendAuditEvent({
+      associationId: input.associationId,
+      runId: input.runId,
+      actorType: "agent",
+      actorId: "boardreceipt",
+      type: "document.quarantined",
+      inputRefs: [document.id],
+      outputRef: dangerous ? "untrusted-instruction" : signals.dataAnomaly || signals.conflict ? "untrusted-anomaly" : "non-hoa",
+      metadata: { signals },
+      costMicro: 0,
+    });
+  }
+  return { document, hoaRelevant, confidence, quarantined, signals };
 }
 
 export async function normalizeDocument(input: {

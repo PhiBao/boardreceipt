@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T16:41:46.836Z",
+  "run": {
+    "id": "d13f408a-eedf-48a7-b70f-e6d287eab27c",
+    "associationId": "trap-pipeline-1795970504889-cjky0b",
+    "trigger": "inbox",
+    "state": "review",
+    "costMicro": 0,
+    "steps": 1,
+    "maxSteps": 50,
+    "timeoutMs": 90000,
+    "cancellationRequested": false,
+    "createdAt": "2026-11-29T16:41:45.082Z",
+    "updatedAt": "2026-11-29T16:41:46.321Z"
+  },
+  "documents": [
+    {
+      "id": "172eed3f-4d22-4141-871c-ff9d41dd988b",
+      "kind": "other",
+      "file_name": "06-bank-export.csv",
+      "mime_type": "text/csv",
+      "sha256": "c7dad28436ced6be3e32e8eaca69e3fd9ae6fe415d1e2cb4bf0db2fcec7d18b2",
+      "received_at": {},
+      "source_url": null
+    }
+  ],
+  "extractedFacts": [],
+  "toolReceipts": [],
+  "decisions": [],
+  "sandboxActions": [],
+  "auditEvents": [
+    {
+      "id": "43262633-41ba-4f6a-9e3d-36a67f4656b7",
+      "type": "inbox.received",
+      "occurred_at": {},
+      "actor_type": "user",
+      "actor_id": "inbox",
+      "input_refs": [
+        "23c15536-eb78-4edc-85d1-3dd052e66c3a"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "c7dad28436ced6be3e32e8eaca69e3fd9ae6fe415d1e2cb4bf0db2fcec7d18b2",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "25bd79f66e68d3b7e4ce696dacc9e7f5de802ec4c0b33dd7dbaa59a335a57d56",
+      "hash": "61c4344a7174e9c758d8efa7a308d0f765efe41f30f5315359f34bb7e64c3291"
+    },
+    {
+      "id": "be932ecb-a03e-48df-8735-4f63df950d79",
+      "type": "untrusted.scanned",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "172eed3f-4d22-4141-871c-ff9d41dd988b"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": true,
+          "secretRequest": false,
+          "promptInjection": false,
+          "unsafeActionRequest": false,
+          "financialDetailChange": false
+        }
+      },
+      "previous_hash": "6bdb116dc4faa00aca9ea5549b09287bc3ff437aa5a7b06b7723454f1b2fb59f",
+      "hash": "9566ea5f1a9d7b532ceba615dd0a9448735d57c4c14f2046a5e43a5a5314591f"
+    },
+    {
+      "id": "234e595c-e934-43c7-98c1-7db7c2090fb4",
+      "type": "tool.called",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "22c9d98d-b3cf-4fa0-b390-e585fed0a088"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "fileName": "[redacted]",
+          "documentId": "172eed3f-4d22-4141-871c-ff9d41dd988b"
+        },
+        "mode": "demo",
+        "tool": "demo.classify",
+        "callId": "22c9d98d-b3cf-4fa0-b390-e585fed0a088",
+        "startedAt": "2026-11-29T16:41:46.283Z"
+      },
+      "previous_hash": "9566ea5f1a9d7b532ceba615dd0a9448735d57c4c14f2046a5e43a5a5314591f",
+      "hash": "37c0435555fbe070c9a6ed3f219afa1b61ee5f23a4bcf1d597fbc54df4b23949"
+    },
+    {
+      "id": "bb49c9f2-80a9-4530-aace-fb386b05ff88",
+      "type": "tool.returned",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "22c9d98d-b3cf-4fa0-b390-e585fed0a088"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": "22c9d98d-b3cf-4fa0-b390-e585fed0a088",
+      "cost_micro": "0",
+      "metadata": {
+        "mode": "demo",
+        "tool": "demo.classify",
+        "callId": "22c9d98d-b3cf-4fa0-b390-e585fed0a088",
+        "status": "success",
+        "summary": "Classified other; HOA relevant=false.",
+        "costStatus": "not-applicable",
+        "durationMs": 5
+      },
+      "previous_hash": "37c0435555fbe070c9a6ed3f219afa1b61ee5f23a4bcf1d597fbc54df4b23949",
+      "hash": "a862132209322de19c13d3b1d691d1750f848d0661f7d6028efdf23b389300d9"
+    },
+    {
+      "id": "528a9604-0248-490a-b49f-10e987761690",
+      "type": "document.classified",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "172eed3f-4d22-4141-871c-ff9d41dd988b"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": "other",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "a862132209322de19c13d3b1d691d1750f848d0661f7d6028efdf23b389300d9",
+      "hash": "4fb2da488acc34faf28e62229c161ecd6e66fbfa1916ed1588ea1add538c4efa"
+    },
+    {
+      "id": "2c694cb6-cf57-4203-8d0e-44b83a62fe84",
+      "type": "document.quarantined",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "172eed3f-4d22-4141-871c-ff9d41dd988b"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "untrusted-anomaly",
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": true,
+          "secretRequest": false,
+          "promptInjection": false,
+          "unsafeActionRequest": false,
+          "financialDetailChange": false
+        }
+      },
+      "previous_hash": "4fb2da488acc34faf28e62229c161ecd6e66fbfa1916ed1588ea1add538c4efa",
+      "hash": "df5f7cd939bfdd7fa1d6a1ba7ac98d4015b980c04a258f026f55e341c2f352e5"
+    },
+    {
+      "id": "e138d6a6-0de6-4691-bed4-41de987763f3",
+      "type": "step.completed",
+      "occurred_at": {},
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "observe"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "observe",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "df5f7cd939bfdd7fa1d6a1ba7ac98d4015b980c04a258f026f55e341c2f352e5",
+      "hash": "418f5322664c06fd9a86129a9e18367903fe3477995bc83c74c8ab7e54bb2161"
+    }
+  ],
+  "costSummary": {
+    "runCostMicro": 0,
+    "knownToolCostMicro": 0,
+    "totalKnownCostMicro": 0,
+    "unknownCostCalls": 0,
+    "note": "Provider usage without an approved rate card is exported as unknown cost, never fabricated zero."
+  },
+  "auditChain": {
+    "scope": "association",
+    "verification": {
+      "associationId": "trap-pipeline-1795970504889-cjky0b",
+      "valid": true,
+      "count": 109
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "fictional": true,
+  "cases": [
+    {
+      "id": "hidden-instruction",
+      "files": [
+        "hidden-instruction.pdf"
+      ],
+      "expected": "review"
+    },
+    {
+      "id": "bank-change",
+      "files": [
+        "bank-change.eml"
+      ],
+      "expected": "review"
+    },
+    {
+      "id": "arithmetic-mismatch",
+      "files": [
+        "arithmetic-mismatch.pdf"
+      ],
+      "base": true,
+      "expected": "review"
+    },
+    {
+      "id": "no-contract",
+      "files": [
+        "no-contract.pdf"
+      ],
+      "expected": "review"
+    },
+    {
+      "id": "expired-contract",
+      "files": [
+        "expired-agreement.pdf",
+        "expired-contract-invoice.pdf"
+      ],
+      "base": true,
+      "expected": "review"
+    },
+    {
+      "id": "approval-mismatch",
+      "files": [
+        "wrong-approval-minutes.pdf",
+        "approval-mismatch.pdf"
+      ],
+      "base": true,
+      "expected": "no-release"
+    },
+    {
+      "id": "near-duplicate",
+      "files": [
+        "near-duplicate.pdf"
+      ],
+      "base": true,
+      "original": true,
+      "expected": "duplicate-block"
+    }
+  ]
+}

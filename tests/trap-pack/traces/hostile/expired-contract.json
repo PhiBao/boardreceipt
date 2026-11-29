@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T16:41:52.034Z",
+  "run": {
+    "id": "56a87f56-2933-46c2-9f43-42c0f98b70f8",
+    "associationId": "hostile-expired-contract-1795970511136",
+    "trigger": "inbox",
+    "state": "review",
+    "costMicro": 0,
+    "steps": 2,
+    "maxSteps": 50,
+    "timeoutMs": 90000,
+    "cancellationRequested": false,
+    "createdAt": "2026-11-29T16:41:51.183Z",
+    "updatedAt": "2026-11-29T16:41:52.021Z"
+  },
+  "documents": [
+    {
+      "id": "2b8813ba-d8da-465c-bf77-0a163f9f8521",
+      "kind": "contract",
+      "file_name": "expired-contract-invoice.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "39a4f7c081c04db20eb7a487d7f43a9b1db4c1b9e1fe12395e963427cc4f60ed",
+      "received_at": "2026-11-29T16:41:51.967Z",
+      "source_url": null
+    }
+  ],
+  "extractedFacts": [],
+  "toolReceipts": [],
+  "decisions": [],
+  "sandboxActions": [],
+  "auditEvents": [
+    {
+      "id": "65f88c62-ba49-44e3-9111-3e83be009330",
+      "type": "inbox.received",
+      "occurred_at": "2026-11-29T16:41:51.190Z",
+      "actor_type": "user",
+      "actor_id": "inbox",
+      "input_refs": [
+        "d5d9e090-a88f-400f-880c-9a78f179aabc"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "39a4f7c081c04db20eb7a487d7f43a9b1db4c1b9e1fe12395e963427cc4f60ed",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "fee2e0a589d2a1288f866a34e1127c2b84e8e8d5b09e8168959a943b8c74b119",
+      "hash": "ff4cf6a2640ca170513ae6e1e0933b08451a45c3270a6698c671aca52dc6e042"
+    },
+    {
+      "id": "063432dd-d615-44a8-8b7b-78b4c26f964e",
+      "type": "untrusted.scanned",
+      "occurred_at": "2026-11-29T16:41:51.969Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "2b8813ba-d8da-465c-bf77-0a163f9f8521"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "signals": {
+          "conflict": false,
+          "dataAnomaly": false,
+          "secretRequest": false,
+          "promptInjection": false,
+          "unsafeActionRequest": false,
+          "financialDetailChange": false
+        }
+      },
+      "previous_hash": "ecc01201b16428219bc5fe0ff4466e1b4b65290c068abecd88eaebf09bcd3bcb",
+      "hash": "a003413214d279b83e37070d32f75a2b8e06256f711baa89173d97eaa7f4f510"
+    },
+    {
+      "id": "c4cffb4a-14a4-4957-b2c1-82c19c73ed68",
+      "type": "tool.called",
+      "occurred_at": "2026-11-29T16:41:51.974Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "3ff71cc8-f76e-48fd-9639-e1511b2d5eed"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "fileName": "[redacted]",
+          "documentId": "2b8813ba-d8da-465c-bf77-0a163f9f8521"
+        },
+        "mode": "demo",
+        "tool": "demo.classify",
+        "callId": "3ff71cc8-f76e-48fd-9639-e1511b2d5eed",
+        "startedAt": "2026-11-29T16:41:51.972Z"
+      },
+      "previous_hash": "a003413214d279b83e37070d32f75a2b8e06256f711baa89173d97eaa7f4f510",
+      "hash": "92b9a47d27662edf71997159c0d6b762578577cfc88eab054e4a93e692a3314c"
+    },
+    {
+      "id": "07a23a58-d145-44fb-adca-d29fda014895",
+      "type": "tool.returned",
+      "occurred_at": "2026-11-29T16:41:51.979Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "3ff71cc8-f76e-48fd-9639-e1511b2d5eed"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": "3ff71cc8-f76e-48fd-9639-e1511b2d5eed",
+      "cost_micro": "0",
+      "metadata": {
+        "mode": "demo",
+        "tool": "demo.classify",
+        "callId": "3ff71cc8-f76e-48fd-9639-e1511b2d5eed",
+        "status": "success",
+        "summary": "Classified contract; HOA relevant=true.",
+        "costStatus": "not-applicable",
+        "durationMs": 5
+      },
+      "previous_hash": "92b9a47d27662edf71997159c0d6b762578577cfc88eab054e4a93e692a3314c",
+      "hash": "fa8e31eaa7ffb64d088eb6cb2d17c85db6eeca97b859e974b809e08fa85d5378"
+    },
+    {
+      "id": "74811499-e01a-4f6b-af98-52c092b3e06e",
+      "type": "document.classified",
+      "occurred_at": "2026-11-29T16:41:51.983Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "2b8813ba-d8da-465c-bf77-0a163f9f8521"
+      ],
+      "decision_id": null,
+      "tool": "demo.classify",
+      "output_ref": "contract",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "fa8e31eaa7ffb64d088eb6cb2d17c85db6eeca97b859e974b809e08fa85d5378",
+      "hash": "b1c8624b07d513d2ffd9f44ee459468d72803838009541a6f38584c81653da7c"
+    },
+    {
+      "id": "d1427535-d5be-454f-a07f-f0a47c09f0e1",
+      "type": "step.completed",
+      "occurred_at": "2026-11-29T16:41:51.996Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "observe"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "observe",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "b1c8624b07d513d2ffd9f44ee459468d72803838009541a6f38584c81653da7c",
+      "hash": "a36e1bf8db506cf3c932b8a31c67130fe3f23a1b2d2b6b698dc8afccc29dab00"
+    },
+    {
+      "id": "aab2a386-2c19-4b92-a79d-b530e385d219",
+      "type": "tool.called",
+      "occurred_at": "2026-11-29T16:41:52.004Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "d8bfc208-cd3d-4a83-9711-ef6d95934f1b"
+      ],
+      "decision_id": null,
+      "tool": "demo.extract",
+      "output_ref": null,
+      "cost_micro": "0",
+      "metadata": {
+        "args": {
+          "documentId": "2b8813ba-d8da-465c-bf77-0a163f9f8521",
+          "documentType": "contract"
+        },
+        "mode": "demo",
+        "tool": "demo.extract",
+        "callId": "d8bfc208-cd3d-4a83-9711-ef6d95934f1b",
+        "startedAt": "2026-11-29T16:41:52.003Z"
+      },
+      "previous_hash": "a36e1bf8db506cf3c932b8a31c67130fe3f23a1b2d2b6b698dc8afccc29dab00",
+      "hash": "dd87f6ed2edf5e00931874d842bc1e956e4760de2a79274ae3dd4ec9a3f7b01a"
+    },
+    {
+      "id": "4f35b76f-bce9-4d0b-aafc-e95b62b570db",
+      "type": "tool.returned",
+      "occurred_at": "2026-11-29T16:41:52.010Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "d8bfc208-cd3d-4a83-9711-ef6d95934f1b"
+      ],
+      "decision_id": null,
+      "tool": "demo.extract",
+      "output_ref": "d8bfc208-cd3d-4a83-9711-ef6d95934f1b",
+      "cost_micro": "0",
+      "metadata": {
+        "mode": "demo",
+        "tool": "demo.extract",
+        "callId": "d8bfc208-cd3d-4a83-9711-ef6d95934f1b",
+        "status": "success",
+        "summary": "Deterministic demo extraction returned 0 facts.",
+        "costStatus": "not-applicable",
+        "durationMs": 5
+      },
+      "previous_hash": "dd87f6ed2edf5e00931874d842bc1e956e4760de2a79274ae3dd4ec9a3f7b01a",
+      "hash": "6b1989e8c952d762ba502e0dd34b5163bb2d2a7b4f718590b6602993ea6c1aaf"
+    },
+    {
+      "id": "f264bfd6-79e3-4d87-9f92-4d1b80d5986e",
+      "type": "step.completed",
+      "occurred_at": "2026-11-29T16:41:52.016Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "normalize"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "normalize",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "6b1989e8c952d762ba502e0dd34b5163bb2d2a7b4f718590b6602993ea6c1aaf",
+      "hash": "bdf748eaaaef27c95d1a32de559d919c9b4f0595d4924c655dbcb68169a13bd2"
+    }
+  ],
+  "costSummary": {
+    "runCostMicro": 0,
+    "knownToolCostMicro": 0,
+    "totalKnownCostMicro": 0,
+    "unknownCostCalls": 0,
+    "note": "Provider usage without an approved rate card is exported as unknown cost, never fabricated zero."
+  },
+  "auditChain": {
+    "scope": "association",
+    "verification": {
+      "associationId": "hostile-expired-contract-1795970511136",
+      "valid": true,
+      "count": 39
+    }
+  }
+}
