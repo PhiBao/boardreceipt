@@ -71,6 +71,9 @@ export async function callTreg(input: TregCallInput): Promise<TregReceipt> {
   for (const [key, value] of Object.entries(input.query ?? {})) url.searchParams.set(key, value);
   const idempotencyKey = input.idempotencyKey ?? randomUUID();
   const fetcher = input.fetch ?? fetch;
+  const requestSignal = input.signal
+    ? AbortSignal.any([input.signal, AbortSignal.timeout(30_000)])
+    : AbortSignal.timeout(30_000);
   const headers = new Headers({
     "X-Treg-Token": token,
     "X-Treg-Org": org,
@@ -87,9 +90,10 @@ export async function callTreg(input: TregCallInput): Promise<TregReceipt> {
         method: input.method ?? (input.body === undefined ? "GET" : "POST"),
         headers,
         body: input.body === undefined ? undefined : JSON.stringify(input.body),
-        signal: input.signal ?? AbortSignal.timeout(30_000),
+        signal: requestSignal,
       });
     } catch (error) {
+      if (input.signal?.aborted) throw error;
       if (attempt === 1) throw error;
       continue;
     }

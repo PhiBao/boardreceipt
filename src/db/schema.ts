@@ -66,6 +66,9 @@ export const vendors = pgTable("vendors", {
   domain: text("domain"),
   licenseStatus: text("license_status").notNull().default("unknown"),
   sourceEvidenceIds: jsonb("source_evidence_ids").notNull().default([]),
+  lastVerifiedAt: timestamp("last_verified_at", { withTimezone: true, mode: "string" }),
+  verificationMode: text("verification_mode"),
+  verificationStatus: text("verification_status"),
   createdAt,
 }, (table) => [index("vendors_association_idx").on(table.associationId)]);
 

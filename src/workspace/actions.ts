@@ -5,7 +5,7 @@ import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
 import { getRunSnapshot } from "@/core/runs/events";
 import type { RunSnapshot } from "@/core/runs/monitor";
-import { enqueueDemoInbox } from "@/core/demo/run";
+import { enqueueDemoInbox } from "@/core/demo/enqueue";
 import { enqueueInboxDocument } from "@/core/inbox/store";
 import { assertAssociationAccess, assertRole } from "@/auth/permissions";
 import { workspaceContext } from "./context";

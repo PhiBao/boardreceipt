@@ -42,10 +42,20 @@ export interface SolariCapture {
   };
 }
 
-async function replayFor(client: Solari, sessionId: string): Promise<SolariCapture["replay"]> {
+function abortable<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise;
+  signal.throwIfAborted();
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason ?? new Error("Solari operation aborted."));
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then(resolve, reject).finally(() => signal.removeEventListener("abort", onAbort));
+  });
+}
+
+async function replayFor(client: Solari, sessionId: string, signal?: AbortSignal): Promise<SolariCapture["replay"]> {
   for (let attempt = 0; attempt < 5; attempt += 1) {
     try {
-      const replay = await client.sessions.getReplayUrl(sessionId);
+      const replay = await abortable(client.sessions.getReplayUrl(sessionId), signal);
       return { available: true, expiresInSeconds: replay.expiresInSeconds, contentEncoding: replay.contentEncoding };
     } catch (error) {
       if (error instanceof SolariError && (error.status === 402 || error.code === "FeatureRequiresPlan")) {
@@ -59,31 +69,39 @@ async function replayFor(client: Solari, sessionId: string): Promise<SolariCaptu
             : "Replay was not available.",
         };
       }
-      await sleep(1_000);
+      await sleep(1_000, undefined, { signal });
     }
   }
   return { available: false, limitation: "Replay was not available." };
 }
 
-export async function captureSolariPage(rawUrl: string): Promise<SolariCapture> {
+export async function captureSolariPage(rawUrl: string, signal?: AbortSignal): Promise<SolariCapture> {
+  signal?.throwIfAborted();
   const url = assertAllowlistedSolariUrl(rawUrl);
   const client = createSolariClient();
   let browser: BrowserSession | undefined;
   let recordingEnabled = true;
   let stealthEnabled = true;
   let released = false;
+  const launch = async (options?: Parameters<Solari["launch"]>[0]) => {
+    const pending = client.launch(options);
+    void pending.then((session) => {
+      if (signal?.aborted) void session.close().catch(() => undefined);
+    }).catch(() => undefined);
+    return abortable(pending, signal);
+  };
 
   try {
     try {
-      browser = await client.launch({ recording: true, stealth: true, proxy: "us" });
+      browser = await launch({ recording: true, stealth: true, proxy: "us" });
     } catch (error) {
       if (!(error instanceof SolariError) || (error.status !== 402 && error.code !== "FeatureRequiresPlan")) throw error;
       recordingEnabled = false;
       stealthEnabled = false;
-      browser = await client.launch();
+      browser = await launch();
     }
 
-    const page = await browser.newPage();
+    const page = await abortable(browser.newPage(), signal);
     await page.route("**/*", async (route) => {
       const hostname = new URL(route.request().url()).hostname;
       if (isAllowedHostname(hostname)) await route.continue();
@@ -93,15 +111,15 @@ export async function captureSolariPage(rawUrl: string): Promise<SolariCapture> 
     let finalUrl = url.href;
     let text = "";
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      if (attempt === 0) await page.goto(url.href, { waitUntil: "commit", timeout: 45_000 });
+      if (attempt === 0) await abortable(page.goto(url.href, { waitUntil: "commit", timeout: 45_000 }), signal);
       else {
-        await sleep(1_000);
-        await page.reload({ waitUntil: "commit", timeout: 45_000 });
+        await sleep(1_000, undefined, { signal });
+        await abortable(page.reload({ waitUntil: "commit", timeout: 45_000 }), signal);
       }
-      await page.waitForSelector("body", { timeout: 30_000 });
-      title = await page.title();
+      await abortable(page.waitForSelector("body", { timeout: 30_000 }), signal);
+      title = await abortable(page.title(), signal);
       finalUrl = page.url();
-      text = (await page.locator("body").innerText()).slice(0, 50_000);
+      text = (await abortable(page.locator("body").innerText(), signal)).slice(0, 50_000);
       if (title && text.length > 1_000) break;
     }
     if (!title || text.length <= 1_000) throw new Error("Solari returned an empty or challenge page.");
@@ -112,13 +130,13 @@ export async function captureSolariPage(rawUrl: string): Promise<SolariCapture> 
       tier: browser.proxy.tier,
       timezoneId: browser.proxy.timezoneId,
     } : null;
-    await browser.close();
+    await abortable(browser.close(), signal);
     browser = undefined;
-    await client.sessions.releaseAndWait(sessionId);
+    await abortable(client.sessions.releaseAndWait(sessionId), signal);
     released = true;
-    const session = await client.sessions.get(sessionId);
+    const session = await abortable(client.sessions.get(sessionId), signal);
     if (session.status !== "released") throw new Error(`Solari session was not released: ${session.status}`);
-    const replay = recordingEnabled ? await replayFor(client, sessionId) : {
+    const replay = recordingEnabled ? await replayFor(client, sessionId, signal) : {
       available: false,
       limitation: "Session recording requires a paid Solari plan.",
     };

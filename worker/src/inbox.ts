@@ -8,6 +8,7 @@ import {
 } from "@/core/inbox/store";
 import { runInvoicePipeline } from "@/core/pipeline/run-invoice";
 import { getStorageObject, listStorageObjects } from "@/storage";
+import { ensureRulesSeeded } from "./law-monitor";
 
 export interface InboxCycleResult {
   discovered: number;
@@ -55,6 +56,7 @@ async function ingestAssociationInbox(associationId: string, signal: AbortSignal
 async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
   const result: InboxCycleResult = { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0 };
   if (input.signal.aborted) return result;
+  await ensureRulesSeeded();
   result.recovered = await recoverStaleInboxItems();
   const associations = await database.query("SELECT id FROM associations ORDER BY id");
   for (const association of associations.rows) {

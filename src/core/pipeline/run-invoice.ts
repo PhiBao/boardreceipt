@@ -9,6 +9,7 @@ import { executeSandboxAction } from "@/connectors/sandbox/gateway";
 import { createPipelineController } from "./controller";
 import { normalizeDocument, observeInboxDocument, type NormalizedDocument } from "./normalize";
 import { loadAssociationRecords } from "./records";
+import { verifyPipelineEvidence } from "./verify";
 
 export interface InvoicePipelineResult {
   runId: string;
@@ -109,6 +110,7 @@ export async function runInvoicePipeline(input: {
 
     let match: InvoiceMatch | undefined;
     let receipt: DecisionReceipt | undefined;
+    let verificationMissing: string[] = [];
     await controller.run([
       {
         name: "match", state: "match", next: "verify",
@@ -126,20 +128,36 @@ export async function runInvoicePipeline(input: {
       },
       {
         name: "verify", state: "verify", next: "decide",
-        handler: async () => {
-          const result = await database.query("SELECT id FROM vendors WHERE id=$1 AND association_id=$2", [invoice.vendorId, input.associationId]);
+        handler: async (signal) => {
+          const result = await database.query(
+            "SELECT legal_name,domain FROM vendors WHERE id=$1 AND association_id=$2",
+            [invoice.vendorId, input.associationId],
+          );
           if (!result.rows[0]) throw new Error("Vendor record is missing.");
-        },
-      },
-      {
-        name: "decide", state: "decide", next: "act",
-        handler: async () => {
-          if (!match) throw new Error("Match result is missing.");
-          receipt = decide({ decisionId: randomUUID(), runId: input.runId, match, createdAt: new Date().toISOString() });
-          await persistDecision(receipt);
+          const verified = await verifyPipelineEvidence({
+            associationId: input.associationId,
+            runId: input.runId,
+            vendorId: invoice.vendorId,
+            legalName: String(result.rows[0].legal_name),
+            domain: result.rows[0].domain ? String(result.rows[0].domain) : undefined,
+            signal,
+          });
+          if (!verified.ok) verificationMissing = verified.missing;
         },
       },
     ], { complete: false });
+    if (verificationMissing.length > 0) {
+      await controller.transition("review");
+      return { runId: input.runId, documentId: observed.document.id, outcome: "review", action: null };
+    }
+    await controller.run([{
+      name: "decide", state: "decide", next: "act",
+      handler: async () => {
+        if (!match) throw new Error("Match result is missing.");
+        receipt = decide({ decisionId: randomUUID(), runId: input.runId, match, createdAt: new Date().toISOString() });
+        await persistDecision(receipt);
+      },
+    }], { complete: false });
     if (!receipt) throw new Error("Decision receipt was not produced.");
     if (receipt.outcome === "review") {
       await controller.transition("review");

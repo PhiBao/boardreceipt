@@ -24,7 +24,7 @@ export interface VendorVerificationResult {
 export interface VendorVerificationDependencies {
   enrich?: typeof enrichVendorDomain;
   search?: typeof searchVendorEvidence;
-  browse?: typeof captureFloridaPublicRecord;
+  browse?: (vendorName: string, signal?: AbortSignal) => Promise<SolariCapture & { querySubmitted: false }>;
 }
 
 function sourceId(associationId: string, url: string, contentHash: string): string {
@@ -59,16 +59,17 @@ async function storeSource(input: {
   };
 }
 
-async function storeReceipt(input: Omit<ConnectorReceipt, "id" | "occurredAt">): Promise<ConnectorReceipt> {
+async function storeReceipt(input: Omit<ConnectorReceipt, "id" | "occurredAt"> & { runId?: string }): Promise<ConnectorReceipt> {
+  const { runId, ...receiptInput } = input;
   const receipt = connectorReceiptSchema.parse({
-    ...input,
+    ...receiptInput,
     id: randomUUID(),
     occurredAt: new Date().toISOString(),
   });
   await database.query(
-    `INSERT INTO connector_receipts (id, association_id, provider, call_id, cost_micro, status, occurred_at, metadata)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-    [receipt.id, receipt.associationId, receipt.provider, receipt.callId ?? null,
+    `INSERT INTO connector_receipts (id, association_id, run_id, provider, call_id, cost_micro, status, occurred_at, metadata)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    [receipt.id, receipt.associationId, runId ?? null, receipt.provider, receipt.callId ?? null,
       receipt.costMicro ?? null, receipt.status, receipt.occurredAt, JSON.stringify(receipt.metadata)],
   );
   return receipt;
@@ -90,6 +91,8 @@ export async function verifyVendor(input: {
   legalName: string;
   domain: string;
   checkRegistry?: boolean;
+  runId?: string;
+  signal?: AbortSignal;
   dependencies?: VendorVerificationDependencies;
 }): Promise<VendorVerificationResult> {
   if (!input.legalName.trim() || !input.domain.trim()) throw new Error("Vendor name and domain are required.");
@@ -106,10 +109,11 @@ export async function verifyVendor(input: {
   let registryReleased = false;
 
   try {
-    const enrichment = await enrich(input.domain);
+    const enrichment = await enrich(input.domain, { signal: input.signal });
     identity = enrichment.found ? "matched" : "not_found";
     receipts.push(await storeReceipt({
       associationId: input.associationId,
+      runId: input.runId,
       provider: "treg",
       callId: enrichment.receipt?.callId,
       costMicro: enrichment.receipt?.costMicro,
@@ -118,6 +122,7 @@ export async function verifyVendor(input: {
     }));
     if (!enrichment.found) missingArtifacts.push("Verified vendor domain/company match");
   } catch (error) {
+    if (input.signal?.aborted) throw error;
     tregAvailable = false;
     identity = "unknown";
     notes.push("Treg enrichment was unavailable; vendor identity was not verified.");
@@ -125,6 +130,7 @@ export async function verifyVendor(input: {
     const receipt = error instanceof Error && "receipt" in error ? error.receipt as TregReceipt | undefined : undefined;
     receipts.push(await storeReceipt({
       associationId: input.associationId,
+      runId: input.runId,
       provider: "treg",
       callId: receipt?.callId,
       costMicro: receipt?.costMicro,
@@ -135,12 +141,13 @@ export async function verifyVendor(input: {
 
   if (tregAvailable) {
     try {
-      const evidence = await search(`"${input.legalName}" ${input.domain}`);
+      const evidence = await search(`"${input.legalName}" ${input.domain}`, { signal: input.signal });
       publicResults = evidence.results.filter((result) => {
         try { return new URL(result.url ?? "").protocol === "https:"; } catch { return false; }
       }).length;
       receipts.push(await storeReceipt({
         associationId: input.associationId,
+        runId: input.runId,
         provider: "treg",
         callId: evidence.receipt?.callId,
         costMicro: evidence.receipt?.costMicro,
@@ -162,11 +169,13 @@ export async function verifyVendor(input: {
         }));
       }
       if (publicResults === 0) missingArtifacts.push("Public vendor evidence");
-    } catch {
+    } catch (error) {
+      if (input.signal?.aborted) throw error;
       notes.push("Treg public search was unavailable; no search evidence was recorded.");
       missingArtifacts.push("Treg public-search receipt");
       receipts.push(await storeReceipt({
         associationId: input.associationId,
+        runId: input.runId,
         provider: "treg",
         status: "failure",
         metadata: { outcome: "public_search_outage" },
@@ -176,10 +185,11 @@ export async function verifyVendor(input: {
 
   if (input.checkRegistry !== false && tregAvailable) {
     try {
-      const capture: SolariCapture = await browse(input.legalName);
+      const capture: SolariCapture = await browse(input.legalName, input.signal);
       registryReleased = capture.released;
       receipts.push(await storeReceipt({
         associationId: input.associationId,
+        runId: input.runId,
         provider: "solari",
         callId: capture.sessionId,
         status: capture.released ? "success" : "failure",
@@ -198,12 +208,14 @@ export async function verifyVendor(input: {
         storageKey: `solari:${capture.sessionId}`,
       }));
       if (!capture.released) missingArtifacts.push("Released public-record browser session");
-    } catch {
+    } catch (error) {
+      if (input.signal?.aborted) throw error;
       registryReleased = false;
       notes.push("Solari public-record check was unavailable; no browser evidence was recorded.");
       missingArtifacts.push("Solari public-record browser receipt");
       receipts.push(await storeReceipt({
         associationId: input.associationId,
+        runId: input.runId,
         provider: "solari",
         status: "failure",
         metadata: { outcome: "browser_outage", querySubmitted: false },
@@ -217,12 +229,15 @@ export async function verifyVendor(input: {
   if (!complete && missingArtifacts.length === 0) missingArtifacts.push("Complete sourced identity verification");
   const sourceIds = sources.map((source) => source.source.documentId);
   await database.query(
-    `UPDATE vendors SET domain=$2, license_status='unknown', source_evidence_ids=$3 WHERE id=$1 AND association_id=$4`,
-    [input.vendorId, input.domain, JSON.stringify(sourceIds), input.associationId],
+    `UPDATE vendors SET domain=$2, license_status='unknown', source_evidence_ids=$3,
+       last_verified_at=now(),verification_mode='live',verification_status=$4
+     WHERE id=$1 AND association_id=$5`,
+    [input.vendorId, input.domain, JSON.stringify(sourceIds), complete ? "complete" : "incomplete", input.associationId],
   );
   const totalCostMicro = receipts.reduce((sum, receipt) => sum + (receipt.costMicro ?? 0), 0);
   await appendAuditEvent({
     associationId: input.associationId,
+    runId: input.runId,
     actorType: "agent",
     actorId: "boardreceipt",
     type: "vendor.verification.completed",
