@@ -12,7 +12,13 @@ test.beforeAll(async () => {
     "./scripts/register-ts-paths.mjs",
     "scripts/seed-demo.ts",
   ], { cwd: process.cwd(), stdio: "pipe", env: process.env });
-  demo = await runDemo();
+  const results = await Promise.all(Array.from({ length: 12 }, () => runDemo()));
+  for (const result of results) {
+    expect(result.durationMs).toBeLessThan(90_000);
+    expect(result.decisions.map((decision) => decision.outcome)).toEqual(["release", "hold", "hold"]);
+    expect(result.kill).toEqual({ state: "cancelled", completedActions: 0, cancelledActions: 1 });
+  }
+  demo = results[0];
 });
 
 test("demo run releases, holds, and blocks the duplicate under 90 seconds", async ({ page }) => {

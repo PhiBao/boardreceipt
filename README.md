@@ -38,6 +38,7 @@ docker compose up -d postgres
 pnpm install --frozen-lockfile
 pnpm db:migrate
 pnpm auth:seed
+pnpm demo:seed
 pnpm dev
 ```
 
@@ -85,7 +86,7 @@ pnpm generate:proof
 pnpm verify:proof
 ```
 
-Current regression gate: 85 unit/integration tests and 8 E2E tests pass, plus the production smoke test. Trap Pack: 20 files attempted; 12 caught, 6 review, 2 benign controls passed; zero canary leaks, network requests, tool calls, or sandbox actions. See [the scenario report](docs/CORE_TEST_REPORT.md) and [Trap Pack notes](tests/trap-pack/README.md).
+Current regression gate: 85 unit/integration tests and 11 local E2E tests pass, plus the production smoke test. Trap Pack: 20 files attempted; 12 caught, 6 review, 2 benign controls passed; zero canary leaks, network requests, tool calls, or sandbox actions. See [the scenario report](docs/CORE_TEST_REPORT.md) and [Trap Pack notes](tests/trap-pack/README.md).
 
 ## Criteria map
 
@@ -105,6 +106,7 @@ Current regression gate: 85 unit/integration tests and 8 E2E tests pass, plus th
 - [Limitations](docs/LIMITATIONS.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Logged-out access check](docs/ACCESS_CHECK.md)
+- [Gate 3 founder-review package](build/submission/CHECKLIST.md)
 - [Judge Q&A](docs/JUDGE_QA.md)
 - [Near Miss](docs/NEAR_MISS.md)
 - [Core test report](docs/CORE_TEST_REPORT.md)

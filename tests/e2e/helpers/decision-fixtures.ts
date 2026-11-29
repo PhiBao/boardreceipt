@@ -1,19 +1,19 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { auth } from "@/auth/config";
 import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
 import type { DecisionReceipt } from "@/core/contracts";
 
 const password = "DecisionReceiptE2E!2026";
-const suffix = `${process.pid}-${Date.now()}`;
-const email = `decision-e2e-${suffix}@example.test`;
-const associationId = `decision-e2e-${suffix}`;
 
 function hash(text: string): string {
   return createHash("sha256").update(text).digest("hex");
 }
 
 export async function seedDecisionFixtures() {
+  const suffix = `${process.pid}-${Date.now()}-${randomUUID().slice(0, 8)}`;
+  const email = `decision-e2e-${suffix}@example.test`;
+  const associationId = `decision-e2e-${suffix}`;
   const existing = await database.query('SELECT id FROM "user" WHERE email=$1', [email]);
   const userId = existing.rows[0]?.id ?? (await auth.api.signUpEmail({
     body: { name: "Decision E2E", email, password },
@@ -183,6 +183,6 @@ export async function seedDecisionFixtures() {
 
 export async function closeDecisionFixtures() {
   // Audit events are append-only. The isolated E2E association is retained so
-  // cleanup never weakens or rewrites the hash chain.
-  await database.end();
+  // cleanup never weakens or rewrites the hash chain. The Playwright process
+  // owns the shared pool lifetime; individual specs must not close it.
 }

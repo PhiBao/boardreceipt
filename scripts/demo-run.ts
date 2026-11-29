@@ -7,7 +7,7 @@ try {
 }
 
 process.env.DEMO_MODE ??= "1";
-const { mkdir, writeFile } = await import("node:fs/promises");
+const { mkdir, readFile, writeFile } = await import("node:fs/promises");
 const path = await import("node:path");
 const { database } = await import("../src/db/client.ts");
 const { runDemo } = await import("../src/core/demo/run.ts");
@@ -55,6 +55,16 @@ const rehearsal = [
   "All people, vendors, domains, invoices, contracts, bids, minutes, and budgets are fictional. Policy, sandbox actions, audit, cancellation, and proof are real code paths.",
   "",
 ].join("\n");
-await writeFile(path.join(process.cwd(), "docs", "REHEARSAL.md"), rehearsal);
+const rehearsalPath = path.join(process.cwd(), "docs", "REHEARSAL.md");
+let productionAppendix = "";
+try {
+  const previous = await readFile(rehearsalPath, "utf8");
+  const productionMarker = "## Production rehearsal";
+  const productionIndex = previous.indexOf(productionMarker);
+  if (productionIndex >= 0) productionAppendix = `\n${previous.slice(productionIndex)}`;
+} catch {
+  // The first local rehearsal has no production appendix yet.
+}
+await writeFile(rehearsalPath, `${rehearsal}${productionAppendix}`);
 console.log(JSON.stringify(result, null, 2));
 await database.end();

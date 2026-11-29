@@ -37,4 +37,4 @@
 
 - Proof uses labeled fictional fixtures; policy, sandbox, audit, cancellation, and verification are real.
 - No video or voiceover has been generated. Scripts are documentation only.
-- Public production links and the initial logged-out smoke check pass; the full T37 access checklist is completed later.
+- Public production links, demo sign-in, the real demo run, and every proof artifact pass the logged-out T37 access check; see `docs/ACCESS_CHECK.md`.

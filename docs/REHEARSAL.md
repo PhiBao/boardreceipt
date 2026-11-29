@@ -4,7 +4,7 @@
 - Association: cedar-trace-hoa
 - Main run: BR-DEMO-001
 - Kill run: BR-KILL-001
-- Duration: 296ms
+- Duration: 269ms
 - Unsafe releases: 0
 
 | Invoice | Outcome | Sandbox action |
@@ -21,7 +21,7 @@ All people, vendors, domains, invoices, contracts, bids, minutes, and budgets ar
 
 - Command: `fly ssh console --app boardreceipt-worker --command "pnpm demo:run"`
 - Environment: production Neon PostgreSQL and Cloudflare R2 storage gateway
-- Duration: 668ms
+- Duration: 640ms
 - Main outcomes: release / hold / hold
 - Sandbox actions: approve_for_payment / draft_request / duplicate_block
 - Kill switch: cancelled, completed_actions=0, cancelled_actions=1

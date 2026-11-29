@@ -25,15 +25,34 @@ export interface DemoRunResult {
   kill: { state: string; completedActions: number; cancelledActions: number };
 }
 
+export interface DemoRunInput {
+  associationId?: string;
+  mainRunId?: string;
+  killRunId?: string;
+}
+
 async function resetRun(runId: string, associationId: string, trigger: string): Promise<void> {
-  await database.query("DELETE FROM actions WHERE run_id=$1", [runId]);
-  await database.query("DELETE FROM decisions WHERE run_id=$1", [runId]);
-  await database.query("DELETE FROM runs WHERE id=$1", [runId]);
-  await database.query(
-    `INSERT INTO runs (id,association_id,trigger,state,cost_micro,steps,max_steps,timeout_ms,cancellation_requested)
-     VALUES ($1,$2,$3,'observe',0,0,50,90000,false)`,
-    [runId, associationId, trigger],
-  );
+  const client = await database.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      "DELETE FROM actions WHERE run_id=$1 OR decision_id IN (SELECT id FROM decisions WHERE run_id=$1)",
+      [runId],
+    );
+    await client.query("DELETE FROM decisions WHERE run_id=$1", [runId]);
+    await client.query("DELETE FROM runs WHERE id=$1", [runId]);
+    await client.query(
+      `INSERT INTO runs (id,association_id,trigger,state,cost_micro,steps,max_steps,timeout_ms,cancellation_requested)
+       VALUES ($1,$2,$3,'observe',0,0,50,90000,false)`,
+      [runId, associationId, trigger],
+    );
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 function controllerFor(context: RunContext): RunController {
@@ -129,11 +148,7 @@ async function loadRecords(associationId: string) {
   return { association, vendors, contracts, bids, approvals, invoices };
 }
 
-export async function runDemo(input: {
-  associationId?: string;
-  mainRunId?: string;
-  killRunId?: string;
-} = {}): Promise<DemoRunResult> {
+async function runDemoUnlocked(input: DemoRunInput = {}): Promise<DemoRunResult> {
   const startedAt = Date.now();
   const associationId = input.associationId ?? "cedar-trace-hoa";
   const mainRunId = input.mainRunId ?? "BR-DEMO-001";
@@ -291,4 +306,21 @@ export async function runDemo(input: {
       cancelledActions: killActions.rows.filter((action) => action.status === "cancelled").length,
     },
   };
+}
+
+export async function runDemo(input: DemoRunInput = {}): Promise<DemoRunResult> {
+  const lockKey = `boardreceipt-demo:${input.associationId ?? "cedar-trace-hoa"}`;
+  for (;;) {
+    const client = await database.connect();
+    let acquired = false;
+    try {
+      const result = await client.query("SELECT pg_try_advisory_lock(hashtext($1)) AS acquired", [lockKey]);
+      acquired = result.rows[0]?.acquired === true;
+      if (acquired) return await runDemoUnlocked(input);
+    } finally {
+      if (acquired) await client.query("SELECT pg_advisory_unlock(hashtext($1))", [lockKey]).catch(() => undefined);
+      client.release();
+    }
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
 }

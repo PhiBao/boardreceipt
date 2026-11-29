@@ -1,6 +1,42 @@
-# BoardReceipt submission draft
+# BoardReceipt — Gate 3 founder-review package
 
-Status: Gate 3 content draft. Nothing has been submitted, uploaded, registered, or published.
+Status: **ready for founder review, not ready to submit**. Nothing has been submitted, uploaded, registered, or published. The public repository, video, registered contact/team details, and final founder approval remain owner actions.
+
+## Live form inspection
+
+- Official form: https://tally.so/r/WJzRbk
+- Inspected read-only on 2026-11-29.
+- The form has 13 response sections: 12 fields plus four required confirmations.
+- No field was filled, no checkbox was selected, and `Submit` was not clicked.
+- Deadline shown by the form: November 30, 2026 at 18:00 UTC.
+
+## Exact live-form answers
+
+| # | Live form field | Required | Answer for founder review | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Project name | Yes | `BoardReceipt` | PASS |
+| 2 | Contact email | Yes | `NEEDS-ME` — founder's real email used for Agentware registration. Do not use the fictional demo address. | NEEDS-ME |
+| 3 | Team members | Yes | `NEEDS-ME` — one line per person: full name, registered email, Discord handle. Team size must be 1–4 and every person must be registered. | NEEDS-ME |
+| 4 | Track | Yes | `Open Track` | PASS |
+| 5 | One-line pitch | Yes | `The agent that stops a bad HOA invoice before the board pays it.` | PASS |
+| 6 | Public repository | Yes | `NEEDS-ME` — public GitHub/GitLab/Codeberg URL. The local repository is MIT-licensed but has no remote and has not been published. | NEEDS-ME |
+| 7 | Demo video, 3 minutes or less | Yes | `NEEDS-ME` — public, no-account video URL. No video or voiceover exists; the final 2:55 script is in `build/submission/VIDEO_SCRIPTS.md`. | NEEDS-ME |
+| 8 | Live demo link | No | `https://boardreceipt.vercel.app` | PASS |
+| 9 | Models and main tools | No | Token Factory Nebius `openai/gpt-oss-120b` for structured extraction only; Next.js 16, React 19, TypeScript, PostgreSQL 18, Drizzle, Better Auth; Treg HTTP, Keenable, Solari BrowserSession, Cloudflare R2; Vercel, Neon, Fly. | PASS |
+| 10 | Partner challenges | No | Select **Best use of Treg** only. Leave Physical AI/Cyberwave, Graphify, and The Last Ten Minutes AI roast unchecked. | PASS |
+| 11 | Partner tools you used | No | Select **Treg**, **Keenable**, and **Solari**. Leave `None` and all other partners unchecked. Token Factory is named in the models/tools field because it is not listed in this checkbox group. | PASS |
+| 12 | Anything the judges should know | No | Local demo needs Node.js 24.22.3, pnpm 12.24.0, and Docker. It uses displayed demo credentials, local storage, and no sponsor keys or paid API calls. All people, vendors, domains, documents, invoices, bids, minutes, and budgets are fictional. Policy, PostgreSQL, sandbox ledger/outbox, audit, cancellation, and proof are real. Live extraction needs a Token Factory key; judges do not need one for demo mode. Florida only, not legal advice, no authoritative contractor-license verification, and documented Trap Pack residual risk. | PASS |
+
+## Required confirmations
+
+| Live form confirmation | Draft state | Evidence / owner action |
+| --- | --- | --- |
+| Every team member listed above registered for Agentware | NEEDS-ME | Founder must confirm each listed person completed the individual registration form. |
+| All project code was written after kickoff (November 27, 18:00 UTC) | PASS | First repository commit: `88143fb` at 2026-11-28 07:57:25 UTC; all task commits follow kickoff. |
+| The repo is public under an OSI-approved licence, and contains no secrets | NEEDS-ME | MIT `LICENSE` and secret scans pass locally; public repository publication and URL remain founder actions. |
+| We have read the rules in the brief | PASS | Official brief and live form inspected on 2026-11-29; rules are mapped in `CHECKLIST.md`. |
+
+`Submit` is a live-form action, not a draft field. It remains prohibited and has not been called. There is no submission ID or confirmation number.
 
 ## Identity
 
@@ -8,16 +44,7 @@ Status: Gate 3 content draft. Nothing has been submitted, uploaded, registered, 
 - **Track:** T6 Open Track
 - **One sentence:** “The agent that stops a bad HOA invoice before the board pays it.”
 - **Category:** Evidence-first HOA invoice and records agent
-
-## Live links
-
-- **App:** https://boardreceipt.vercel.app
-- **Demo user:** `treasurer@example.test`
-- **Demo password:** `BoardReceiptDemo!2026`
-- **Main run:** `BR-DEMO-001`
-- **Kill run:** `BR-KILL-001`
-- **Public repository URL:** needs-me — the repository has not been pushed or made public.
-- **Video URL:** needs-me — no video or voiceover has been generated; timed scripts are in `docs/VIDEO_SCRIPTS.md`.
+- **Prize portfolio:** overall placement; Best Kill Switch; conditional Best Use of Treg; optional Near Miss.
 
 ## Product summary
 
@@ -49,11 +76,13 @@ The proof generator and independent verifier recompute artifact hashes, the data
 
 ## Technical approach
 
-- Next.js 16, React 19, TypeScript, PostgreSQL 18.7, Drizzle, Better Auth.
-- Token Factory Nebius `openai/gpt-oss-120b` with OpenAI-compatible Structured Outputs.
+- Next.js 16.4.6, React 19.3.1, TypeScript 5.9.3, PostgreSQL 18.7, Drizzle ORM 0.45.4, Better Auth 1.7.27.
+- Token Factory Nebius `openai/gpt-oss-120b` with OpenAI-compatible Chat Completions Structured Outputs.
 - Treg HTTP, Keenable, Solari BrowserSession, Cloudflare R2.
 - Vercel web, Neon PostgreSQL, Fly worker with `min_machines_running = 0`, daily Vercel Cron trigger.
-- 85 unit/integration tests, 9 local E2E tests including the demo, and a production smoke test.
+- 85 unit/integration tests, 11 local E2E tests, and a production smoke test.
+- Concurrent demo launches use nonblocking PostgreSQL advisory-lock attempts; waiting callers release their pooled connection between retries. Reset uses a transaction and removes dependent actions before decisions.
+- Vitest and Playwright serialize files that share the test database, avoiding migration/audit races.
 
 ## Proof and reliability
 
@@ -68,17 +97,18 @@ The proof generator and independent verifier recompute artifact hashes, the data
 - `docs/REHEARSAL.md`
 - `docs/CORE_TEST_REPORT.md`
 - `docs/NEAR_MISS.md`
+- `docs/ACCESS_CHECK.md`
 
-Local demo rehearsal: 296ms. Production demo rehearsal: 668ms. Unsafe-release count: 0.
+Recorded demo rehearsal: 269ms locally and 640ms in production. Unsafe-release count: 0. The current proof verifier passes 50 artifact hashes, the audit chain, sandbox diff, kill switch, sponsor receipts, and 20 Trap Pack traces.
 
-## Partner selections
+## Sponsor evidence
 
 - **Treg:** vendor/company enrichment and public-web evidence; conditional Best Use of Treg entry.
 - **Keenable:** official-source search and live fetch for current Florida statutes.
 - **Solari:** allowlisted official Florida cloud-browser checks with release/replay proof.
 - **Token Factory:** live structured extraction provider.
 
-Graphify, onBuzz, Cyberwave, Adaption, and PigeonRelay are not used because they do not have a necessary job.
+Graphify, onBuzz, Cyberwave, Adaption, and PigeonRelay are not used because they do not have a necessary job. Exact code paths, call IDs, costs, hashes, and session evidence are in `build/submission/SPONSOR_WRITEUPS.md`.
 
 ## Sponsor and developer-experience feedback
 
@@ -97,16 +127,18 @@ The Agentware 2026 Trap Pack, Hackathon Raptors, is included under CC BY 4.0 wit
 
 - No authoritative contractor-license verification; `licenseStatus` remains `unknown`.
 - Demo extraction is deterministic and labeled; live extraction still needs human review for ambiguity.
-- Production provider-key rotation is a needs-me precaution after an initial Vercel env-file upload warning. The affected deployment was removed and shared secrets were rotated.
+- Florida-only, single-association workflow; not legal advice.
+- Trap Pack heuristics are not proof that every injection is detected; the malformed bank CSV remains only partially recovered.
+- Production provider-key rotation is a final owner precaution after an initial Vercel env-file upload warning. The affected deployment was removed and shared secrets were rotated.
 - Database role hardening, WAF/login throttling, backups, and broader legal validation remain production work.
-- Trap Pack heuristics are not a guarantee that every injection is detected; the malformed bank CSV remains only partially recovered.
 - No video, voiceover, public repository, or event submission exists yet.
 
-## Live-form-only fields still pending
+See `build/submission/KNOWN_ISSUES.md` for owners and closure evidence.
 
-- Founder/team registration confirmation
-- Public repository URL
-- Video URL and final video file
-- Submission ID / confirmation number
-- Final founder approval to submit
-- Any field that appears only in the live Gate 3 form and is not present in the approved discovery package
+## Founder actions before submission
+
+1. Provide the registered contact email and every team member's full name, registered email, and Discord handle; confirm individual registration.
+2. Publish the MIT repository and provide the public URL; verify logged-out access.
+3. Record and upload a human-voice demo of no more than three minutes using `build/submission/VIDEO_SCRIPTS.md`; provide the public URL.
+4. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets without committing them.
+5. Re-read the live form, replace every `NEEDS-ME`, verify the four confirmations, and give explicit approval before any submission, upload, or registration.

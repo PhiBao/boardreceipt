@@ -8,7 +8,7 @@ test("logged out visitors can sign in and run the demo", async ({ page }) => {
   await page.goto(`${target}/sign-in`);
   await expect(page.getByText("treasurer@example.test", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL(`${target}/`);
+  await expect(page).toHaveURL(`${target}/`, { timeout: 15_000 });
   await page.goto(`${target}/workspace`);
   await page.getByRole("button", { name: "Run the incoming paper" }).click();
   await expect(page.getByLabel("Run status").getByText("completed", { exact: true })).toBeVisible({ timeout: 15_000 });
@@ -26,5 +26,5 @@ test("logged out visitors can open every public proof artifact", async ({ page, 
     expect(body, slug).not.toMatch(/slr_live_|eyJ[A-Za-z0-9_-]+\.|v1\.[A-Za-z0-9_-]{20,}/);
   }
   await page.getByRole("link", { name: "Decision receipt", exact: true }).click();
-  await expect(page.getByText(/\*\*Outcome:\*\* RELEASE/)).toBeVisible();
+  await expect(page.getByText(/\*\*Outcome:\*\* RELEASE/)).toBeVisible({ timeout: 15_000 });
 });
