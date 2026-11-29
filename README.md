@@ -9,7 +9,7 @@ BoardReceipt is an evidence-first agent for self-managed Florida HOA boards. It 
 - **Live app:** https://boardreceipt.vercel.app (Vercel + Neon + Fly + Cloudflare R2). Local demo: `http://localhost:3000`.
 - **60-second demo:** [docs/DEMO_60S.md](docs/DEMO_60S.md)
 - **Video:** [timed scripts](docs/VIDEO_SCRIPTS.md); no video or voiceover has been generated.
-- **Proof:** [decision receipt](proof/decision-receipt.md) · [sandbox diff](proof/sandbox-state-diff.json) · [audit verification](proof/audit-verification.txt) · [kill switch](proof/kill-switch.txt) · [sponsor receipts](proof/sponsor-receipts.md)
+- **Proof:** [decision receipt](https://boardreceipt.vercel.app/proof/decision-receipt) · [sandbox diff](https://boardreceipt.vercel.app/proof/sandbox-state-diff) · [audit verification](https://boardreceipt.vercel.app/proof/audit-verification) · [kill switch](https://boardreceipt.vercel.app/proof/kill-switch) · [sponsor receipts](https://boardreceipt.vercel.app/proof/sponsor-receipts)
 
 ## Why it exists
 
@@ -104,6 +104,7 @@ Current regression gate: 85 unit/integration tests and 8 E2E tests pass, plus th
 - [Agent permissions](AGENT.md)
 - [Limitations](docs/LIMITATIONS.md)
 - [Deployment](docs/DEPLOYMENT.md)
+- [Logged-out access check](docs/ACCESS_CHECK.md)
 - [Judge Q&A](docs/JUDGE_QA.md)
 - [Near Miss](docs/NEAR_MISS.md)
 - [Core test report](docs/CORE_TEST_REPORT.md)
