@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const textExtensions = new Set([".ts", ".tsx", ".js", ".mjs", ".json", ".md", ".yml", ".yaml", ".toml", ".sql", ".css", ".example"]);
@@ -25,6 +25,7 @@ describe("repository secret scan", () => {
     ];
     const offenders: string[] = [];
     for (const file of files) {
+      if (!existsSync(file)) continue;
       const text = readFileSync(file, "utf8");
       if (patterns.some((pattern) => pattern.test(text))) offenders.push(file);
     }

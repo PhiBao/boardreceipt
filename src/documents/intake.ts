@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { evidenceDocumentSchema, type EvidenceDocument } from "@/core/contracts";
-import { putLocalObject } from "@/storage/local/client";
+import { putStorageObject } from "@/storage";
 import { parseCsv } from "./csv";
 import { parseEmail } from "./email";
 import { parsePdf, type ParsedDocument } from "./pdf";
@@ -44,7 +44,7 @@ export async function intakeDocument(input: {
   const id = randomUUID();
   const extension = input.fileName.includes(".") ? input.fileName.split(".").pop() : "bin";
   const storageKey = `${input.associationId}/${id}.${extension}`;
-  await putLocalObject(storageKey, input.bytes);
+  await putStorageObject(storageKey, input.bytes);
 
   const document = evidenceDocumentSchema.parse({
     id,

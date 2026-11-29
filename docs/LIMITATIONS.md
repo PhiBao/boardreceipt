@@ -21,8 +21,8 @@
 
 ## Operations
 
-- Production Railway/R2 deployment is not complete at T31.
-- Runtime database privileges, WAF/proxy limits, login throttling, backups, and production secret rotation need deployment validation.
+- Production is live on Vercel/Neon/Fly/Cloudflare R2. The owner should still rotate the Token Factory, Treg, and Solari API keys as a precaution after the first Vercel source-upload warning; the affected deployment was removed and shared secrets were rotated.
+- Runtime database privileges, WAF/proxy limits, login throttling, backups, and provider-key rotation need final production validation.
 - Worker recovery completes interrupted `act`/`record` runs idempotently; earlier interrupted states move to `review` rather than guessing missing work.
 - Audit append-only triggers are tested locally, but production must verify them under the restricted runtime role.
 
@@ -37,4 +37,4 @@
 
 - Proof uses labeled fictional fixtures; policy, sandbox, audit, cancellation, and verification are real.
 - No video or voiceover has been generated. Scripts are documentation only.
-- Public production links and logged-out access checks are completed in later deployment/access tasks, not claimed here.
+- Public production links and the initial logged-out smoke check pass; the full T37 access checklist is completed later.

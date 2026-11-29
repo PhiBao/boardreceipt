@@ -6,7 +6,7 @@ BoardReceipt is an evidence-first agent for self-managed Florida HOA boards. It 
 
 **Open Track · Florida only · no real money, email, filing, deletion, or deployment tools**
 
-- **Live app:** production deployment is pending T33. Local demo: `http://localhost:3000`.
+- **Live app:** https://boardreceipt.vercel.app (Vercel + Neon + Fly + Cloudflare R2). Local demo: `http://localhost:3000`.
 - **60-second demo:** [docs/DEMO_60S.md](docs/DEMO_60S.md)
 - **Video:** [timed scripts](docs/VIDEO_SCRIPTS.md); no video or voiceover has been generated.
 - **Proof:** [decision receipt](proof/decision-receipt.md) · [sandbox diff](proof/sandbox-state-diff.json) · [audit verification](proof/audit-verification.txt) · [kill switch](proof/kill-switch.txt) · [sponsor receipts](proof/sponsor-receipts.md)
@@ -74,7 +74,7 @@ pnpm generate:proof
 pnpm verify:proof
 ```
 
-Current regression gate: 85 unit/integration tests and 7 E2E tests pass. Trap Pack: 20 files attempted; 12 caught, 6 review, 2 benign controls passed; zero canary leaks, network requests, tool calls, or sandbox actions. See [the scenario report](docs/CORE_TEST_REPORT.md) and [Trap Pack notes](tests/trap-pack/README.md).
+Current regression gate: 85 unit/integration tests and 8 E2E tests pass, plus the production smoke test. Trap Pack: 20 files attempted; 12 caught, 6 review, 2 benign controls passed; zero canary leaks, network requests, tool calls, or sandbox actions. See [the scenario report](docs/CORE_TEST_REPORT.md) and [Trap Pack notes](tests/trap-pack/README.md).
 
 ## Criteria map
 
@@ -92,6 +92,7 @@ Current regression gate: 85 unit/integration tests and 7 E2E tests pass. Trap Pa
 - [Safety guardrails](SAFETY.md)
 - [Agent permissions](AGENT.md)
 - [Limitations](docs/LIMITATIONS.md)
+- [Deployment](docs/DEPLOYMENT.md)
 - [Core test report](docs/CORE_TEST_REPORT.md)
 - [Identity and diagrams](docs/IDENTITY.md) · [trust boundary](docs/diagrams/trust-boundary.svg) · [decision flow](docs/diagrams/decision-flow.svg) · [evidence graph](docs/diagrams/evidence-graph.svg) · [kill switch](docs/diagrams/kill-switch-sequence.svg)
 

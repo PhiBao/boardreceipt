@@ -7,9 +7,27 @@ try {
 }
 
 const { runWorker } = await import("../worker/src/index.ts");
+const { startWorkerHealth } = await import("../worker/src/health.ts");
 const controller = new AbortController();
 process.once("SIGINT", () => controller.abort());
 process.once("SIGTERM", () => controller.abort());
 
-await runWorker({ signal: controller.signal, once: process.argv.includes("--once") });
+const httpMode = process.env.WORKER_MODE === "http";
+const health = startWorkerHealth(Number(process.env.PORT ?? 3000), httpMode ? {
+  cycleToken: process.env.WORKER_CYCLE_TOKEN,
+  onCycle: async () => {
+    await runWorker({ signal: new AbortController().signal, once: true, throwOnError: true });
+  },
+} : {});
+
+if (httpMode) {
+  await new Promise<void>((resolve) => {
+    if (controller.signal.aborted) resolve();
+    else controller.signal.addEventListener("abort", () => resolve(), { once: true });
+  });
+} else {
+  await runWorker({ signal: controller.signal, once: process.argv.includes("--once") });
+}
+
 await (await import("../src/db/client.ts")).database.end();
+await new Promise<void>((resolve, reject) => health.close((error) => error ? reject(error) : resolve()));

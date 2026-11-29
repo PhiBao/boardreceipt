@@ -31,5 +31,22 @@ services:
       postgres:
         condition: service_healthy
 
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://boardreceipt:local-development-only@postgres:5432/boardreceipt
+      STORAGE_DRIVER: local
+      LOCAL_STORAGE_PATH: /app/storage/local
+      DEMO_MODE: "1"
+      PORT: "3001"
+    command: ["node", "--experimental-strip-types", "--import", "./scripts/register-ts-paths.mjs", "scripts/run-worker.ts"]
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres-data:

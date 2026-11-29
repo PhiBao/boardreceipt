@@ -38,6 +38,8 @@ CI runs the secret scan on pushes and pull requests through `.github/workflows/s
 - Login throttling, proxy limits, and platform WAF behavior are not proven by repository tests and need deployment validation.
 - Source text is rendered as escaped React text. Downloaded board packets are Markdown drafts and can contain untrusted Markdown syntax; viewers must not render them as HTML.
 - Solari presigned replay URLs and all provider credentials are deliberately excluded from committed artifacts.
+- The first Vercel CLI deployment detected the local `.env` file. That deployment was removed, `.vercelignore` was added, and shared auth/storage/cron secrets were rotated. The owner should rotate Token Factory, Treg, and Solari API keys as a precaution; this remains a needs-me item.
+- The production storage gateway uses an R2 binding and a bearer token, validates object keys, and accepts only authenticated PUT/GET/HEAD requests. Direct R2 S3 credentials are not deployed.
 
 ## Verification
 

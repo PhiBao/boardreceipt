@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "boardreceipt-storage",
+  "main": "storage-worker/src/index.js",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "r2_buckets": [
+    {
+      "binding": "DOCUMENTS",
+      "bucket_name": "boardreceipt-docs"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

@@ -8,7 +8,7 @@
 - Better Auth 1.7.27
 - Token Factory Nebius `openai/gpt-oss-120b` through `openai` 7.65.0
 - Keenable 0.3.0, Treg HTTP, `@solarisdk/browser` 0.5.2
-- Local filesystem storage in development; R2 remains a production deployment task
+- Local filesystem storage in development; Cloudflare R2 in production through an authenticated Worker gateway
 
 ## Boundaries
 
@@ -55,7 +55,7 @@ The UI polls run snapshots every second and stops on terminal state. Server acti
 
 ## Storage and audit
 
-PostgreSQL is the system of record. Original document bytes use local storage in development. The audit table rejects update/delete through database triggers. Production must use a restricted runtime role and re-test the trigger under that role.
+Neon PostgreSQL is the production system of record; local PostgreSQL is used in development. Original document bytes use local storage in development and the `boardreceipt-storage` Worker's R2 binding in production. The audit table rejects update/delete through database triggers. Production must use a restricted runtime role and re-test the trigger under that role.
 
 ## Environment
 
@@ -63,4 +63,4 @@ Names are listed in `.env.example`. Required for basic local demo: PostgreSQL. R
 
 ## Deployment status
 
-Local Docker and production build are verified. Railway web/worker/PostgreSQL and R2 deployment are T33 work; no public production URL is claimed yet.
+Production is live at `https://boardreceipt.vercel.app`. Vercel runs the web app and a daily cron route; Neon provides PostgreSQL; Fly runs the worker with `min_machines_running = 0`; Cloudflare R2 stores documents through an authenticated Worker gateway. The public health check, demo sign-in, R2 roundtrip, worker cycle, and production core-flow test have passed.

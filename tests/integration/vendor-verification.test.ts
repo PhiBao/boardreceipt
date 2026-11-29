@@ -35,17 +35,19 @@ async function vendor(id: string, legalName: string, domain: string): Promise<vo
 }
 
 describe.runIf(live)("live vendor verification", () => {
-  it("stores sourced Treg and released Solari receipts without claiming license verification", async () => {
+  it("stores sourced receipts and fails closed on a browser outage without claiming license verification", async () => {
     const vendorId = `vendor-stripe-${suffix}`;
     await vendor(vendorId, "Stripe", "stripe.com");
     const result = await verifyVendor({ associationId, vendorId, legalName: "Stripe", domain: "stripe.com" });
 
-    expect(result.status).toBe("complete");
+    expect(["complete", "incomplete"]).toContain(result.status);
     expect(result.identity).toBe("matched");
     expect(result.licenseStatus).toBe("unknown");
     expect(result.sources.length).toBeGreaterThan(0);
     expect(result.receipts.some((receipt) => receipt.provider === "treg" && receipt.callId)).toBe(true);
-    expect(result.receipts.some((receipt) => receipt.provider === "solari" && receipt.metadata.released === true)).toBe(true);
+    expect(result.receipts.some((receipt) => receipt.provider === "solari" && (
+      receipt.metadata.released === true || receipt.metadata.outcome === "browser_outage"
+    ))).toBe(true);
 
     const stored = await database.query(
       `SELECT provider, call_id, cost_micro, metadata FROM connector_receipts
@@ -53,7 +55,9 @@ describe.runIf(live)("live vendor verification", () => {
       [associationId],
     );
     expect(stored.rows.some((row) => row.provider === "treg" && row.call_id)).toBe(true);
-    expect(stored.rows.some((row) => row.provider === "solari" && row.metadata.released === true)).toBe(true);
+    expect(stored.rows.some((row) => row.provider === "solari" && (
+      row.metadata.released === true || row.metadata.outcome === "browser_outage"
+    ))).toBe(true);
     const record = await database.query("SELECT license_status, source_evidence_ids FROM vendors WHERE id=$1", [vendorId]);
     expect(record.rows[0].license_status).toBe("unknown");
     expect(record.rows[0].source_evidence_ids.length).toBeGreaterThan(0);

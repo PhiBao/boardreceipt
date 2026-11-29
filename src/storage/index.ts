@@ -1,0 +1,15 @@
+import { putLocalObject, getLocalObject } from "./local/client";
+import { putR2Object, getR2Object } from "./r2/client";
+import { putStorageWorkerObject, getStorageWorkerObject } from "./worker/client";
+
+export async function putStorageObject(key: string, bytes: Uint8Array): Promise<void> {
+  if (process.env.STORAGE_DRIVER === "worker") return putStorageWorkerObject(key, bytes);
+  if (process.env.STORAGE_DRIVER === "r2") return putR2Object(key, bytes);
+  return putLocalObject(key, bytes);
+}
+
+export async function getStorageObject(key: string): Promise<Uint8Array> {
+  if (process.env.STORAGE_DRIVER === "worker") return getStorageWorkerObject(key);
+  if (process.env.STORAGE_DRIVER === "r2") return getR2Object(key);
+  return getLocalObject(key);
+}
