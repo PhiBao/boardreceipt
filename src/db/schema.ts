@@ -81,7 +81,7 @@ export const invoices = pgTable("invoices", {
   duplicateKey: text("duplicate_key").notNull(),
   createdAt,
 }, (table) => [
-  uniqueIndex("invoices_duplicate_key_unique").on(table.duplicateKey),
+  index("invoices_duplicate_key_idx").on(table.duplicateKey),
   index("invoices_association_vendor_idx").on(table.associationId, table.vendorId),
 ]);
 

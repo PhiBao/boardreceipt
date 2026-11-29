@@ -48,6 +48,17 @@ Open `http://localhost:3000/sign-in`.
 
 Demo mode uses labeled deterministic extraction fixtures. Policy, sandbox actions, audit, cancellation, and proof are real. Sponsor keys are not required for the local demo.
 
+### Rehearse the three-invoice demo
+
+```bash
+pnpm demo:fixtures
+pnpm demo:seed
+pnpm demo:run
+pnpm test:e2e --grep "demo run"
+```
+
+The main run `BR-DEMO-001` releases the valid invoice, holds the unsupported add-on, and blocks the duplicate. `BR-KILL-001` cancels a delayed sandbox action with zero completed actions. See [the rehearsal log](docs/REHEARSAL.md).
+
 ## Live extraction and sponsors
 
 Live extraction uses Token Factory Nebius with `openai/gpt-oss-120b` through OpenAI-compatible Chat Completions Structured Outputs. The client validates the returned model, usage, schema, and exact source quotes.

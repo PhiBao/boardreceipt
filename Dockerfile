@@ -31,6 +31,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/src ./src
 COPY --from=builder --chown=nextjs:nodejs /app/worker ./worker
 COPY --from=builder --chown=nextjs:nodejs /app/scripts ./scripts
 COPY --from=builder --chown=nextjs:nodejs /app/tests ./tests
+COPY --from=builder --chown=nextjs:nodejs /app/fixtures ./fixtures
+COPY --from=builder --chown=nextjs:nodejs /app/docs ./docs
 COPY --from=builder --chown=nextjs:nodejs /app/vitest.config.ts ./vitest.config.ts
 COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
 RUN mkdir -p /app/storage/local && chown -R nextjs:nodejs /app/storage

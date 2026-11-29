@@ -1,0 +1,9 @@
+{
+  "id": "cedar-trace-hoa",
+  "name": "Cedar Trace HOA",
+  "jurisdiction": "FL",
+  "parcelCount": 120,
+  "annualBudgetCents": 24000000,
+  "status": "active",
+  "fictional": true
+}

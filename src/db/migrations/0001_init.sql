@@ -68,7 +68,6 @@ CREATE TABLE IF NOT EXISTS invoices (
   duplicate_key TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE UNIQUE INDEX IF NOT EXISTS invoices_duplicate_key_unique ON invoices(duplicate_key);
 CREATE INDEX IF NOT EXISTS invoices_association_vendor_idx ON invoices(association_id, vendor_id);
 
 CREATE TABLE IF NOT EXISTS invoice_lines (

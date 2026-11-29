@@ -6,6 +6,7 @@ import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
 import { getRunSnapshot } from "@/core/runs/events";
 import type { RunSnapshot } from "@/core/runs/monitor";
+import { runDemo } from "@/core/demo/run";
 import { assertAssociationAccess, assertRole } from "@/auth/permissions";
 import { workspaceContext } from "./context";
 
@@ -29,6 +30,12 @@ export async function listWorkspaceRuns() {
 export async function triggerRun(): Promise<string> {
   const ctx = await workspaceContext();
   assertRole(ctx.role, "treasurer");
+  if (process.env.DEMO_MODE === "1" && ctx.associationId === "cedar-trace-hoa") {
+    const demo = await runDemo();
+    revalidatePath("/workspace");
+    return demo.mainRunId;
+  }
+
   const id = randomUUID();
   await database.query(
     `INSERT INTO runs (id, association_id, trigger, state) VALUES ($1,$2,'incoming-paper','observe')`,
