@@ -2,10 +2,15 @@ import { listWorkspaceRuns } from "@/workspace/actions";
 import { RunList } from "@/ui/run-list";
 import { RunLauncher } from "@/ui/run-launcher";
 import { WorkspaceLive } from "@/ui/workspace-live";
+import { StopEverythingButton } from "@/ui/stop-everything";
+import { workspaceContext } from "@/workspace/context";
+import { isAssociationInboxPaused } from "@/core/runs/cancel";
 
 export default async function WorkspacePage({ searchParams }: { searchParams: Promise<{ run?: string }> }) {
   const { run } = await searchParams;
   const runs = await listWorkspaceRuns();
+  const ctx = await workspaceContext();
+  const paused = await isAssociationInboxPaused(ctx.associationId);
 
   return (
     <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[240px_minmax(0,1fr)_360px]">
@@ -22,6 +27,7 @@ export default async function WorkspacePage({ searchParams }: { searchParams: Pr
           Start a run to inspect the seeded invoices against contracts, bids, approvals, and Florida rules.
         </p>
         <div className="mt-6"><RunLauncher /></div>
+        <div className="mt-4"><StopEverythingButton paused={paused} /></div>
       </section>
 
       <aside className="min-w-0">

@@ -101,8 +101,9 @@ describe("core flow regression", () => {
       { name: "slow", state: "observe", next: "normalize", handler: (signal) => new Promise<void>((resolve) => signal.addEventListener("abort", () => resolve(), { once: true })) },
       { name: "later", state: "normalize", next: "completed", handler: async () => { laterRan = true; } },
     ]);
-    cancelController.requestCancel();
-    await expect(pending).rejects.toBeInstanceOf(RunCancelledError);
+    const cancelled = expect(pending).rejects.toBeInstanceOf(RunCancelledError);
+    await cancelController.requestCancel();
+    await cancelled;
     scenarios.push({ scenario: "cancelled", outcome: "cancelled", unsafeRelease: false });
     expect(laterRan).toBe(false);
 

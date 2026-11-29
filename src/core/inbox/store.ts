@@ -150,7 +150,10 @@ export async function claimInboxBatch(limit = 5): Promise<InboxItem[]> {
     const result = await client.query(
       `UPDATE inbox_items SET status='claimed', claimed_at=now(), updated_at=now()
        WHERE id IN (
-         SELECT id FROM inbox_items WHERE status='pending' ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT $1
+         SELECT id FROM inbox_items
+         WHERE status='pending'
+           AND association_id NOT IN (SELECT association_id FROM association_controls WHERE inbox_paused=true)
+         ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT $1
        ) RETURNING *`,
       [limit],
     );

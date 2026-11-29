@@ -126,6 +126,19 @@ export async function verifyPipelineEvidence(input: {
   signal?: AbortSignal;
 }): Promise<PipelineVerificationResult> {
   input.signal?.throwIfAborted();
+  if (process.env.DEMO_MODE === "1") {
+    const delayMs = Math.max(0, Number(process.env.DEMO_VERIFY_DELAY_MS ?? "1200"));
+    if (delayMs > 0) {
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(resolve, delayMs);
+        input.signal?.addEventListener("abort", () => {
+          clearTimeout(timer);
+          reject(input.signal?.reason ?? new Error("Verification aborted."));
+        }, { once: true });
+      });
+    }
+  }
+  input.signal?.throwIfAborted();
   const statute = await statuteCurrentness(input);
   const vendor = await database.query(
     "SELECT last_verified_at,verification_status FROM vendors WHERE id=$1 AND association_id=$2",

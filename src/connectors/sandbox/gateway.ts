@@ -88,7 +88,10 @@ export async function executeSandboxAction(
     [id, runId, decision.id, type, idempotencyKey, JSON.stringify(beforeState), createdAt],
   );
 
+  const state = afterState(decision, type);
+  let finalStatus: "completed" | "cancelled" | "failed" | undefined;
   try {
+    if (signal.aborted) throw new RunCancelledError();
     if (options.delayMs) {
       await new Promise<void>((resolve, reject) => {
         const timer = setTimeout(resolve, options.delayMs);
@@ -100,35 +103,66 @@ export async function executeSandboxAction(
     }
     if (signal.aborted) throw new RunCancelledError();
 
-    const state = afterState(decision, type);
-    await database.query(
-      "UPDATE actions SET status='completed', after_state=$2 WHERE id=$1",
-      [id, JSON.stringify(state)],
-    );
-    await appendAuditEvent({
-      associationId,
-      runId,
-      actorType: "agent",
-      actorId: "boardreceipt",
-      type: "sandbox.action.completed",
-      inputRefs: [decision.id],
-      outputRef: id,
-      costMicro: 0,
-    });
-
-    return {
-      id,
-      runId,
-      decisionId: decision.id,
-      type,
-      idempotencyKey,
-      status: "completed",
-      beforeState,
-      afterState: state,
-      createdAt,
-    };
+    const client = await database.connect();
+    try {
+      await client.query("BEGIN");
+      const run = await client.query("SELECT state,cancellation_requested FROM runs WHERE id=$1 FOR UPDATE", [runId]);
+      const action = await client.query("SELECT status FROM actions WHERE id=$1 FOR UPDATE", [id]);
+      if (run.rows[0]?.cancellation_requested || run.rows[0]?.state === "cancelled" || signal.aborted) {
+        await client.query("UPDATE actions SET status='cancelled' WHERE id=$1", [id]);
+        finalStatus = "cancelled";
+        await client.query("COMMIT");
+        throw new RunCancelledError();
+      }
+      if (action.rows[0]?.status !== "pending") throw new Error("Sandbox action is no longer pending.");
+      await client.query("UPDATE actions SET status='completed',after_state=$2 WHERE id=$1", [id, JSON.stringify(state)]);
+      finalStatus = "completed";
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => undefined);
+      throw error;
+    } finally {
+      client.release();
+    }
   } catch (error) {
-    await database.query("UPDATE actions SET status='cancelled' WHERE id=$1", [id]);
+    if (!finalStatus) {
+      finalStatus = error instanceof RunCancelledError ? "cancelled" : "failed";
+      await database.query("UPDATE actions SET status=$2 WHERE id=$1", [id, finalStatus]);
+    }
+    if (finalStatus === "cancelled") {
+      await appendAuditEvent({
+        associationId,
+        runId,
+        actorType: "agent",
+        actorId: "boardreceipt",
+        type: "sandbox.action.cancelled",
+        inputRefs: [decision.id],
+        outputRef: id,
+        costMicro: 0,
+      }).catch(() => undefined);
+    }
     throw error;
   }
+
+  await appendAuditEvent({
+    associationId,
+    runId,
+    actorType: "agent",
+    actorId: "boardreceipt",
+    type: "sandbox.action.completed",
+    inputRefs: [decision.id],
+    outputRef: id,
+    costMicro: 0,
+  });
+  return {
+    id,
+    runId,
+    decisionId: decision.id,
+    type,
+    idempotencyKey,
+    status: "completed",
+    beforeState,
+    afterState: state,
+    createdAt,
+  };
 }

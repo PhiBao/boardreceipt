@@ -2,16 +2,16 @@
 
 - Mode: DEMO_MODE (labeled deterministic extraction fixtures)
 - Association: cedar-trace-hoa
-- Main run: a35f0c7a-3ead-491e-861a-0b77a782e1e8
-- Kill run: demo-kill-c9bba905-0f62-437b-a97b-a74e6f0d8141
-- Duration: 3050ms
+- Main run: ad3ee17c-f52c-4afc-a3ad-3ab3efc54b38
+- Kill run: demo-kill-8313b048-c008-4307-9229-963154abf5da
+- Duration: 6989ms
 - Unsafe releases: 0
 
 | Invoice | Outcome | Sandbox action |
 | --- | --- | --- |
-| invoice-c3309daa-ad0f-42a1-b93a-7b52aff31295 | release | approve_for_payment |
-| invoice-58499b4a-62ed-4bcc-a4f9-aa5e9d25af59 | hold | draft_request |
-| invoice-b6e5fca9-0caf-4af5-ab05-bec1e55e786f | hold | duplicate_block |
+| invoice-67cfc4fe-bd1c-4210-a0d2-4081ceb33aad | release | approve_for_payment |
+| invoice-17d9cf4f-c6fe-45c1-8e7d-fab99677c291 | hold | draft_request |
+| invoice-a8f69468-cf7f-4a99-a8e1-18c5549f281b | hold | duplicate_block |
 
 Kill switch: state=cancelled, completed_actions=0, cancelled_actions=1.
 

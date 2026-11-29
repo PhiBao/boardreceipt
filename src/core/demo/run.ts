@@ -92,10 +92,11 @@ async function runKillProof(associationId: string, invoiceNumber: string, runId:
     handler: (signal) => executeSandboxAction(runId, receipt, signal, { delayMs: 1_000 }),
   }]);
   await new Promise((resolve) => setTimeout(resolve, 50));
-  controller.requestCancel();
-  await pending.catch((error) => {
+  const observed = pending.catch((error) => {
     if (!(error instanceof RunCancelledError)) throw error;
   });
+  await controller.requestCancel();
+  await observed;
   for (let attempt = 0; attempt < 40; attempt += 1) {
     const state = await database.query("SELECT state,cancellation_requested FROM runs WHERE id=$1", [runId]);
     const actions = await database.query("SELECT status FROM actions WHERE run_id=$1", [runId]);

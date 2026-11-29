@@ -142,10 +142,11 @@ const pending = controller.run([{
   handler: (signal) => executeSandboxAction(killRunId, killReceipt, signal, { delayMs: 1_000 }),
 }]);
 await sleep(50);
-controller.requestCancel();
-await pending.catch((error) => {
+const observed = pending.catch((error) => {
   if (!(error instanceof RunCancelledError)) throw error;
 });
+await controller.requestCancel();
+await observed;
 for (let attempt = 0; attempt < 40; attempt += 1) {
   const run = await database.query("SELECT state,cancellation_requested FROM runs WHERE id=$1", [killRunId]);
   const cancelledAudit = await database.query("SELECT 1 FROM audit_events WHERE run_id=$1 AND type='run.cancelled' LIMIT 1", [killRunId]);

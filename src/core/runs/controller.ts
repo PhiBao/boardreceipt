@@ -50,6 +50,7 @@ export class RunController {
   private readonly maxCostMicro: number;
   private readonly persist?: (context: RunContext) => Promise<void>;
   private readonly audit: typeof appendAuditEvent;
+  private cancellation?: Promise<void>;
 
   constructor(context: RunContext, options: RunControllerOptions = {}) {
     this.context = runContextSchema.parse(context);
@@ -150,20 +151,27 @@ export class RunController {
     throw lastError;
   }
 
-  requestCancel(): void {
-    if (isTerminal(this.context.state)) return;
+  requestCancel(options: { actorId?: string; reason?: string; audit?: boolean } = {}): Promise<void> {
+    if (isTerminal(this.context.state)) return Promise.resolve();
+    if (this.cancellation) return this.cancellation;
     this.context.cancellationRequested = true;
     this.abortController.abort();
-    void this.transition("cancelled").catch(() => undefined);
-    void this.audit({
-      associationId: this.context.associationId,
-      runId: this.context.id,
-      actorType: "user",
-      actorId: "operator",
-      type: "run.cancelled",
-      inputRefs: [],
-      costMicro: 0,
-    }).catch(() => undefined);
+    this.cancellation = (async () => {
+      await this.transition("cancelled");
+      if (options.audit !== false) {
+        await this.audit({
+          associationId: this.context.associationId,
+          runId: this.context.id,
+          actorType: "user",
+          actorId: options.actorId ?? "operator",
+          type: "run.cancelled",
+          inputRefs: [],
+          outputRef: options.reason ?? "operator stop",
+          costMicro: 0,
+        });
+      }
+    })();
+    return this.cancellation;
   }
 
   private async save(): Promise<void> {
@@ -189,7 +197,7 @@ export async function loadRunController(runId: string): Promise<RunController> {
     [runId],
   );
 
-  return new RunController({
+  const controller = new RunController({
     id: row.id,
     associationId: row.association_id,
     trigger: row.trigger,
@@ -211,4 +219,6 @@ export async function loadRunController(runId: string): Promise<RunController> {
       );
     },
   });
+  if (row.cancellation_requested) void controller.requestCancel({ audit: false }).catch(() => undefined);
+  return controller;
 }

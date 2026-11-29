@@ -31,6 +31,7 @@ export default defineConfig({
         STORAGE_DRIVER: "local",
         LOCAL_STORAGE_PATH: "./storage/local",
         DEMO_MODE: "1",
+        DEMO_VERIFY_DELAY_MS: "2500",
       },
     },
   ],

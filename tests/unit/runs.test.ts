@@ -53,8 +53,9 @@ describe("run controller", () => {
       },
     ]);
 
-    controller.requestCancel();
-    await expect(run).rejects.toBeInstanceOf(RunCancelledError);
+    const cancelled = expect(run).rejects.toBeInstanceOf(RunCancelledError);
+    await controller.requestCancel();
+    await cancelled;
     expect(laterRan).toBe(false);
     expect(controller.context.cancellationRequested).toBe(true);
   });

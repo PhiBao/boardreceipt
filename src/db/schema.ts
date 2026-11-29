@@ -25,6 +25,12 @@ export const associations = pgTable("associations", {
   createdAt,
 });
 
+export const associationControls = pgTable("association_controls", {
+  associationId: text("association_id").primaryKey().references(() => associations.id, { onDelete: "cascade" }),
+  inboxPaused: boolean("inbox_paused").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull(),
+});
+
 export const memberships = pgTable("memberships", {
   id: text("id").primaryKey(),
   associationId: text("association_id").notNull().references(() => associations.id, { onDelete: "cascade" }),
@@ -195,6 +201,9 @@ export const runs = pgTable("runs", {
   maxSteps: integer("max_steps").notNull().default(50),
   timeoutMs: integer("timeout_ms").notNull().default(90_000),
   cancellationRequested: boolean("cancellation_requested").notNull().default(false),
+  cancellationActor: text("cancellation_actor"),
+  cancellationReason: text("cancellation_reason"),
+  cancelledAt: timestamp("cancelled_at", { withTimezone: true, mode: "string" }),
   createdAt,
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull(),
 }, (table) => [index("runs_association_state_idx").on(table.associationId, table.state)]);

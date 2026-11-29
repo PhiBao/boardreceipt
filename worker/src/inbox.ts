@@ -9,6 +9,7 @@ import {
 import { runInvoicePipeline } from "@/core/pipeline/run-invoice";
 import { getStorageObject, listStorageObjects } from "@/storage";
 import { ensureRulesSeeded } from "./law-monitor";
+import { isAssociationInboxPaused } from "@/core/runs/cancel";
 
 export interface InboxCycleResult {
   discovered: number;
@@ -16,6 +17,7 @@ export interface InboxCycleResult {
   completed: number;
   failed: number;
   recovered: number;
+  pausedAssociations: number;
 }
 
 function mimeType(fileName: string): string {
@@ -54,13 +56,17 @@ async function ingestAssociationInbox(associationId: string, signal: AbortSignal
 }
 
 async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
-  const result: InboxCycleResult = { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0 };
+  const result: InboxCycleResult = { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0, pausedAssociations: 0 };
   if (input.signal.aborted) return result;
   await ensureRulesSeeded();
   result.recovered = await recoverStaleInboxItems();
   const associations = await database.query("SELECT id FROM associations ORDER BY id");
   for (const association of associations.rows) {
     if (input.signal.aborted) break;
+    if (await isAssociationInboxPaused(String(association.id))) {
+      result.pausedAssociations += 1;
+      continue;
+    }
     result.discovered += await ingestAssociationInbox(String(association.id), input.signal);
   }
 
@@ -68,6 +74,10 @@ async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: numbe
   result.claimed = items.length;
   for (const item of items) {
     if (input.signal.aborted) break;
+    if (await isAssociationInboxPaused(item.associationId)) {
+      await database.query("UPDATE inbox_items SET status='pending',claimed_at=NULL,updated_at=now() WHERE id=$1", [item.id]);
+      continue;
+    }
     try {
       const pipeline = await runInvoicePipeline({
         associationId: item.associationId,
@@ -78,8 +88,14 @@ async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: numbe
       await finishInboxItem({ id: item.id, status: pipeline.outcome === "review" && !pipeline.action ? "quarantined" : "completed" });
       result.completed += 1;
     } catch (error) {
-      await finishInboxItem({ id: item.id, status: "failed", error: error instanceof Error ? error.message : "Inbox run failed." });
-      result.failed += 1;
+      const run = await database.query("SELECT state FROM runs WHERE id=$1", [item.runId]);
+      const cancelled = run.rows[0]?.state === "cancelled";
+      await finishInboxItem({
+        id: item.id,
+        status: cancelled ? "cancelled" : "failed",
+        error: error instanceof Error ? error.message : "Inbox run failed.",
+      });
+      if (!cancelled) result.failed += 1;
     }
   }
   return result;
@@ -88,7 +104,7 @@ async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: numbe
 export async function runInboxCycle(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
   const lockKey = "boardreceipt-inbox-cycle";
   for (;;) {
-    if (input.signal.aborted) return { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0 };
+    if (input.signal.aborted) return { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0, pausedAssociations: 0 };
     const client = await database.connect();
     let acquired = false;
     try {

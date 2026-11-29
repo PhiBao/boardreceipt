@@ -5,6 +5,7 @@ import type { DecisionReceipt, RunContext } from "@/core/contracts";
 import { decide } from "@/core/decisions/decide";
 import { matchInvoice, type InvoiceMatch } from "@/core/matching/match-invoice";
 import { RunCancelledError } from "@/core/runs/controller";
+import { watchRunCancellation } from "@/core/runs/cancel";
 import { executeSandboxAction } from "@/connectors/sandbox/gateway";
 import { createPipelineController } from "./controller";
 import { normalizeDocument, observeInboxDocument, type NormalizedDocument } from "./normalize";
@@ -32,6 +33,7 @@ export async function runInvoicePipeline(input: {
   runId: string;
   inboxItem: InboxItem;
   signal?: AbortSignal;
+  verify?: typeof verifyPipelineEvidence;
 }): Promise<InvoicePipelineResult> {
   const run = await database.query("SELECT * FROM runs WHERE id=$1 AND association_id=$2", [input.runId, input.associationId]);
   const row = run.rows[0];
@@ -50,7 +52,8 @@ export async function runInvoicePipeline(input: {
     updatedAt: new Date(row.updated_at).toISOString(),
   };
   const controller = createPipelineController(context);
-  const onAbort = () => controller.requestCancel();
+  const stopWatchingCancellation = watchRunCancellation(controller);
+  const onAbort = () => { void controller.requestCancel().catch(() => undefined); };
   if (input.signal?.aborted) onAbort();
   else input.signal?.addEventListener("abort", onAbort, { once: true });
 
@@ -134,7 +137,7 @@ export async function runInvoicePipeline(input: {
             [invoice.vendorId, input.associationId],
           );
           if (!result.rows[0]) throw new Error("Vendor record is missing.");
-          const verified = await verifyPipelineEvidence({
+          const verified = await (input.verify ?? verifyPipelineEvidence)({
             associationId: input.associationId,
             runId: input.runId,
             vendorId: invoice.vendorId,
@@ -179,6 +182,7 @@ export async function runInvoicePipeline(input: {
     if (error instanceof RunCancelledError) throw error;
     throw error;
   } finally {
+    stopWatchingCancellation();
     input.signal?.removeEventListener("abort", onAbort);
   }
 }

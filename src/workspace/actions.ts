@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { database } from "@/db/client";
-import { appendAuditEvent } from "@/core/audit/log";
+import { requestAssociationStop, requestRunCancellation, resumeAssociationInbox } from "@/core/runs/cancel";
 import { getRunSnapshot } from "@/core/runs/events";
 import type { RunSnapshot } from "@/core/runs/monitor";
 import { enqueueDemoInbox } from "@/core/demo/enqueue";
@@ -53,20 +53,32 @@ export async function triggerRun(formData?: FormData): Promise<string> {
 export async function stopRun(runId: string): Promise<void> {
   const ctx = await workspaceContext();
   assertRole(ctx.role, "treasurer");
-  const result = await database.query(
-    "UPDATE runs SET cancellation_requested=true, state='cancelled', updated_at=now() WHERE id=$1 AND association_id=$2 AND state NOT IN ('completed','held','review','cancelled','failed') RETURNING id",
-    [runId, ctx.associationId],
-  );
-  if (!result.rows[0]) throw new Error("Run cannot be stopped.");
-  await appendAuditEvent({
+  const summary = await requestRunCancellation({
     associationId: ctx.associationId,
     runId,
-    actorType: "user",
     actorId: ctx.userId,
-    type: "run.cancelled",
-    inputRefs: [],
-    costMicro: 0,
+    reason: "workspace STOP",
   });
+  if (!summary) throw new Error("Run cannot be stopped.");
+  revalidatePath("/workspace");
+}
+
+export async function stopEverything(): Promise<number> {
+  const ctx = await workspaceContext();
+  assertRole(ctx.role, "treasurer");
+  const summaries = await requestAssociationStop({
+    associationId: ctx.associationId,
+    actorId: ctx.userId,
+    reason: "workspace Stop everything",
+  });
+  revalidatePath("/workspace");
+  return summaries.length;
+}
+
+export async function resumeInbox(): Promise<void> {
+  const ctx = await workspaceContext();
+  assertRole(ctx.role, "treasurer");
+  await resumeAssociationInbox({ associationId: ctx.associationId, actorId: ctx.userId });
   revalidatePath("/workspace");
 }
 
