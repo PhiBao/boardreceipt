@@ -3,10 +3,13 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
+import { withToolAudit } from "@/core/audit/tools";
 import { floridaRules, section720303, section7203055 } from "@/core/rules";
 import { isSection720303SnapshotCurrent } from "@/core/rules/florida-720-303";
 import { isSection7203055SnapshotCurrent } from "@/core/rules/florida-720-3055";
 import { verifyVendor } from "@/core/vendors/verify";
+import { enrichVendorDomain, searchVendorEvidence } from "@/connectors/treg/vendor";
+import { captureFloridaPublicRecord } from "@/connectors/solari/public-record";
 
 export interface PipelineVerificationResult {
   ok: boolean;
@@ -20,7 +23,7 @@ async function replayReceipt(input: {
   provider: "treg" | "solari";
   callId: string;
   metadata: Record<string, unknown>;
-}): Promise<void> {
+}): Promise<string> {
   await database.query(
     `INSERT INTO connector_receipts (id,association_id,run_id,provider,call_id,cost_micro,status,occurred_at,metadata)
      VALUES ($1,$2,$3,$4,$5,0,'failure',now(),$6)`,
@@ -32,6 +35,7 @@ async function replayReceipt(input: {
       ...input.metadata,
     })],
   );
+  return input.callId;
 }
 
 async function replayVendorVerification(input: {
@@ -40,23 +44,46 @@ async function replayVendorVerification(input: {
   vendorId: string;
   legalName: string;
   required: boolean;
+  signal?: AbortSignal;
 }): Promise<PipelineVerificationResult> {
   const root = process.cwd();
   const treg = JSON.parse(await readFile(path.join(root, "docs", "spikes", "treg.json"), "utf8"));
   const solari = JSON.parse(await readFile(path.join(root, "docs", "spikes", "solari.json"), "utf8"));
-  await replayReceipt({
+  await withToolAudit({
     associationId: input.associationId,
     runId: input.runId,
-    provider: "treg",
-    callId: treg.company.receipt.callId,
-    metadata: { source: "docs/spikes/treg.json", originalVerifiedAt: treg.verifiedAt, originalDomain: treg.company.summary.domain },
+    tool: "replay.treg",
+    args: { provider: "treg" },
+    signal: input.signal,
+    mode: "replay",
+    work: async () => {
+      const receiptId = await replayReceipt({
+        associationId: input.associationId,
+        runId: input.runId,
+        provider: "treg",
+        callId: treg.company.receipt.callId,
+        metadata: { source: "docs/spikes/treg.json", originalVerifiedAt: treg.verifiedAt, originalDomain: treg.company.summary.domain },
+      });
+      return { receiptId, costMicro: 0, costStatus: "not-applicable" as const, summary: "Historical Treg receipt replayed; no new call or vendor match claimed.", mode: "replay" as const };
+    },
   });
-  await replayReceipt({
+  await withToolAudit({
     associationId: input.associationId,
     runId: input.runId,
-    provider: "solari",
-    callId: solari.capture.sessionId,
-    metadata: { source: "docs/spikes/solari.json", originalVerifiedAt: solari.verifiedAt, originalUrl: solari.capture.url },
+    tool: "replay.solari",
+    args: { provider: "solari" },
+    signal: input.signal,
+    mode: "replay",
+    work: async () => {
+      const receiptId = await replayReceipt({
+        associationId: input.associationId,
+        runId: input.runId,
+        provider: "solari",
+        callId: solari.capture.sessionId,
+        metadata: { source: "docs/spikes/solari.json", originalVerifiedAt: solari.verifiedAt, originalUrl: solari.capture.url },
+      });
+      return { receiptId, costMicro: 0, costStatus: "not-applicable" as const, summary: "Historical Solari receipt replayed; no new browser session claimed.", mode: "replay" as const };
+    },
   });
   await database.query(
     `UPDATE vendors SET verification_mode='replay',verification_status='incomplete',license_status='unknown'
@@ -139,7 +166,23 @@ export async function verifyPipelineEvidence(input: {
     }
   }
   input.signal?.throwIfAborted();
-  const statute = await statuteCurrentness(input);
+  const statute = await withToolAudit({
+    associationId: input.associationId,
+    runId: input.runId,
+    tool: "rule-snapshot",
+    args: { jurisdiction: "FL" },
+    signal: input.signal,
+    work: async () => {
+      const result = await statuteCurrentness(input);
+      return {
+        ...result,
+        costMicro: 0,
+        costStatus: "not-applicable" as const,
+        summary: result.ok ? "Florida rule snapshots are current." : "Florida rule snapshots require review.",
+        mode: "live" as const,
+      };
+    },
+  });
   const vendor = await database.query(
     "SELECT last_verified_at,verification_status FROM vendors WHERE id=$1 AND association_id=$2",
     [input.vendorId, input.associationId],
@@ -160,6 +203,7 @@ export async function verifyPipelineEvidence(input: {
       vendorId: input.vendorId,
       legalName: input.legalName,
       required: !demo,
+      signal: input.signal,
     });
     return { ok: replay.ok && statute.ok, mode: "replay", missing: [...replay.missing, ...statute.missing] };
   }
@@ -173,6 +217,64 @@ export async function verifyPipelineEvidence(input: {
     legalName: input.legalName,
     domain: input.domain,
     signal: input.signal,
+    dependencies: {
+      enrich: async (domain, options) => withToolAudit({
+        associationId: input.associationId,
+        runId: input.runId,
+        tool: "treg.companyenrich",
+        args: { domain, endpoint: "companyenrich.companies.enrich" },
+        signal: options?.signal ?? input.signal,
+        mode: "live",
+        work: async () => {
+          const result = await enrichVendorDomain(domain, options);
+          return {
+            ...result,
+            receiptId: result.receipt?.callId,
+            costMicro: result.receipt?.costMicro,
+            costStatus: result.receipt?.costMicro === undefined ? "unknown" as const : "known" as const,
+            summary: result.found ? "Treg company enrichment matched the vendor domain." : "Treg company enrichment did not match the vendor domain.",
+            mode: "live" as const,
+          };
+        },
+      }),
+      search: async (query, options) => withToolAudit({
+        associationId: input.associationId,
+        runId: input.runId,
+        tool: "treg.web.search",
+        args: { endpoint: "treg.web.search" },
+        signal: options?.signal ?? input.signal,
+        mode: "live",
+        work: async () => {
+          const result = await searchVendorEvidence(query, options);
+          return {
+            ...result,
+            receiptId: result.receipt?.callId,
+            costMicro: result.receipt?.costMicro,
+            costStatus: result.receipt?.costMicro === undefined ? "unknown" as const : "known" as const,
+            summary: `Treg public search returned ${result.results.length} results.`,
+            mode: "live" as const,
+          };
+        },
+      }),
+      browse: async (_vendorName, signal) => withToolAudit({
+        associationId: input.associationId,
+        runId: input.runId,
+        tool: "solari.public-record",
+        args: { provider: "solari" },
+        signal: signal ?? input.signal,
+        mode: "live",
+        work: async () => {
+          const result = await captureFloridaPublicRecord(_vendorName, signal ?? input.signal);
+          return {
+            ...result,
+            receiptId: result.sessionId,
+            costStatus: "unknown" as const,
+            summary: result.released ? "Solari public-record session captured and released." : "Solari public-record session did not release.",
+            mode: "live" as const,
+          };
+        },
+      }),
+    },
   });
   return {
     ok: verified.status === "complete" && statute.ok,

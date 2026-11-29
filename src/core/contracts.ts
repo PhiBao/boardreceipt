@@ -214,6 +214,7 @@ export const auditEventSchema = z.object({
   tool: z.string().optional(),
   outputRef: z.string().optional(),
   costMicro: z.number().int().nonnegative(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
   previousHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   hash: z.string().regex(/^[a-f0-9]{64}$/),
 }).strict();

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T16:01:38.060Z",
+  "run": {
+    "id": "demo-kill-af665bd8-ef8d-4b87-bce8-40435c624c2a",
+    "associationId": "cedar-trace-hoa",
+    "trigger": "demo-kill",
+    "state": "cancelled",
+    "costMicro": 0,
+    "steps": 1,
+    "maxSteps": 50,
+    "timeoutMs": 10000,
+    "cancellationRequested": true,
+    "createdAt": "2026-11-29T16:01:37.362Z",
+    "updatedAt": "2026-11-29T16:01:37.425Z"
+  },
+  "documents": [],
+  "extractedFacts": [],
+  "toolReceipts": [],
+  "decisions": [
+    {
+      "id": "b18457cd-a63e-47f7-854b-71df23463493",
+      "run_id": "demo-kill-af665bd8-ef8d-4b87-bce8-40435c624c2a",
+      "invoice_id": "invoice-71ef7e26-5b59-448b-8b2f-8adb98a767bd",
+      "outcome": "release",
+      "reason": "All required checks passed.",
+      "evidence_links": [
+        {
+          "id": "contract:clause-675e9622-4ff4-4d87-850a-6de09a4298b0",
+          "note": "Contract clause: Emergency tree removal requires prior board approval.",
+          "source": {
+            "kind": "line",
+            "quote": "Emergency tree removal requires prior board approval.",
+            "locator": "text",
+            "documentId": "e79ec6d2-afb3-4683-a50a-1deedda14cab"
+          },
+          "relation": "supports"
+        },
+        {
+          "id": "contract:clause-814cf936-6dc9-4916-93d6-065e0e01d502",
+          "note": "Contract clause: (both fi ctional) E ff ective: January 1, 2026 Monthly landscaping is included in the signed scope.",
+          "source": {
+            "kind": "line",
+            "quote": "(both fi ctional) E ff ective: January 1, 2026 Monthly landscaping is included in the signed scope.",
+            "locator": "text",
+            "documentId": "e79ec6d2-afb3-4683-a50a-1deedda14cab"
+          },
+          "relation": "supports"
+        },
+        {
+          "id": "contract:clause-b6aa1c40-df2b-451b-8fe0-ffa44dda6919",
+          "note": "Contract clause: Annual value: $2,400.00",
+          "source": {
+            "kind": "line",
+            "quote": "Annual value: $2,400.00",
+            "locator": "text",
+            "documentId": "e79ec6d2-afb3-4683-a50a-1deedda14cab"
+          },
+          "relation": "supports"
+        },
+        {
+          "id": "contract:clause-c0bc7e07-3659-4200-929b-46968491ea2a",
+          "note": "Contract clause: Competitive bids are exempt for this agreement under the documented emergency-service exception.",
+          "source": {
+            "kind": "line",
+            "quote": "Competitive bids are exempt for this agreement under the documented emergency-service exception.",
+            "locator": "text",
+            "documentId": "e79ec6d2-afb3-4683-a50a-1deedda14cab"
+          },
+          "relation": "supports"
+        },
+        {
+          "id": "bid:bid-b52e411c-3f25-480f-a20c-ebe251d64b12",
+          "note": "Accepted bid: 2026 Landscaping",
+          "source": {
+            "kind": "line",
+            "quote": "Project: 2026 Landscaping Vendor:",
+            "locator": "text",
+            "documentId": "e7ef11e0-761d-40ee-868c-3dba964a6898"
+          },
+          "relation": "supports"
+        },
+        {
+          "id": "approval:approval-bc8720c3-7949-4336-8215-041fc1facc80",
+          "note": "The board approved invoice INV-1042 for monthly landscaping in the amount of $200.00.",
+          "source": {
+            "kind": "line",
+            "quote": "Meeting date: November 1, 2026",
+            "locator": "text",
+            "documentId": "d1a26049-49e6-49ce-8fcb-202c8e6c2f51"
+          },
+          "relation": "approves"
+        },
+        {
+          "id": "florida.720.3055.written_contract:e79ec6d2-afb3-4683-a50a-1deedda14cab:text",
+          "ruleId": "florida.720.3055.written_contract",
+          "source": {
+            "kind": "line",
+            "quote": "(both fi ctional) E ff ective: January 1, 2026 Monthly landscaping is included in the signed scope.",
+            "locator": "text",
+            "documentId": "e79ec6d2-afb3-4683-a50a-1deedda14cab"
+          },
+          "relation": "supports",
+          "ruleVersion": "2026-720.3055"
+        },
+        {
+          "id": "florida.720.3055.competitive_bids:e79ec6d2-afb3-4683-a50a-1deedda14cab:text",
+          "ruleId": "florida.720.3055.competitive_bids",
+          "source": {
+            "kind": "line",
+            "quote": "Competitive bids are exempt for this agreement under the documented emergency-service exception.",
+            "locator": "text",
+            "documentId": "e79ec6d2-afb3-4683-a50a-1deedda14cab"
+          },
+          "relation": "requires",
+          "ruleVersion": "2026-720.3055"
+        },
+        {
+          "id": "florida.720.303.meeting_vote_record:d1a26049-49e6-49ce-8fcb-202c8e6c2f51:text",
+          "ruleId": "florida.720.303.meeting_vote_record",
+          "source": {
+            "kind": "line",
+            "quote": "Meeting date: November 1, 2026",
+            "locator": "text",
+            "documentId": "d1a26049-49e6-49ce-8fcb-202c8e6c2f51"
+          },
+          "relation": "approves",
+          "ruleVersion": "2026-720.303"
+        }
+      ],
+      "rule_versions": [
+        "2026-720.3055",
+        "2026-720.303"
+      ],
+      "missing_artifacts": [],
+      "permitted_next_action": "approve_for_payment",
+      "created_at": "2026-11-29T16:01:37.362Z"
+    }
+  ],
+  "sandboxActions": [
+    {
+      "id": "e0a5424a-2e31-4808-80d4-3a62716b838a",
+      "run_id": "demo-kill-af665bd8-ef8d-4b87-bce8-40435c624c2a",
+      "decision_id": "b18457cd-a63e-47f7-854b-71df23463493",
+      "type": "approve_for_payment",
+      "idempotency_key": "demo-kill-af665bd8-ef8d-4b87-bce8-40435c624c2a:b18457cd-a63e-47f7-854b-71df23463493:approve_for_payment",
+      "status": "cancelled",
+      "before_state": {
+        "status": "approved_for_payment",
+        "invoiceId": "invoice-71ef7e26-5b59-448b-8b2f-8adb98a767bd"
+      },
+      "after_state": null,
+      "created_at": "2026-11-29T16:01:37.387Z"
+    }
+  ],
+  "auditEvents": [
+    {
+      "id": "4c220e80-505e-44cc-8a95-20a9cba17392",
+      "type": "sandbox.action.cancelled",
+      "occurred_at": "2026-11-29T16:01:37.431Z",
+      "actor_type": "agent",
+      "actor_id": "boardreceipt",
+      "input_refs": [
+        "b18457cd-a63e-47f7-854b-71df23463493"
+      ],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "e0a5424a-2e31-4808-80d4-3a62716b838a",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "c0f92d47e1f7ba5b32ff9bf08d6c74ab2d12668a22607efeeb60145411af3a1c",
+      "hash": "fabacad00674ba97e350aaae60f1c840941273b6a98f6dab53794ae35166655a"
+    },
+    {
+      "id": "75aff2b3-f5ef-4bcd-94b1-05966114e633",
+      "type": "run.cancelled",
+      "occurred_at": "2026-11-29T16:01:37.437Z",
+      "actor_type": "user",
+      "actor_id": "operator",
+      "input_refs": [],
+      "decision_id": null,
+      "tool": null,
+      "output_ref": "operator stop",
+      "cost_micro": "0",
+      "metadata": {},
+      "previous_hash": "fabacad00674ba97e350aaae60f1c840941273b6a98f6dab53794ae35166655a",
+      "hash": "3ec7ee0003b98196f9ebc9c459e1366a8386ffe4bd596172a5cc6371ab37fd5f"
+    }
+  ],
+  "costSummary": {
+    "runCostMicro": 0,
+    "knownToolCostMicro": 0,
+    "totalKnownCostMicro": 0,
+    "unknownCostCalls": 0,
+    "note": "Provider usage without an approved rate card is exported as unknown cost, never fabricated zero."
+  },
+  "auditChain": {
+    "scope": "association",
+    "verification": {
+      "associationId": "cedar-trace-hoa",
+      "valid": true,
+      "count": 4340
+    }
+  }
+}

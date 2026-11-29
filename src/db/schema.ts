@@ -269,6 +269,7 @@ export const auditEvents = pgTable("audit_events", {
   tool: text("tool"),
   outputRef: text("output_ref"),
   costMicro: bigint("cost_micro", { mode: "number" }).notNull().default(0),
+  metadata: jsonb("metadata").notNull().default({}),
   previousHash: text("previous_hash"),
   hash: text("hash").notNull(),
   createdAt,

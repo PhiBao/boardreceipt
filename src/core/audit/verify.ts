@@ -37,7 +37,7 @@ export function verifyEventSequence(events: AuditEvent[]): AuditVerification {
 export async function verifyAuditChain(associationId: string): Promise<AuditVerification> {
   const result = await database.query(
     `SELECT id, association_id, run_id, actor_type, actor_id, type, occurred_at,
-            input_refs, decision_id, tool, output_ref, cost_micro, previous_hash, hash
+            input_refs, decision_id, tool, output_ref, cost_micro, metadata, previous_hash, hash
      FROM audit_events
      WHERE association_id = $1
      ORDER BY occurred_at ASC, id ASC`,
@@ -57,6 +57,7 @@ export async function verifyAuditChain(associationId: string): Promise<AuditVeri
     tool: row.tool ?? undefined,
     outputRef: row.output_ref ?? undefined,
     costMicro: Number(row.cost_micro),
+    metadata: row.metadata && Object.keys(row.metadata).length > 0 ? row.metadata : undefined,
     previousHash: row.previous_hash ?? undefined,
     hash: row.hash,
   }));

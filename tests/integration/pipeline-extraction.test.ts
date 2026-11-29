@@ -6,6 +6,7 @@ import { database } from "@/db/client";
 import { migrateDatabase } from "@/db/migrate";
 import { enqueueInboxDocument } from "@/core/inbox/store";
 import { runInboxCycle } from "../../worker/src/inbox";
+import { exportRunTrace } from "@/core/trace/export";
 
 const associationId = `pipeline-extraction-${randomUUID().slice(0, 8)}`;
 const fixtureDirectory = path.join(process.cwd(), "fixtures", "demo");
@@ -64,6 +65,27 @@ describe("document-driven normalization", () => {
       [associationId],
     );
     expect(invalidAnchors.rows[0].count).toBe(0);
+  });
+
+  it("exports one trace with document hashes, facts, tool calls, decision, and action", async () => {
+    const inbox = await database.query(
+      "SELECT run_id FROM inbox_items WHERE association_id=$1 AND file_name='invoice-a.pdf'",
+      [associationId],
+    );
+    const trace = await exportRunTrace({ associationId, runId: inbox.rows[0].run_id });
+    expect(trace.documents).toHaveLength(1);
+    expect(trace.documents[0].sha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(trace.extractedFacts.length).toBeGreaterThan(0);
+    expect(trace.auditEvents.some((event) => event.type === "tool.called")).toBe(true);
+    expect(trace.auditEvents.some((event) => event.type === "tool.returned")).toBe(true);
+    const toolNames = trace.auditEvents.filter((event) => event.type === "tool.called").map((event) => event.tool);
+    expect(toolNames).toEqual(expect.arrayContaining(["demo.classify", "demo.extract", "rule-snapshot", "replay.treg", "replay.solari", "sandbox.action"]));
+    const classifyCall = trace.auditEvents.find((event) => event.type === "tool.called" && event.tool === "demo.classify");
+    expect(classifyCall).toBeDefined();
+    expect(classifyCall!.metadata.args).not.toHaveProperty("text");
+    expect(classifyCall?.metadata.args).not.toHaveProperty("prompt");
+    expect(trace.decisions).toHaveLength(1);
+    expect(trace.sandboxActions).toHaveLength(1);
   });
 
   it("changes extracted records when the source text changes", async () => {

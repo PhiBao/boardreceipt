@@ -4,6 +4,7 @@ import { decisionReceiptDigest } from "@/core/decisions/receipt";
 import { DecisionPanel } from "@/ui/decision-panel";
 import { DecisionReceiptView } from "@/ui/decision-receipt";
 import { WorkspaceLive } from "@/ui/workspace-live";
+import { RunStatus } from "@/ui/run-status";
 
 function money(cents: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
@@ -62,7 +63,11 @@ export default async function RunPage({ params }: { params: Promise<{ id: string
             sources={view.sources}
           />
         </div>
-        <DecisionPanel receipt={view.receipt} action={view.action} />
+        <div className="space-y-6">
+          <RunStatus snapshot={view.snapshot} />
+          <a href={`/workspace/runs/${id}/trace`} className="inline-block text-xs font-semibold underline underline-offset-4">Download full trace</a>
+          <DecisionPanel receipt={view.receipt} action={view.action} />
+        </div>
       </div>
     </main>
   );

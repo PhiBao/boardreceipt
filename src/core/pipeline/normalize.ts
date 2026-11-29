@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { database } from "@/db/client";
 import { appendAuditEvent } from "@/core/audit/log";
+import { withToolAudit } from "@/core/audit/tools";
 import type { EvidenceDocument, ExtractedFact, SourceAnchor } from "@/core/contracts";
 import { classifyDocument } from "@/ai/classify";
 import { demoExtract } from "@/ai/demo-extractor";
@@ -258,7 +259,26 @@ export async function observeInboxDocument(input: {
     document = intake.document;
   }
 
-  const classified = await classifyDocument({ fileName: document.fileName, text: document.text ?? "", signal: input.signal });
+  const classified = await withToolAudit({
+    associationId: input.associationId,
+    runId: input.runId,
+    tool: process.env.DEMO_MODE === "1" ? "demo.classify" : "tokenfactory.classify",
+    mode: process.env.DEMO_MODE === "1" ? "demo" : "live",
+    args: { documentId: document.id, fileName: document.fileName },
+    signal: input.signal,
+    work: async () => {
+      const result = await classifyDocument({ fileName: document.fileName, text: document.text ?? "", signal: input.signal });
+      return {
+        ...result,
+        receiptId: result.receipt?.requestId,
+        model: result.receipt?.model,
+        usage: result.receipt?.usage,
+        costStatus: result.receipt ? "unknown" as const : "not-applicable" as const,
+        summary: `Classified ${result.classification.kind}; HOA relevant=${result.classification.hoaRelevant}.`,
+        mode: result.receipt ? "live" as const : "demo" as const,
+      };
+    },
+  });
   document = { ...document, kind: classified.classification.kind };
   await database.query(
     `INSERT INTO documents (id,association_id,kind,file_name,mime_type,sha256,storage_key,received_at,source_url,text)
@@ -290,20 +310,43 @@ export async function normalizeDocument(input: {
   signal?: AbortSignal;
 }): Promise<{ ok: true } | { ok: false; missing: string[] }> {
   if (!input.document.text) return { ok: false, missing: ["parsed document text"] };
-  let facts: ExtractedFact[];
-  let receipt: ExtractionReceipt | undefined;
-  if (process.env.DEMO_MODE === "1") {
-    facts = demoExtract(input.document.id, input.document.text, input.document.kind);
-  } else {
-    const extracted = await extractDocumentFactsWithReceipt({
-      documentId: input.document.id,
-      text: input.document.text,
-      documentType: input.document.kind,
-      signal: input.signal,
-    });
-    facts = extracted.facts;
-    receipt = extracted.receipt;
-  }
+  const extracted = await withToolAudit({
+    associationId: input.associationId,
+    runId: input.runId,
+    tool: process.env.DEMO_MODE === "1" ? "demo.extract" : "tokenfactory.extract",
+    mode: process.env.DEMO_MODE === "1" ? "demo" : "live",
+    args: { documentId: input.document.id, documentType: input.document.kind },
+    signal: input.signal,
+    work: async () => {
+      if (process.env.DEMO_MODE === "1") {
+        const facts = demoExtract(input.document.id, input.document.text ?? "", input.document.kind);
+        return {
+          facts,
+          costStatus: "not-applicable" as const,
+          summary: `Deterministic demo extraction returned ${facts.length} facts.`,
+          mode: "demo" as const,
+        };
+      }
+      const result = await extractDocumentFactsWithReceipt({
+        documentId: input.document.id,
+        text: input.document.text ?? "",
+        documentType: input.document.kind,
+        signal: input.signal,
+      });
+      return {
+        facts: result.facts,
+        receipt: result.receipt,
+        receiptId: result.receipt.requestId,
+        model: result.receipt.model,
+        usage: result.receipt.usage,
+        costStatus: "unknown" as const,
+        summary: `Live extraction returned ${result.facts.length} facts and ${result.receipt.usage.totalTokens} tokens.`,
+        mode: "live" as const,
+      };
+    },
+  });
+  const facts: ExtractedFact[] = extracted.facts;
+  const receipt: ExtractionReceipt | undefined = extracted.receipt;
   if (facts.length === 0) return { ok: false, missing: ["structured facts"] };
   const persisted = await persistFactsAndRecords({ associationId: input.associationId, document: input.document, facts });
   if (receipt) await storeExtractionReceipt({ associationId: input.associationId, runId: input.runId, receipt });

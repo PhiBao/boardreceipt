@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { RunSnapshot } from "@/core/runs/monitor";
-import { pollRun } from "@/core/runs/monitor";
+import { countUnknownCostCalls, pollRun } from "@/core/runs/monitor";
+import { redactToolArgs } from "@/core/audit/tools";
 
 function snapshot(state: RunSnapshot["run"]["state"]): RunSnapshot {
   return {
@@ -18,8 +19,48 @@ function snapshot(state: RunSnapshot["run"]["state"]): RunSnapshot {
       updatedAt: "2026-11-28T00:00:00Z",
     },
     recentEvents: [],
+    unknownCostCalls: 0,
   };
 }
+
+describe("tool trace safety", () => {
+  it("records allowlisted arguments and redacts prompts, text, names, and queries", () => {
+    const redacted = redactToolArgs({
+      documentId: "doc-1",
+      domain: "vendor.example",
+      prompt: "secret prompt",
+      text: "document body",
+      legalName: "Fictional Vendor",
+      query: "private search",
+      nested: { token: "secret" },
+    });
+    expect(redacted).toEqual({
+      documentId: "doc-1",
+      domain: "vendor.example",
+      prompt: "[redacted]",
+      text: "[redacted]",
+      legalName: "[redacted]",
+      query: "[redacted]",
+      nested: "[redacted]",
+    });
+  });
+
+  it("counts only returned tool calls whose provider cost is unknown", () => {
+    const base: RunSnapshot["recentEvents"][number] = {
+      id: "event",
+      type: "tool.returned",
+      occurredAt: "2026-11-29T00:00:00Z",
+      actorType: "agent",
+      actorId: "boardreceipt",
+      costMicro: 0,
+    };
+    expect(countUnknownCostCalls([
+      { ...base, metadata: { costStatus: "unknown" } },
+      { ...base, id: "known", metadata: { costStatus: "known" } },
+      { ...base, id: "called", type: "tool.called", metadata: { costStatus: "unknown" } },
+    ])).toBe(1);
+  });
+});
 
 describe("run monitoring", () => {
   it("polls until a terminal state", async () => {

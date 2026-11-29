@@ -11,6 +11,7 @@ const { mkdir, readFile, writeFile } = await import("node:fs/promises");
 const path = await import("node:path");
 const { database } = await import("../src/db/client.ts");
 const { runDemo } = await import("../src/core/demo/run.ts");
+const { exportRunTrace } = await import("../src/core/trace/export.ts");
 
 const result = await runDemo();
 if (result.durationMs >= 90_000) throw new Error(`Demo exceeded 90 seconds: ${result.durationMs}ms`);
@@ -38,6 +39,9 @@ for (const runId of [result.mainRunId, result.killRunId]) {
   })).join("\n")}\n`);
 }
 
+const fullTrace = await exportRunTrace({ associationId: result.associationId, runId: result.mainRunId });
+await writeFile(path.join(traceDirectory, `${result.mainRunId}.full.json`), `${JSON.stringify(fullTrace, null, 2)}\n`);
+
 const rehearsal = [
   "# Demo rehearsal", "",
   `- Mode: DEMO_MODE (labeled deterministic extraction fixtures)`,
@@ -59,8 +63,8 @@ const rehearsalPath = path.join(process.cwd(), "docs", "REHEARSAL.md");
 let productionAppendix = "";
 try {
   const previous = await readFile(rehearsalPath, "utf8");
-  const productionMarker = "## Production rehearsal";
-  const productionIndex = previous.indexOf(productionMarker);
+  const productionMatch = previous.match(/^## .*production rehearsal.*$/mi);
+  const productionIndex = productionMatch?.index ?? -1;
   if (productionIndex >= 0) productionAppendix = `\n${previous.slice(productionIndex)}`;
 } catch {
   // The first local rehearsal has no production appendix yet.

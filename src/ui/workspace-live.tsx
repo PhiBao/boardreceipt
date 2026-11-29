@@ -19,6 +19,9 @@ export function WorkspaceLive({ runId }: { runId: string }) {
       </div>
       {error ? <p role="alert" className="text-sm text-[var(--hold)]">{error}</p> : null}
       <RunStatus snapshot={snapshot} />
+      <a href={`/workspace/runs/${runId}/trace`} className="mt-3 inline-block text-xs font-semibold underline underline-offset-4">
+        Download full trace
+      </a>
     </section>
   );
 }

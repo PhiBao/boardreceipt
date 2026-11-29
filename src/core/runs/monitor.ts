@@ -8,15 +8,27 @@ export interface RunSnapshot {
     type: string;
     occurredAt: string;
     actorType: string;
+    actorId: string;
+    tool?: string;
     outputRef?: string;
     costMicro: number;
+    metadata?: Record<string, unknown>;
   }[];
+  unknownCostCalls: number;
   decision?: {
     id: string;
     outcome: string;
     reason: string;
+    ruleVersions: string[];
     permittedNextAction: string;
   };
+}
+
+export function countUnknownCostCalls(events: RunSnapshot["recentEvents"]): number {
+  return events.filter((event) =>
+    event.type === "tool.returned" &&
+    event.metadata?.costStatus === "unknown"
+  ).length;
 }
 
 export async function pollRun(input: {

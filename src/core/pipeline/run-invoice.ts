@@ -7,6 +7,8 @@ import { matchInvoice, type InvoiceMatch } from "@/core/matching/match-invoice";
 import { RunCancelledError } from "@/core/runs/controller";
 import { watchRunCancellation } from "@/core/runs/cancel";
 import { executeSandboxAction } from "@/connectors/sandbox/gateway";
+import { appendAuditEvent } from "@/core/audit/log";
+import { withToolAudit } from "@/core/audit/tools";
 import { createPipelineController } from "./controller";
 import { normalizeDocument, observeInboxDocument, type NormalizedDocument } from "./normalize";
 import { loadAssociationRecords } from "./records";
@@ -61,12 +63,12 @@ export async function runInvoicePipeline(input: {
     let normalized: NormalizedDocument | undefined;
     await controller.run([{
       name: "observe", state: "observe", next: "normalize",
-      handler: async () => {
+      handler: async (signal) => {
         normalized = await observeInboxDocument({
           associationId: input.associationId,
           runId: input.runId,
           inboxItem: input.inboxItem,
-          signal: input.signal,
+          signal,
         });
       },
     }], { complete: false });
@@ -81,13 +83,13 @@ export async function runInvoicePipeline(input: {
     let missing: string[] = [];
     await controller.run([{
       name: "normalize", state: "normalize", next: "match",
-      handler: async () => {
+      handler: async (signal) => {
         if (documentKind === "other") return;
         const result = await normalizeDocument({
           associationId: input.associationId,
           runId: input.runId,
           document: observed.document,
-          signal: input.signal,
+          signal,
         });
         if (!result.ok) missing = result.missing;
       },
@@ -159,6 +161,24 @@ export async function runInvoicePipeline(input: {
         if (!match) throw new Error("Match result is missing.");
         receipt = decide({ decisionId: randomUUID(), runId: input.runId, match, createdAt: new Date().toISOString() });
         await persistDecision(receipt);
+        await appendAuditEvent({
+          associationId: input.associationId,
+          runId: input.runId,
+          actorType: "agent",
+          actorId: "boardreceipt",
+          type: "decision.recorded",
+          inputRefs: [receipt.invoiceId],
+          decisionId: receipt.id,
+          outputRef: receipt.id,
+          costMicro: 0,
+          metadata: {
+            outcome: receipt.outcome,
+            reason: receipt.reason,
+            ruleVersions: receipt.ruleVersions,
+            missingArtifacts: receipt.missingArtifacts,
+            permittedNextAction: receipt.permittedNextAction,
+          },
+        });
       },
     }], { complete: false });
     if (!receipt) throw new Error("Decision receipt was not produced.");
@@ -171,7 +191,25 @@ export async function runInvoicePipeline(input: {
         name: "act", state: "act", next: "record",
         handler: async (signal) => {
           if (!receipt) throw new Error("Decision receipt is missing.");
-          await executeSandboxAction(input.runId, receipt, signal);
+          const decision = receipt;
+          await withToolAudit({
+            associationId: input.associationId,
+            runId: input.runId,
+            tool: "sandbox.action",
+            args: { decisionId: decision.id, invoiceId: decision.invoiceId },
+            signal,
+            mode: "live",
+            work: async () => {
+              const action = await executeSandboxAction(input.runId, decision, signal);
+              return {
+                receiptId: action.id,
+                costMicro: 0,
+                costStatus: "not-applicable" as const,
+                summary: `Sandbox action ${action.type} finished with status ${action.status}.`,
+                mode: "live" as const,
+              };
+            },
+          });
         },
       },
       { name: "record", state: "record", next: "completed", handler: async () => undefined },
