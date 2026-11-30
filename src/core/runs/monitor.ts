@@ -36,13 +36,23 @@ export async function pollRun(input: {
   load: (runId: string) => Promise<RunSnapshot>;
   onUpdate: (snapshot: RunSnapshot) => void;
   intervalMs?: number;
+  maxConsecutiveErrors?: number;
   signal: AbortSignal;
 }): Promise<void> {
   const interval = input.intervalMs ?? 1_000;
+  const maxConsecutiveErrors = input.maxConsecutiveErrors ?? 5;
+  let consecutiveErrors = 0;
   while (!input.signal.aborted) {
-    const snapshot = await input.load(input.runId);
-    input.onUpdate(snapshot);
-    if (isTerminal(snapshot.run.state)) return;
+    try {
+      const snapshot = await input.load(input.runId);
+      consecutiveErrors = 0;
+      input.onUpdate(snapshot);
+      if (isTerminal(snapshot.run.state)) return;
+    } catch (error) {
+      if (input.signal.aborted) return;
+      consecutiveErrors += 1;
+      if (consecutiveErrors >= maxConsecutiveErrors) throw error;
+    }
     await new Promise<void>((resolve) => {
       const timer = setTimeout(resolve, interval);
       input.signal.addEventListener("abort", () => {

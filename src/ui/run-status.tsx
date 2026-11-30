@@ -34,7 +34,7 @@ export function RunStatus({ snapshot }: { snapshot: RunSnapshot | null }) {
                   <span>
                     <span className="font-mono">{event.type}</span>
                     {event.tool ? <span className="text-[var(--ink-soft)]"> · {event.tool}</span> : null}
-                    {summary ? <span className="mt-1 block text-[var(--ink-soft)]">{summary}</span> : null}
+                    {summary ? <span className="mt-1 block break-all text-[var(--ink-soft)]">{summary}</span> : null}
                     {status || duration ? <span className="mt-1 block font-mono text-[var(--ink-soft)]">{[status, duration].filter(Boolean).join(" · ")}</span> : null}
                     {rules ? <span className="mt-1 block font-mono text-[var(--ink-soft)]">Rules: {rules}</span> : null}
                   </span>

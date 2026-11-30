@@ -76,6 +76,24 @@ describe("run monitoring", () => {
     expect(states).toEqual(["observe", "completed"]);
   });
 
+  it("retries transient polling failures without losing the live run", async () => {
+    const states: string[] = [];
+    let calls = 0;
+    await pollRun({
+      runId: "run",
+      signal: new AbortController().signal,
+      intervalMs: 1,
+      load: async () => {
+        calls += 1;
+        if (calls < 3) throw new TypeError("Failed to fetch");
+        return snapshot("completed");
+      },
+      onUpdate: (value) => states.push(value.run.state),
+    });
+    expect(calls).toBe(3);
+    expect(states).toEqual(["completed"]);
+  });
+
   it("stops when aborted", async () => {
     const controller = new AbortController();
     let calls = 0;

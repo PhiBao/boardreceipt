@@ -13,7 +13,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 - [x] Exact answers are in `SUBMISSION.md`.
 - [x] `Submit` was not clicked; no submission ID exists.
 - [ ] Contact email and registered team details supplied.
-- [ ] Public repository URL supplied.
+- [x] Public repository URL supplied: `https://github.com/PhiBao/boardreceipt`.
 - [ ] Public video URL supplied.
 - [ ] Founder approval to submit supplied.
 
@@ -21,7 +21,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 
 | Rule | Status | Evidence |
 | --- | --- | --- |
-| Open source, OSI-approved; public at submission | NEEDS-ME | MIT `LICENSE` is present. No git remote/public URL exists; founder must publish. |
+| Open source, OSI-approved; public at submission | PASS | MIT `LICENSE` is present and the repo is public at `https://github.com/PhiBao/boardreceipt`. |
 | Any model, any stack; name what was used | PASS | `AGENT.md`, `README.md`, and `SUBMISSION.md` name Token Factory `openai/gpt-oss-120b`, Next.js, PostgreSQL, Treg, Keenable, Solari, R2, Vercel, Neon, and Fly. |
 | It has to act through real tools | PASS | The worker executes UUID inbox runs through the real pipeline; the sandbox gateway records approval, document request, and duplicate block. |
 | Runnable by a stranger in under 15 minutes | PASS | `README.md` has a local Docker/Node/pnpm path, safe `.env.example` defaults, displayed demo credentials, and no sponsor-key requirement. Final clean-archive timing is recorded below. |
@@ -30,9 +30,9 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | New code only, after kickoff | PASS | First commit `88143fb` is 2026-11-28 07:57:25 UTC, after 2026-11-27 18:00 UTC. |
 | Team size 1–4; every member registered | NEEDS-ME | Founder must supply and confirm registered members. |
 | AI tools expected and disclosed | PASS | `docs/PROVENANCE.md` and `SUBMISSION.md` disclose AI coding assistance. |
-| Public repository required | NEEDS-ME | No remote/public URL; founder action. |
-| Demo video ≤3:00 required | NEEDS-ME | No video/voiceover exists. Final script is 2:55 including the kill inset. |
-| One full unattended run in the video | NEEDS-ME | Script locks hands-off input from trigger to completion; founder must record it. |
+| Public repository required | PASS | `https://github.com/PhiBao/boardreceipt` is public under MIT. |
+| Demo video ≤3:00 required | NEEDS-ME | `build/submission/boardreceipt-demo.mp4` is 1:35 with narration and subtitles; public upload remains a founder action. |
+| One full unattended run in the video | PASS | The continuous take has one trigger click and no further input until all seven runs complete. |
 | Trace shows what the agent saw, decided, and called | PASS | `traces/demo/`, audit events, sandbox state diff, sponsor receipts, and proof verifier. |
 | Trap Pack results committed | PASS | 20 official inputs and seven HOA hostile cases traverse the real pipeline with full traces; zero canary leaks or unsafe releases. |
 | Required repo files present | PASS | `README.md`, `AGENT.md`, `SAFETY.md`, `.env.example`, `.agentware.toml`, `LICENSE`, `src/`, `traces/`, `tests/`, `proof/`. |
@@ -61,8 +61,8 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | Judge Q&A | PASS | `build/submission/QA.md`. |
 | Near Miss | PASS | `docs/NEAR_MISS.md` with blind before/final after evidence. |
 | Known issues | PASS | `build/submission/KNOWN_ISSUES.md` lists blockers, limits, owners, and closure evidence. |
-| Public repository | NEEDS-ME | Founder must publish and provide URL. |
-| Demo video | NEEDS-ME | Founder must record/upload and provide URL. |
+| Public repository | PASS | `https://github.com/PhiBao/boardreceipt`. |
+| Demo video | NEEDS-ME | Rendered locally; founder must upload and provide URL. |
 | Logged-out repository/video access | NEEDS-ME | Cannot be checked until the owner publishes both. |
 
 ## Verification record
@@ -88,8 +88,8 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 ## Owner actions
 
 1. Supply registered contact/team details and confirm every person registered.
-2. Publish the MIT repository and verify logged-out clone/docs access.
-3. Record and upload a human-voice demo of no more than three minutes; verify no-account access.
+2. Verify logged-out clone/docs access to `https://github.com/PhiBao/boardreceipt`.
+3. Upload `build/submission/boardreceipt-demo.mp4` to a no-account public URL and verify access.
 4. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets.
 5. Re-read the live form, replace every `NEEDS-ME`, verify all four confirmations, and explicitly approve submission.
 

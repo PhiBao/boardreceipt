@@ -25,7 +25,7 @@
 
 `trigger → intake → extraction → match → verify → decide → act → record → UI/proof`
 
-The UI polls run snapshots every second and stops on terminal state. Server actions never return raw provider records or credentials.
+The UI polls run snapshots every second, retries transient read failures, and stops on terminal state. Inbox cycles use a nonblocking PostgreSQL advisory lock so a slow cycle cannot queue later work. Server actions never return raw provider records or credentials.
 
 ## Main modules
 

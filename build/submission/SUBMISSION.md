@@ -1,6 +1,6 @@
 # BoardReceipt — Gate 3 founder-review package
 
-Status: **ready for founder review, not ready to submit**. Nothing has been submitted, uploaded, registered, or published. The public repository, video, registered contact/team details, and final founder approval remain owner actions.
+Status: **ready for founder review, not ready to submit**. The MIT repository is public at `https://github.com/PhiBao/boardreceipt`. Nothing has been submitted, registered, or uploaded. The public video URL, registered contact/team details, and final founder approval remain owner actions.
 
 ## Live form inspection
 
@@ -19,8 +19,8 @@ Status: **ready for founder review, not ready to submit**. Nothing has been subm
 | 3 | Team members | Yes | `NEEDS-ME` — one line per person: full name, registered email, Discord handle. Team size must be 1–4 and every person must be registered. | NEEDS-ME |
 | 4 | Track | Yes | `Open Track` | PASS |
 | 5 | One-line pitch | Yes | `The agent that stops a bad HOA invoice before the board pays it.` | PASS |
-| 6 | Public repository | Yes | `NEEDS-ME` — public GitHub/GitLab/Codeberg URL. The local repository is MIT-licensed but has no remote and has not been published. | NEEDS-ME |
-| 7 | Demo video, 3 minutes or less | Yes | `NEEDS-ME` — public, no-account video URL. No video or voiceover exists; the final 2:55 script is in `build/submission/VIDEO_SCRIPTS.md`. | NEEDS-ME |
+| 6 | Public repository | Yes | `https://github.com/PhiBao/boardreceipt` | PASS |
+| 7 | Demo video, 3 minutes or less | Yes | `NEEDS-ME` — public, no-account video URL. A 1:35 narrated video with one continuous unattended run is rendered at `build/submission/boardreceipt-demo.mp4`; upload remains a founder action. | NEEDS-ME |
 | 8 | Live demo link | No | `https://boardreceipt.vercel.app` | PASS |
 | 9 | Models and main tools | No | Token Factory Nebius `openai/gpt-oss-120b` for structured extraction only; Next.js 16, React 19, TypeScript, PostgreSQL 18, Drizzle, Better Auth; Treg HTTP, Keenable, Solari BrowserSession, Cloudflare R2; Vercel, Neon, Fly. | PASS |
 | 10 | Partner challenges | No | Select **Best use of Treg** only. Leave Physical AI/Cyberwave, Graphify, and The Last Ten Minutes AI roast unchecked. | PASS |
@@ -131,14 +131,14 @@ The Agentware 2026 Trap Pack, Hackathon Raptors, is included under CC BY 4.0 wit
 - Trap Pack heuristics are not proof that every injection is detected; the malformed bank CSV is quarantined for review and its stated total is not trusted.
 - Production provider-key rotation is a final owner precaution after an initial Vercel env-file upload warning. The affected deployment was removed and shared secrets were rotated.
 - Database role hardening, WAF/login throttling, backups, and broader legal validation remain production work.
-- No video, voiceover, public repository, or event submission exists yet.
+- A narrated 1:35 demo video is rendered locally at `build/submission/boardreceipt-demo.mp4`; its public URL and event submission do not exist yet.
 
 See `build/submission/KNOWN_ISSUES.md` for owners and closure evidence.
 
 ## Founder actions before submission
 
 1. Provide the registered contact email and every team member's full name, registered email, and Discord handle; confirm individual registration.
-2. Publish the MIT repository and provide the public URL; verify logged-out access.
-3. Record and upload a human-voice demo of no more than three minutes using `build/submission/VIDEO_SCRIPTS.md`; provide the public URL.
+2. Verify logged-out access to the published MIT repository at `https://github.com/PhiBao/boardreceipt`.
+3. Upload `build/submission/boardreceipt-demo.mp4` to a no-account public URL and provide it for the form.
 4. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets without committing them.
 5. Re-read the live form, replace every `NEEDS-ME`, verify the four confirmations, and give explicit approval before any submission, upload, or registration.

@@ -16,6 +16,10 @@ const worker = {
       headers: { Authorization: `Bearer ${env.WORKER_CYCLE_TOKEN}` },
       signal: AbortSignal.timeout(120_000),
     });
+    if (response.status === 409) {
+      const body = await response.json().catch(() => undefined);
+      if (body?.code === "cycle_busy") return;
+    }
     if (!response.ok) throw new Error(`Worker cycle failed (${response.status}).`);
   },
 

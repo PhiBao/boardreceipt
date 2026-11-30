@@ -26,8 +26,14 @@ export function startWorkerHealth(port = Number(process.env.PORT ?? 3000), optio
         response.writeHead(401).end();
         return;
       }
-      if (!options.onCycle || cycleRunning) {
-        response.writeHead(409).end();
+      if (!options.onCycle) {
+        response.writeHead(503, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+        response.end(JSON.stringify({ error: "worker_cycle_not_configured" }));
+        return;
+      }
+      if (cycleRunning) {
+        response.writeHead(409, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+        response.end(JSON.stringify({ status: "busy", code: "cycle_busy" }));
         return;
       }
       cycleRunning = true;

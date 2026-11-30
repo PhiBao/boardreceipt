@@ -10,6 +10,7 @@ import { runInvoicePipeline } from "@/core/pipeline/run-invoice";
 import { getStorageObject, listStorageObjects } from "@/storage";
 import { ensureRulesSeeded } from "./law-monitor";
 import { isAssociationInboxPaused } from "@/core/runs/cancel";
+import { tryWithInboxCycleLock } from "@/core/inbox/lock";
 
 export interface InboxCycleResult {
   discovered: number;
@@ -18,6 +19,11 @@ export interface InboxCycleResult {
   failed: number;
   recovered: number;
   pausedAssociations: number;
+  busy: boolean;
+}
+
+function emptyInboxResult(busy = false): InboxCycleResult {
+  return { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0, pausedAssociations: 0, busy };
 }
 
 function mimeType(fileName: string): string {
@@ -56,7 +62,7 @@ async function ingestAssociationInbox(associationId: string, signal: AbortSignal
 }
 
 async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
-  const result: InboxCycleResult = { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0, pausedAssociations: 0 };
+  const result = emptyInboxResult();
   if (input.signal.aborted) return result;
   await ensureRulesSeeded();
   result.recovered = await recoverStaleInboxItems();
@@ -102,19 +108,7 @@ async function runInboxCycleUnlocked(input: { signal: AbortSignal; limit?: numbe
 }
 
 export async function runInboxCycle(input: { signal: AbortSignal; limit?: number }): Promise<InboxCycleResult> {
-  const lockKey = "boardreceipt-inbox-cycle";
-  for (;;) {
-    if (input.signal.aborted) return { discovered: 0, claimed: 0, completed: 0, failed: 0, recovered: 0, pausedAssociations: 0 };
-    const client = await database.connect();
-    let acquired = false;
-    try {
-      const result = await client.query("SELECT pg_try_advisory_lock(hashtext($1)) AS acquired", [lockKey]);
-      acquired = result.rows[0]?.acquired === true;
-      if (acquired) return await runInboxCycleUnlocked(input);
-    } finally {
-      if (acquired) await client.query("SELECT pg_advisory_unlock(hashtext($1))", [lockKey]).catch(() => undefined);
-      client.release();
-    }
-    await new Promise((resolve) => setTimeout(resolve, 25));
-  }
+  if (input.signal.aborted) return emptyInboxResult();
+  const outcome = await tryWithInboxCycleLock(() => runInboxCycleUnlocked(input));
+  return outcome.busy ? emptyInboxResult(true) : outcome.result;
 }

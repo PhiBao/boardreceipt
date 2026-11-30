@@ -17,6 +17,12 @@ export async function GET(request: Request) {
     signal: AbortSignal.timeout(120_000),
     cache: "no-store",
   }).catch(() => undefined);
+  if (response?.status === 409) {
+    const body = await response.json().catch(() => undefined);
+    if (body?.code === "cycle_busy") {
+      return Response.json({ status: "busy" }, { status: 200, headers: { "Cache-Control": "no-store" } });
+    }
+  }
   if (!response?.ok) {
     return Response.json({ error: "worker_cycle_failed", status: response?.status ?? 502 }, { status: 502 });
   }

@@ -13,10 +13,17 @@ process.once("SIGINT", () => controller.abort());
 process.once("SIGTERM", () => controller.abort());
 
 const httpMode = process.env.WORKER_MODE === "http";
+let activeCycle: Promise<void> | undefined;
 const health = startWorkerHealth(Number(process.env.PORT ?? 3000), httpMode ? {
   cycleToken: process.env.WORKER_CYCLE_TOKEN,
   onCycle: async () => {
-    await runWorker({ signal: new AbortController().signal, once: true, throwOnError: true });
+    const cycle = runWorker({ signal: new AbortController().signal, once: true, throwOnError: true });
+    activeCycle = cycle;
+    try {
+      await cycle;
+    } finally {
+      if (activeCycle === cycle) activeCycle = undefined;
+    }
   },
 } : {});
 
@@ -29,5 +36,7 @@ if (httpMode) {
   await runWorker({ signal: controller.signal, once: process.argv.includes("--once") });
 }
 
+const healthClosed = new Promise<void>((resolve, reject) => health.close((error) => error ? reject(error) : resolve()));
+if (activeCycle) await activeCycle.catch(() => undefined);
 await (await import("../src/db/client.ts")).database.end();
-await new Promise<void>((resolve, reject) => health.close((error) => error ? reject(error) : resolve()));
+await healthClosed;

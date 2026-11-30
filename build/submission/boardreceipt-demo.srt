@@ -1,0 +1,93 @@
+1
+00:00:00,100 --> 00:00:04,642
+BoardReceipt checks HOA invoices before a board pays them.
+
+2
+00:00:04,591 --> 00:00:08,551
+One paper arrives, and the agent takes it from there.
+
+3
+00:00:08,551 --> 00:00:11,881
+Nobody touches the keyboard after the click.
+
+4
+00:00:12,500 --> 00:00:16,856
+The workspace opens as treasurer of Cedar Trace HOA.
+
+5
+00:00:16,807 --> 00:00:22,544
+Three invoices wait here with the contract, bids, meeting minutes and
+budget beside them.
+
+6
+00:00:23,150 --> 00:00:27,468
+One button drops all seven documents into the inbox.
+
+7
+00:00:27,417 --> 00:00:30,917
+The rest happens without anyone at the keyboard.
+
+8
+00:00:31,520 --> 00:00:33,483
+I click once.
+
+9
+00:00:33,432 --> 00:00:36,670
+After that, nobody touches anything.
+
+10
+00:00:36,670 --> 00:00:44,775
+The worker scans the text for hidden instructions, reads the PDFs,
+checks the contract and minutes, and records the tool calls.
+
+11
+00:00:44,775 --> 00:00:47,906
+The status and cost move as it works.
+
+12
+00:00:47,906 --> 00:00:52,551
+One invoice clears, one is held, and the repeated one is blocked.
+
+13
+00:00:53,160 --> 00:00:56,267
+The result is a decision you can open.
+
+14
+00:00:56,216 --> 00:00:59,704
+A valid invoice gets a sandbox approval.
+
+15
+00:00:59,704 --> 00:01:05,033
+A tree removal the contract never covered gets held, with a document
+request.
+
+16
+00:01:05,033 --> 00:01:08,007
+The duplicate stops before payment.
+
+17
+00:01:08,007 --> 00:01:11,270
+Each decision cites the source it used.
+
+18
+00:01:11,870 --> 00:01:15,530
+Trace and proof pages show what happened underneath.
+
+19
+00:01:15,480 --> 00:01:20,020
+Every document hash, tool call, rule and action is there.
+
+20
+00:01:20,020 --> 00:01:25,059
+The verifier checks the artifacts again and fails if any one of them
+changed.
+
+21
+00:01:25,659 --> 00:01:29,424
+BoardReceipt stops a bad invoice before payment.
+
+22
+00:01:29,375 --> 00:01:34,243
+The records here are fictional; the audit trail and safety rules are
+real.
+

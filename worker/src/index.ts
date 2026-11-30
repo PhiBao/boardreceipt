@@ -31,7 +31,7 @@ export async function runWorker(input: WorkerOptions): Promise<void> {
     let cycleError: string | undefined;
     try {
       const inbox = await runInboxCycle({ signal: input.signal });
-      if (inbox.discovered || inbox.claimed || inbox.failed || inbox.recovered || inbox.pausedAssociations) {
+      if (inbox.discovered || inbox.claimed || inbox.failed || inbox.recovered || inbox.pausedAssociations || inbox.busy) {
         console.log(JSON.stringify({ worker: "inbox", ...inbox }));
       }
     } catch (error) {

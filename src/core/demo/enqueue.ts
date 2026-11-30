@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { database } from "@/db/client";
 import { enqueueInboxDocument } from "@/core/inbox/store";
+import { withInboxCycleLock } from "@/core/inbox/lock";
 
 const demoFiles = ["contract.pdf", "bids.pdf", "minutes.pdf", "budget.csv", "invoice-a.pdf", "invoice-b.pdf", "invoice-c.pdf"] as const;
 
@@ -72,5 +73,5 @@ async function withDemoLock<T>(associationId: string, operation: () => Promise<T
 }
 
 export async function enqueueDemoInbox(associationId = "cedar-trace-hoa"): Promise<string[]> {
-  return withDemoLock(associationId, () => enqueueDemoInboxUnlocked(associationId));
+  return withDemoLock(associationId, () => withInboxCycleLock(() => enqueueDemoInboxUnlocked(associationId)));
 }

@@ -7,8 +7,8 @@ Status labels: **BLOCKER** prevents a valid submission; **NEEDS-ME** requires ow
 | ID | Status | Issue | Impact | Owner and closure evidence |
 | --- | --- | --- | --- | --- |
 | SUB-01 | BLOCKER | No registered contact email or team-member details are available in the approved package. | Required live-form fields and registration confirmation cannot be answered. | Founder provides full name, registered email, Discord handle for each of 1–4 members and confirms individual registration. |
-| SUB-02 | BLOCKER | The repository has no remote and has not been made public. | Required public repository URL is missing; judges cannot clone it. | Founder publishes the MIT repository, verifies logged-out clone/docs access, and supplies the URL. |
-| SUB-03 | BLOCKER | No demo video or voiceover exists. | Required public video URL is missing. Agent is explicitly prohibited from generating or uploading one. | Founder records a human-voice video of no more than 3:00 using `VIDEO_SCRIPTS.md`, uploads it without an account requirement, and supplies the URL. |
+| SUB-02 | DONE | The MIT repository is public at `https://github.com/PhiBao/boardreceipt`. | Judges can clone it. | Verify logged-out clone and docs access before submission. |
+| SUB-03 | NEEDS-ME | A narrated 1:35 demo video is rendered at `build/submission/boardreceipt-demo.mp4`; no public URL exists. | Required public video URL is missing until upload. | Founder uploads the MP4 without an account requirement and supplies the URL. |
 | SUB-04 | BLOCKER | No founder approval to submit exists. | The agent must stop at Gate 3. | Founder reviews every answer, closes all blockers, re-reads the live form, and explicitly authorizes submission. |
 
 ## Security and operations
