@@ -166,11 +166,11 @@ Graphify, onBuzz, Cyberwave, Adaption and PigeonRelay are not used because they 
 
 See [limitations](docs/LIMITATIONS.md), [safety](SAFETY.md) and [known issues](build/submission/KNOWN_ISSUES.md).
 
-## Founder review
+## Submission status
 
-The code, repo and local video are ready. The following remain owner actions: supply registered contact and team details, upload the video to a no-account public URL, verify logged-out repo access, rotate final provider keys, and explicitly approve the live form. No event submission has been made.
+The founder submitted the main Agentware form and the Near Miss form on 2026-11-30. Confirmation IDs, registered contact/team details and the public video URL are held outside this repository. The published Near Miss write-up is at https://dev.to/memeshe/we-ran-the-agentware-trap-pack-blind-the-guardrail-held-the-detector-missed-4e2b
 
-The gate package is [build/submission/CHECKLIST.md](build/submission/CHECKLIST.md). Exact live-form answers are in [build/submission/SUBMISSION.md](build/submission/SUBMISSION.md).
+The gate package is [build/submission/CHECKLIST.md](build/submission/CHECKLIST.md). Live-form answers are in [build/submission/SUBMISSION.md](build/submission/SUBMISSION.md).
 
 ## Documentation
 

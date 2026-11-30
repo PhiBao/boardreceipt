@@ -6,10 +6,10 @@ Status labels: **BLOCKER** prevents a valid submission; **NEEDS-ME** requires ow
 
 | ID | Status | Issue | Impact | Owner and closure evidence |
 | --- | --- | --- | --- | --- |
-| SUB-01 | BLOCKER | No registered contact email or team-member details are available in the approved package. | Required live-form fields and registration confirmation cannot be answered. | Founder provides full name, registered email, Discord handle for each of 1–4 members and confirms individual registration. |
+| SUB-01 | DONE | Registered contact and team details were supplied by the founder in the live form. | Submission field answered. | Values and confirmation IDs held outside the repo. |
 | SUB-02 | DONE | The MIT repository is public at `https://github.com/PhiBao/boardreceipt`. | Judges can clone it. | Verify logged-out clone and docs access before submission. |
-| SUB-03 | NEEDS-ME | A narrated 1:35 demo video is rendered at `build/submission/boardreceipt-demo.mp4`; no public URL exists. | Required public video URL is missing until upload. | Founder uploads the MP4 without an account requirement and supplies the URL. |
-| SUB-04 | BLOCKER | No founder approval to submit exists. | The agent must stop at Gate 3. | Founder reviews every answer, closes all blockers, re-reads the live form, and explicitly authorizes submission. |
+| SUB-03 | DONE | The narrated 1:35 demo video was uploaded and its public URL supplied in the live form. | Submission field answered. | Local master remains at `build/submission/boardreceipt-demo.mp4`; public URL held outside the repo. |
+| SUB-04 | DONE | Founder reviewed and submitted both the main and Near Miss forms. | Gate 3 is closed. | No submission ID is stored in the repo. |
 
 ## Security and operations
 

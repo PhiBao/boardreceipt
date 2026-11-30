@@ -12,4 +12,6 @@ test-results/
 .DS_Store
 storage/local/
 .vercel
+.wrangler/
+.opencode/
 .env*

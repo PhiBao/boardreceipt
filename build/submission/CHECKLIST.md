@@ -1,6 +1,6 @@
 # Gate 3 checklist
 
-Status: **ready for founder review; not submission-ready**. Nothing has been submitted, uploaded, registered, or published.
+Status: **submitted by the founder on 2026-11-30**. The main Agentware form and the Near Miss form were submitted outside this repository. Confirmation details and personal fields are withheld from the repo.
 
 Legend: **PASS** = verified with evidence; **NEEDS-ME** = owner action or external artifact required; **FAIL** = broken or contradicted requirement.
 
@@ -11,11 +11,11 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 - [x] All 12 fields have a drafted answer or explicit `NEEDS-ME` owner action.
 - [x] All four required confirmations have a draft state and evidence.
 - [x] Exact answers are in `SUBMISSION.md`.
-- [x] `Submit` was not clicked; no submission ID exists.
-- [ ] Contact email and registered team details supplied.
+- [x] Founder submitted the live form after review; confirmation ID held outside the repo.
+- [x] Contact email and registered team details supplied outside the repo.
 - [x] Public repository URL supplied: `https://github.com/PhiBao/boardreceipt`.
-- [ ] Public video URL supplied.
-- [ ] Founder approval to submit supplied.
+- [x] Public video URL supplied outside the repo.
+- [x] Founder approval to submit supplied.
 
 ## Official rules
 
@@ -87,12 +87,11 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 
 ## Owner actions
 
-1. Supply registered contact/team details and confirm every person registered.
+1. Keep confirmation IDs, registered contact/team details and the public video URL outside the repo.
 2. Verify logged-out clone/docs access to `https://github.com/PhiBao/boardreceipt`.
-3. Upload `build/submission/boardreceipt-demo.mp4` to a no-account public URL and verify access.
-4. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets.
-5. Re-read the live form, replace every `NEEDS-ME`, verify all four confirmations, and explicitly approve submission.
+3. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets.
+4. Keep the published Near Miss article link in `docs/NEAR_MISS.md` for the contest record.
 
 ## Agent boundary
 
-The agent did not submit, publish, upload, register, generate video/voiceover, or call a submission tool. The live form was inspected read-only. Final submission remains a founder action.
+The agent prepared the live-form draft and the Near Miss article. The founder submitted both forms and clicked `Submit`. The agent did not register the team or publish/upload the video. The API key used for the DEV article was supplied for that one request and was not written to the repo.

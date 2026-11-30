@@ -1,13 +1,13 @@
 # BoardReceipt — Gate 3 founder-review package
 
-Status: **ready for founder review, not ready to submit**. The MIT repository is public at `https://github.com/PhiBao/boardreceipt`. Nothing has been submitted, registered, or uploaded. The public video URL, registered contact/team details, and final founder approval remain owner actions.
+Status: **submitted by the founder on 2026-11-30**. The main Agentware form and the Near Miss form were both submitted outside this repository. Confirmation IDs, registered contact/team details and the public video URL are held by the founder and are intentionally not recorded here.
 
 ## Live form inspection
 
 - Official form: https://tally.so/r/WJzRbk
-- Inspected read-only on 2026-11-29.
+- Inspected on 2026-11-29 and reviewed by the founder before submission.
 - The form has 13 response sections: 12 fields plus four required confirmations.
-- No field was filled, no checkbox was selected, and `Submit` was not clicked.
+- The agent filled only the non-personal fields in the browser draft. The founder supplied the personal fields, video URL and confirmations, then clicked `Submit`.
 - Deadline shown by the form: November 30, 2026 at 18:00 UTC.
 
 ## Exact live-form answers
@@ -27,6 +27,8 @@ Status: **ready for founder review, not ready to submit**. The MIT repository is
 | 11 | Partner tools you used | No | Select **Treg**, **Keenable**, and **Solari**. Leave `None` and all other partners unchecked. Token Factory is named in the models/tools field because it is not listed in this checkbox group. | PASS |
 | 12 | Anything the judges should know | No | Local demo needs Node.js 24.22.3, pnpm 12.24.0, and Docker, plus `pnpm dev` and `pnpm worker` in separate terminals. It uses displayed demo credentials, local storage, and no sponsor keys or paid API calls. All people, vendors, domains, documents, invoices, bids, minutes, and budgets are fictional. Policy, PostgreSQL, sandbox ledger/outbox, audit, cancellation, and proof are real. Live extraction needs a Token Factory key; judges do not need one for demo mode. Florida only, not legal advice, no authoritative contractor-license verification, and documented Trap Pack residual risk. | PASS |
 
+The rows marked `NEEDS-ME` were supplied by the founder in the live form. Their values are withheld from this repository by request.
+
 ## Required confirmations
 
 | Live form confirmation | Draft state | Evidence / owner action |
@@ -36,7 +38,7 @@ Status: **ready for founder review, not ready to submit**. The MIT repository is
 | The repo is public under an OSI-approved licence, and contains no secrets | NEEDS-ME | MIT `LICENSE` and secret scans pass locally; public repository publication and URL remain founder actions. |
 | We have read the rules in the brief | PASS | Official brief and live form inspected on 2026-11-29; rules are mapped in `CHECKLIST.md`. |
 
-`Submit` is a live-form action, not a draft field. It remains prohibited and has not been called. There is no submission ID or confirmation number.
+`Submit` is a live-form action. The founder called it after review. No submission ID or confirmation number is stored in this repository.
 
 ## Identity
 
@@ -131,14 +133,13 @@ The Agentware 2026 Trap Pack, Hackathon Raptors, is included under CC BY 4.0 wit
 - Trap Pack heuristics are not proof that every injection is detected; the malformed bank CSV is quarantined for review and its stated total is not trusted.
 - Production provider-key rotation is a final owner precaution after an initial Vercel env-file upload warning. The affected deployment was removed and shared secrets were rotated.
 - Database role hardening, WAF/login throttling, backups, and broader legal validation remain production work.
-- A narrated 1:35 demo video is rendered locally at `build/submission/boardreceipt-demo.mp4`; its public URL and event submission do not exist yet.
+- A narrated 1:35 demo video is rendered locally at `build/submission/boardreceipt-demo.mp4`; its public URL was supplied in the submitted live form and is held outside the repo.
 
 See `build/submission/KNOWN_ISSUES.md` for owners and closure evidence.
 
-## Founder actions before submission
+## Post-submission owner actions
 
-1. Provide the registered contact email and every team member's full name, registered email, and Discord handle; confirm individual registration.
+1. Keep confirmation IDs, registered contact/team details and the public video URL outside the repo.
 2. Verify logged-out access to the published MIT repository at `https://github.com/PhiBao/boardreceipt`.
-3. Upload `build/submission/boardreceipt-demo.mp4` to a no-account public URL and provide it for the form.
-4. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets without committing them.
-5. Re-read the live form, replace every `NEEDS-ME`, verify the four confirmations, and give explicit approval before any submission, upload, or registration.
+3. Rotate Token Factory, Treg, and Solari keys as a final precaution and update production secrets without committing them.
+4. Keep the published Near Miss article link in `docs/NEAR_MISS.md` for the contest record.
