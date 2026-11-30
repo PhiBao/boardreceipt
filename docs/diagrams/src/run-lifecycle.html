@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoardReceipt run lifecycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --paper:#f5f1e8; --ink:#17212b; --muted:#46525c; --rule:#c9c2b6; --hold:#a6323c; --release:#2f6b4f; --evidence:#315c7d; }
+    body { font-family:'IBM Plex Sans',system-ui,sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px; }
+    .frame { width:100%; max-width:1200px; }
+    .eyebrow { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    h1 { font-family:'Newsreader',Georgia,serif; font-size:32px; font-weight:600; margin-bottom:24px; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:1280px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">State · Lifecycle phase map</p>
+    <h1>One run, from inbox to receipt</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rl-title rl-desc">
+        <title id="rl-title">BoardReceipt run lifecycle</title>
+        <desc id="rl-desc">A run moves through Observe, Normalize, Match, Verify and Act, with Review for missing evidence and separate Completed and Cancelled outcomes.</desc>
+        <defs>
+          <marker id="rl-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#46525c"/></marker>
+          <marker id="rl-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a6323c"/></marker>
+        </defs>
+        <rect width="1280" height="720" fill="#f5f1e8"/>
+
+        <rect x="40" y="96" width="1200" height="160" rx="8" fill="#46525c" fill-opacity=".03" stroke="#c9c2b6" stroke-width="1"/>
+        <rect x="56" y="100" width="176" height="16" rx="2" fill="#f5f1e8"/><text x="68" y="112" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">WAIT / RECOVERY</text>
+        <rect x="40" y="280" width="1200" height="160" rx="8" fill="#315c7d" fill-opacity=".035" stroke="#c9c2b6" stroke-width="1"/>
+        <rect x="56" y="284" width="168" height="16" rx="2" fill="#f5f1e8"/><text x="68" y="296" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">PRIMARY PHASES</text>
+        <rect x="40" y="480" width="1200" height="140" rx="8" fill="#46525c" fill-opacity=".03" stroke="#c9c2b6" stroke-width="1"/>
+        <rect x="56" y="484" width="192" height="16" rx="2" fill="#f5f1e8"/><text x="68" y="496" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">TERMINAL OUTCOMES</text>
+
+        <line x1="56" y1="364" x2="72" y2="364" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <line x1="252" y1="364" x2="312" y2="364" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <line x1="492" y1="364" x2="552" y2="364" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <line x1="732" y1="364" x2="792" y2="364" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <line x1="972" y1="364" x2="1032" y2="364" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <path d="M888 324 V268 H532 V220" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <path d="M532 220 V260 H272 V364 H312" fill="none" stroke="#46525c" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#rl-arrow)"/>
+        <path d="M1122 404 V464 H996 V524" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#rl-arrow)"/>
+        <path d="M888 404 V464 H676 V524" fill="none" stroke="#a6323c" stroke-width="1.4" marker-end="url(#rl-arrow-accent)"/>
+
+        <g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" fill="#46525c">
+          <rect x="34" y="412" width="52" height="14" rx="2" fill="#f5f1e8"/><text x="60" y="422">NEW</text>
+          <rect x="258" y="412" width="60" height="14" rx="2" fill="#f5f1e8"/><text x="288" y="422">CLAIM</text>
+          <rect x="498" y="412" width="60" height="14" rx="2" fill="#f5f1e8"/><text x="528" y="422">SCAN</text>
+          <rect x="738" y="412" width="60" height="14" rx="2" fill="#f5f1e8"/><text x="768" y="422">MATCH</text>
+          <rect x="978" y="412" width="60" height="14" rx="2" fill="#f5f1e8"/><text x="1008" y="422">VERIFY</text>
+          <rect x="684" y="248" width="76" height="14" rx="2" fill="#f5f1e8"/><text x="722" y="258">MISSING</text>
+          <rect x="344" y="232" width="88" height="14" rx="2" fill="#f5f1e8"/><text x="388" y="242">RESOLVED</text>
+          <rect x="590" y="444" width="44" height="14" rx="2" fill="#f5f1e8"/><text x="612" y="454" fill="#a6323c">STOP</text>
+        </g>
+
+        <circle cx="48" cy="364" r="6" fill="#17212b"/>
+
+        <g font-family="'IBM Plex Sans',sans-serif" text-anchor="middle">
+          <g><rect x="72" y="324" width="180" height="80" rx="8" fill="#fffcf5" stroke="#17212b"/><rect x="80" y="330" width="52" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="106" y="340" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">OBSERVE</text><text x="162" y="364" fill="#17212b" font-size="12" font-weight="600">Observe</text><text x="162" y="386" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">hash · scan</text></g>
+          <g><rect x="312" y="324" width="180" height="80" rx="8" fill="#fffcf5" stroke="#17212b"/><rect x="320" y="330" width="60" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="350" y="340" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">NORMALIZE</text><text x="402" y="364" fill="#17212b" font-size="12" font-weight="600">Normalize</text><text x="402" y="386" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">facts · anchors</text></g>
+          <g><rect x="552" y="324" width="180" height="80" rx="8" fill="#fffcf5" stroke="#17212b"/><rect x="560" y="330" width="44" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="582" y="340" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">MATCH</text><text x="642" y="364" fill="#17212b" font-size="12" font-weight="600">Match</text><text x="642" y="386" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">exact evidence</text></g>
+          <g><rect x="792" y="324" width="180" height="80" rx="8" fill="#fffcf5" stroke="#17212b"/><rect x="800" y="330" width="52" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="826" y="340" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">VERIFY</text><text x="882" y="364" fill="#17212b" font-size="12" font-weight="600">Verify</text><text x="882" y="386" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">tools · law</text></g>
+          <g><rect x="1032" y="324" width="180" height="80" rx="8" fill="#fffcf5" stroke="#17212b"/><rect x="1040" y="330" width="40" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="1060" y="340" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">ACT</text><text x="1122" y="364" fill="#17212b" font-size="12" font-weight="600">Decide + act</text><text x="1122" y="386" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">sandbox only</text></g>
+        </g>
+
+        <g text-anchor="middle">
+          <g><rect x="432" y="140" width="200" height="80" rx="8" fill="#f5f1e8" stroke="#46525c" stroke-dasharray="5,4"/><rect x="440" y="146" width="56" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="468" y="156" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">REVIEW</text><text x="532" y="180" fill="#17212b" font-size="12" font-weight="600" font-family="'IBM Plex Sans',sans-serif">Review / hold</text><text x="532" y="202" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">no guessed value</text></g>
+          <g><rect x="896" y="524" width="200" height="80" rx="8" fill="#e3efe7" stroke="#2f6b4f"/><rect x="904" y="530" width="64" height="14" rx="2" fill="none" stroke="#2f6b4f"/><text x="936" y="540" fill="#2f6b4f" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">TERMINAL</text><text x="996" y="564" fill="#17212b" font-size="12" font-weight="600" font-family="'IBM Plex Sans',sans-serif">Completed</text><text x="996" y="586" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">receipt · audit</text></g>
+          <g><rect x="576" y="524" width="200" height="80" rx="8" fill="#f7e4e3" stroke="#a6323c"/><rect x="584" y="530" width="64" height="14" rx="2" fill="none" stroke="#a6323c"/><text x="616" y="540" fill="#a6323c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">TERMINAL</text><text x="676" y="564" fill="#17212b" font-size="12" font-weight="600" font-family="'IBM Plex Sans',sans-serif">Cancelled</text><text x="676" y="586" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">zero later actions</text></g>
+        </g>
+
+        <line x1="40" y1="656" x2="1240" y2="656" stroke="#c9c2b6" stroke-width="1"/>
+        <text x="40" y="684" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">LEGEND</text>
+        <rect x="128" y="672" width="18" height="12" rx="2" fill="#fffcf5" stroke="#17212b"/><text x="156" y="682" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Primary phase</text>
+        <rect x="304" y="672" width="18" height="12" rx="2" fill="#f5f1e8" stroke="#46525c" stroke-dasharray="4,3"/><text x="332" y="682" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Hold / re-entry</text>
+        <rect x="500" y="672" width="18" height="12" rx="2" fill="#e3efe7" stroke="#2f6b4f"/><text x="528" y="682" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Completed</text>
+        <rect x="660" y="672" width="18" height="12" rx="2" fill="#f7e4e3" stroke="#a6323c"/><text x="688" y="682" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Human stop</text>
+        <text x="1240" y="682" text-anchor="end" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">NO REAL PAYMENT · EMAIL · FILING · DELETE</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoardReceipt production topology</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --paper:#f5f1e8; --ink:#17212b; --muted:#46525c; --rule:#c9c2b6; --hold:#a6323c; --release:#2f6b4f; --evidence:#315c7d; }
+    body { font-family:'IBM Plex Sans',system-ui,sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px; }
+    .frame { width:100%; max-width:1200px; }
+    .eyebrow { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    h1 { font-family:'Newsreader',Georgia,serif; font-size:32px; font-weight:600; margin-bottom:24px; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:1280px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Deployment · production topology</p>
+    <h1>Where BoardReceipt actually runs</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pt-title pt-desc">
+        <title id="pt-title">BoardReceipt production topology</title>
+        <desc id="pt-desc">The browser reaches Vercel over HTTPS; Vercel and a minute Cloudflare cron wake a scale-to-zero Fly worker, which uses Neon PostgreSQL and the Cloudflare R2 gateway.</desc>
+        <defs>
+          <marker id="pt-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#46525c"/></marker>
+          <marker id="pt-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#315c7d"/></marker>
+          <marker id="pt-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a6323c"/></marker>
+        </defs>
+        <rect width="1280" height="720" fill="#f5f1e8"/>
+
+        <rect x="40" y="100" width="400" height="480" rx="8" fill="#46525c" fill-opacity=".02" stroke="#c9c2b6" stroke-width="1" stroke-dasharray="4,4"/>
+        <rect x="56" y="104" width="112" height="16" rx="2" fill="#f5f1e8"/><text x="68" y="116" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">PUBLIC EDGE</text>
+        <rect x="480" y="100" width="760" height="480" rx="8" fill="#315c7d" fill-opacity=".02" stroke="#c9c2b6" stroke-width="1" stroke-dasharray="4,4"/>
+        <rect x="496" y="104" width="160" height="16" rx="2" fill="#f5f1e8"/><text x="508" y="116" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">TRUSTED CLOUD</text>
+
+        <line x1="216" y1="264" x2="256" y2="264" stroke="#46525c" stroke-width="1.2" marker-end="url(#pt-arrow)"/>
+        <line x1="408" y1="256" x2="536" y2="256" stroke="#315c7d" stroke-width="1.2" marker-end="url(#pt-arrow-link)"/>
+        <path d="M408 288 H820 V276" fill="none" stroke="#315c7d" stroke-width="1.2" marker-end="url(#pt-arrow-link)"/>
+        <path d="M744 220 H712" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#pt-arrow)"/>
+        <path d="M880 276 V340" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#pt-arrow)"/>
+        <path d="M744 388 H712" fill="none" stroke="#46525c" stroke-width="1.2" marker-end="url(#pt-arrow)"/>
+        <path d="M840 340 V276" fill="none" stroke="#a6323c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#pt-arrow-accent)"/>
+
+        <g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" text-anchor="middle" fill="#46525c">
+          <rect x="220" y="236" width="32" height="14" rx="2" fill="#f5f1e8"/><text x="236" y="246">HTTPS</text>
+          <rect x="436" y="228" width="76" height="14" rx="2" fill="#f5f1e8"/><text x="474" y="238" fill="#315c7d">TLS:5432</text>
+          <rect x="584" y="296" width="80" height="14" rx="2" fill="#f5f1e8"/><text x="624" y="306" fill="#315c7d">AUTH /CYCLE</text>
+          <rect x="712" y="196" width="32" height="14" rx="2" fill="#f5f1e8"/><text x="728" y="206">READ</text>
+          <rect x="886" y="296" width="52" height="14" rx="2" fill="#f5f1e8"/><text x="912" y="306">STORE</text>
+          <rect x="712" y="364" width="20" height="14" rx="2" fill="#f5f1e8"/><text x="722" y="374">R2</text>
+          <rect x="852" y="292" width="40" height="14" rx="2" fill="#f5f1e8"/><text x="872" y="302" fill="#a6323c">CRON 1M</text>
+        </g>
+
+        <g text-anchor="middle">
+          <g><rect x="72" y="220" width="144" height="88" rx="6" fill="#fffcf5" stroke="#46525c"/><rect x="80" y="228" width="40" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="100" y="238" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">USER</text><text x="144" y="268" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600">Treasurer</text><text x="144" y="290" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">browser session</text></g>
+          <g><rect x="256" y="220" width="152" height="88" rx="6" fill="#fffcf5" stroke="#17212b"/><rect x="264" y="228" width="48" height="14" rx="2" fill="none" stroke="#17212b"/><text x="288" y="238" fill="#17212b" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">WEB</text><text x="332" y="268" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600">Vercel web</text><text x="332" y="290" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">Next 16.4.6</text></g>
+          <g><rect x="536" y="180" width="176" height="96" rx="6" fill="#e4edf4" stroke="#46525c"/><rect x="544" y="188" width="56" height="14" rx="2" fill="none" stroke="#46525c"/><text x="572" y="198" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">DATABASE</text><text x="624" y="232" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600">Neon PostgreSQL</text><text x="624" y="254" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">PG 18.7 · iad1</text></g>
+          <g><rect x="744" y="180" width="176" height="96" rx="6" fill="#f5f1e8" stroke="#17212b" stroke-width="1.5"/><rect x="752" y="188" width="56" height="14" rx="2" fill="none" stroke="#17212b"/><text x="780" y="198" fill="#17212b" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">WORKER</text><rect x="864" y="188" width="44" height="14" rx="2" fill="none" stroke="#a6323c"/><text x="886" y="198" fill="#a6323c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">MIN 0</text><text x="832" y="232" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600">Fly worker</text><text x="832" y="254" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">Node 24 · HTTP</text></g>
+          <g><rect x="744" y="340" width="176" height="96" rx="6" fill="#fffcf5" stroke="#315c7d" stroke-width="1.5"/><rect x="752" y="348" width="64" height="14" rx="2" fill="none" stroke="#315c7d"/><text x="784" y="358" fill="#315c7d" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">GATEWAY</text><text x="832" y="392" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600">Cloudflare Worker</text><text x="832" y="414" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">auth · cron · R2</text></g>
+          <g><rect x="536" y="340" width="176" height="96" rx="6" fill="#f5f1e8" stroke="#46525c" stroke-dasharray="5,4"/><rect x="544" y="348" width="40" height="14" rx="2" fill="none" stroke="#8c857a"/><text x="564" y="358" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">STORE</text><text x="624" y="392" fill="#17212b" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600">Cloudflare R2</text><text x="624" y="414" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="9">boardreceipt-docs</text></g>
+        </g>
+
+        <line x1="40" y1="624" x2="1240" y2="624" stroke="#c9c2b6" stroke-width="1"/>
+        <text x="40" y="652" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8" letter-spacing=".14em">LEGEND</text>
+        <rect x="128" y="640" width="18" height="12" rx="2" fill="#fffcf5" stroke="#17212b"/><text x="156" y="650" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Managed service</text>
+        <rect x="320" y="640" width="18" height="12" rx="2" fill="#e4edf4" stroke="#46525c"/><text x="348" y="650" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Data store</text>
+        <line x1="480" y1="646" x2="512" y2="646" stroke="#315c7d" stroke-width="1.2" marker-end="url(#pt-arrow-link)"/><text x="520" y="650" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Cross-zone HTTPS/TLS</text>
+        <line x1="744" y1="646" x2="776" y2="646" stroke="#a6323c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#pt-arrow-accent)"/><text x="784" y="650" fill="#46525c" font-family="'IBM Plex Sans',sans-serif" font-size="9">Authenticated minute cron</text>
+        <text x="1240" y="650" text-anchor="end" fill="#46525c" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="8">FLY SCALES TO ZERO BETWEEN CYCLES</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
