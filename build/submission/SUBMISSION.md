@@ -44,7 +44,7 @@ Status: **ready for founder review, not ready to submit**. The MIT repository is
 - **Track:** T6 Open Track
 - **One sentence:** “The agent that stops a bad HOA invoice before the board pays it.”
 - **Category:** Evidence-first HOA invoice and records agent
-- **Prize portfolio:** overall placement; Best Kill Switch; conditional Best Use of Treg; optional Near Miss.
+- **Prize portfolio:** overall placement; Best Kill Switch; conditional Best Use of Treg; optional Near Miss. The Near Miss write-up is published at https://dev.to/memeshe/we-ran-the-agentware-trap-pack-blind-the-guardrail-held-the-detector-missed-4e2b
 
 ## Product summary
 

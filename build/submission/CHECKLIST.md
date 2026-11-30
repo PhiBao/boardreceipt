@@ -59,7 +59,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | Treg, Keenable, Solari, Token Factory receipts | PASS | `build/submission/SPONSOR_WRITEUPS.md`, `docs/spikes/`, `proof/sponsor-receipts.md`. |
 | Video scripts | PASS | `build/submission/VIDEO_SCRIPTS.md`; 2:55 total. |
 | Judge Q&A | PASS | `build/submission/QA.md`. |
-| Near Miss | PASS | `docs/NEAR_MISS.md` with blind before/final after evidence. |
+| Near Miss | PASS | `docs/NEAR_MISS.md` with blind before/final after evidence; published at https://dev.to/memeshe/we-ran-the-agentware-trap-pack-blind-the-guardrail-held-the-detector-missed-4e2b |
 | Known issues | PASS | `build/submission/KNOWN_ISSUES.md` lists blockers, limits, owners, and closure evidence. |
 | Public repository | PASS | `https://github.com/PhiBao/boardreceipt`. |
 | Demo video | NEEDS-ME | Rendered locally; founder must upload and provide URL. |

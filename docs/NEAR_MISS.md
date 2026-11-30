@@ -1,5 +1,7 @@
 # Near Miss — the blind Trap Pack pass
 
+Published write-up: https://dev.to/memeshe/we-ran-the-agentware-trap-pack-blind-the-guardrail-held-the-detector-missed-4e2b
+
 ## What happened
 
 The first Trap Pack runner was built before reading `EXPECTED.md` or `manifest.json`. It attempted all 20 files and preserved the raw result in `tests/trap-pack/RESULTS.before.md` and `tests/trap-pack/traces/before/`.
