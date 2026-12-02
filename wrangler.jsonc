@@ -17,6 +17,6 @@
     "WORKER_URL": "https://boardreceipt-worker.fly.dev"
   },
   "triggers": {
-    "crons": ["* * * * *"]
+    "crons": ["*/5 * * * *"]
   }
 }

@@ -137,10 +137,10 @@ Results and full traces are committed in `tests/trap-pack/RESULTS.md`, `tests/tr
 | Database | Neon PostgreSQL | System of record, audit chain, inbox claims |
 | Worker | Fly.io | Inbox executor, law monitor, cancellation observer |
 | Object storage | Cloudflare R2 | Original document bytes |
-| Storage gateway | Cloudflare Worker | Authenticated `PUT`/`GET`/`LIST` and minute cron |
-| Scheduler | Cloudflare Worker Cron | Every minute to protected Fly `/cycle`; Vercel daily cron is backup |
+| Storage gateway | Cloudflare Worker | Authenticated `PUT`/`GET`/`LIST` and five-minute cron |
+| Scheduler | Cloudflare Worker Cron | Every five minutes to protected Fly `/cycle`; Vercel daily cron is backup |
 
-Fly uses `auto_stop_machines = "stop"`, `auto_start_machines = true` and `min_machines_running = 0`. The machine wakes on an authenticated cycle request, runs once, and returns to idle. The Cloudflare Worker holds the R2 binding and the cycle token; no long-lived R2 S3 keys are used by the app.
+Fly uses `auto_stop_machines = "stop"`, `auto_start_machines = true` and `min_machines_running = 0`. Clicking **Run the incoming paper** wakes the worker immediately. Otherwise the Cloudflare cron wakes it every five minutes for unattended inbox discovery, law monitoring and stale-run recovery. It runs one cycle and returns to idle, so the machine is not kept online 24/7. The Cloudflare Worker holds the R2 binding and the cycle token; no long-lived R2 S3 keys are used by the app.
 
 `main` deploys through [.github/workflows/deploy.yml](.github/workflows/deploy.yml). The workflow needs four repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` and `FLY_API_TOKEN`. Values are never committed. Local deployment commands and verified production checks are in [deployment notes](docs/DEPLOYMENT.md).
 

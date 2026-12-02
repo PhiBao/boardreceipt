@@ -11,13 +11,13 @@ Railway was dropped after the founder's trial ended. Production now uses:
 | Worker | Fly.io | https://boardreceipt-worker.fly.dev |
 | Object storage | Cloudflare R2 | `boardreceipt-docs` |
 | Storage gateway | Cloudflare Worker | https://boardreceipt-storage.kiter0211.workers.dev |
-| Scheduled trigger | Cloudflare Worker Cron | Every minute → protected Fly `/cycle`; Vercel daily `06:00 UTC` backup |
+| Scheduled trigger | Cloudflare Worker Cron | Every five minutes → protected Fly `/cycle`; Vercel daily `06:00 UTC` backup |
 
 The Fly worker uses `auto_stop_machines = "stop"`, `auto_start_machines = true`, and `min_machines_running = 0`. It starts on a cron/health request, runs one cycle, and returns to idle. The web app is serverless on Vercel.
 
 ## Why a storage gateway
 
-The application does not need long-lived R2 S3 keys. The `boardreceipt-storage` Worker holds the R2 binding, exposes authenticated `PUT`/`GET`/`LIST` object routes, and triggers the Fly worker every minute. Vercel and Fly use `STORAGE_DRIVER=worker` with `STORAGE_WORKER_URL` and `STORAGE_TOKEN`. Direct S3 mode remains available for local/advanced use.
+The application does not need long-lived R2 S3 keys. The `boardreceipt-storage` Worker holds the R2 binding, exposes authenticated `PUT`/`GET`/`LIST` object routes, and triggers the Fly worker every five minutes. Vercel and Fly use `STORAGE_DRIVER=worker` with `STORAGE_WORKER_URL` and `STORAGE_TOKEN`. Direct S3 mode remains available for local/advanced use.
 
 ## Configuration
 

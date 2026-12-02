@@ -10,7 +10,7 @@ Self-managed Florida HOAs with roughly 50–250 parcels and no full-time manager
 
 ## What triggers an unattended run?
 
-A document lands in the association inbox, either by upload, a dropped local/R2 object, or the demo launcher. The Fly/local worker claims it by SHA-256 and runs the pipeline without further keyboard or mouse input. The authenticated Cloudflare Worker triggers the production worker every minute; Vercel's daily cron is a backup.
+A document lands in the association inbox, either by upload, a dropped local/R2 object, or the demo launcher. The Fly/local worker claims it by SHA-256 and runs the pipeline without further keyboard or mouse input. The authenticated Cloudflare Worker triggers the production worker every five minutes; Vercel's daily cron is a backup.
 
 ## What happens to the three invoices?
 
@@ -81,7 +81,7 @@ The E2E suite starts a real demo run, waits for slowed VERIFY, clicks the UI STO
 
 ## Where is production?
 
-https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the Cloudflare minute cron or health request. Documents are stored in Cloudflare R2 through the same authenticated Worker gateway.
+https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the Cloudflare five-minute cron or health request. Documents are stored in Cloudflare R2 through the same authenticated Worker gateway.
 
 ## Was all code written during the build window?
 

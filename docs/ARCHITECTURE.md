@@ -64,4 +64,4 @@ Names are listed in `.env.example`. Required for basic local demo: PostgreSQL. R
 
 ## Deployment status
 
-Production is live at `https://boardreceipt.vercel.app`. Vercel runs the web app and a daily backup cron; Neon provides PostgreSQL; Fly runs the worker with `min_machines_running = 0`; the authenticated Cloudflare Worker stores documents in R2 and triggers Fly every minute. The public health check, demo sign-in, R2 roundtrip, worker cycle, and production core-flow test have passed.
+Production is live at `https://boardreceipt.vercel.app`. Vercel runs the web app and a daily backup cron; Neon provides PostgreSQL; Fly runs the worker with `min_machines_running = 0`; the authenticated Cloudflare Worker stores documents in R2 and triggers Fly every five minutes. The public health check, demo sign-in, R2 roundtrip, worker cycle, and production core-flow test have passed.

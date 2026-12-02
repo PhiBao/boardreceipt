@@ -81,7 +81,7 @@ The proof generator and independent verifier recompute artifact hashes, the data
 - Next.js 16.4.6, React 19.3.1, TypeScript 5.9.3, PostgreSQL 18.7, Drizzle ORM 0.45.4, Better Auth 1.7.27.
 - Token Factory Nebius `openai/gpt-oss-120b` with OpenAI-compatible Chat Completions Structured Outputs.
 - Treg HTTP, Keenable, Solari BrowserSession, Cloudflare R2.
-- Vercel web, Neon PostgreSQL, Fly worker with `min_machines_running = 0`, minute Cloudflare Worker trigger, daily Vercel Cron backup.
+- Vercel web, Neon PostgreSQL, Fly worker with `min_machines_running = 0`, five-minute Cloudflare Worker trigger, daily Vercel Cron backup.
 - 108 unit/integration tests, 13 local E2E tests, and a production smoke test.
 - Concurrent demo launches use nonblocking PostgreSQL advisory-lock attempts; waiting callers release their pooled connection between retries. Reset uses a transaction and removes dependent actions before decisions.
 - Vitest and Playwright serialize files that share the test database, avoiding migration/audit races.

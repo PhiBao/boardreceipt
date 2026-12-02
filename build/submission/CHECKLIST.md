@@ -74,7 +74,7 @@ Official form: https://tally.so/r/WJzRbk. Inspected read-only on 2026-11-29.
 | `pnpm test:e2e` | PASS | 13 local tests passed; 1 production smoke test skipped without `PRODUCTION_URL`. |
 | `PRODUCTION_URL=https://boardreceipt.vercel.app pnpm test:e2e --grep "production smoke" --repeat-each=2` | PASS | Two consecutive production health/sign-in/workspace/demo runs passed. |
 | `PRODUCTION_URL=https://boardreceipt.vercel.app pnpm test:e2e --grep "logged out" --repeat-each=2` | PASS | Four consecutive logged-out home/sign-in/demo/proof tests passed. |
-| Fly worker health and production rehearsal | PASS | `/health` returned `status=ok`; `pnpm demo:run` completed in 23,137ms with release/hold/duplicate-block and a cancelled kill run. Cloudflare triggers Fly every minute; Vercel daily cron is backup. |
+| Fly worker health and production rehearsal | PASS | `/health` returned `status=ok`; `pnpm demo:run` completed in 23,137ms with release/hold/duplicate-block and a cancelled kill run. Cloudflare triggers Fly every five minutes; Vercel daily cron is backup. |
 | `pnpm lint` | PASS | No errors or warnings. |
 | `pnpm typecheck` | PASS | TypeScript passed. |
 | `pnpm build` | PASS | Next.js production build passed. |

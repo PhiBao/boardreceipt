@@ -33,7 +33,7 @@ All people, vendors, domains, invoices, contracts, bids, minutes, and budgets ar
 - Sandbox actions: approve_for_payment / draft_request / duplicate_block
 - Kill switch: cancelled, completed_actions=0, cancelled_actions=1
 - Unsafe releases: 0
-- Trigger: authenticated Cloudflare Worker cron every minute; Vercel daily backup
+- Trigger: authenticated Cloudflare Worker cron every five minutes; Vercel daily backup
 
 ## Trace and proof
 

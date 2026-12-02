@@ -53,7 +53,7 @@ The E2E suite starts a real demo run, waits for slowed VERIFY, clicks UI STOP, a
 
 ## Where is production?
 
-https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the Cloudflare minute cron or health request. Documents are stored in Cloudflare R2 through the same authenticated Worker gateway.
+https://boardreceipt.vercel.app runs on Vercel and Neon. The Fly worker uses `min_machines_running = 0` and wakes for the Cloudflare five-minute cron or health request. Documents are stored in Cloudflare R2 through the same authenticated Worker gateway.
 
 ## What remains limited?
 
